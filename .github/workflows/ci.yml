@@ -1,0 +1,32 @@
+name: Rust SDK
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config protobuf-compiler libssl-dev libdbus-1-dev
+      - name: Verify Rust and public test vectors
+        run: |
+          cargo fmt --all -- --check
+          cargo fetch --locked
+          cargo test --release --workspace --all-features --locked --offline
+          cargo run --release --locked --offline -p ark30-adaptive --example authorize
+          python3 scripts/reference_vectors.py --check
+          python3 scripts/check_corpus.py
+          python3 scripts/check_ark_corpus.py
+          python3 scripts/check_vendor.py
+      - name: Exercise the file-backed signer and verifier
+        run: |
+          cargo build --release --locked --offline -p ark30-adaptive
+          python3 adaptive/tests/cli_workflow.py target/release/ark30-adaptive

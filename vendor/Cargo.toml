@@ -1,0 +1,5 @@
+# Keep commands run against either fork inside the beta tree, including when
+# the entire beta directory is checked out beneath another Cargo workspace.
+[workspace]
+resolver = "2"
+members = ["signature-slh", "slh-dsa"]

@@ -1,0 +1,30 @@
+{
+  "revision": "975de31eb83d87039ec88934fdc47d8c312b892d",
+  "repository": "https://github.com/usnistgov/ACVP-Server",
+  "sources": [
+    {
+      "file": "slh-keygen.json",
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json",
+      "upstream_sha256": "d7c53a1b6450087047b57aae83a5a51a0ac89ecdb23ebe071e83fbb69ae9d920",
+      "subset_sha256": "86203ae61b37f894ca2ae04643293c1f7f5905abc0f47ec8bee0201088a44743",
+      "groups": 2,
+      "tests": 20
+    },
+    {
+      "file": "slh-siggen.json",
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/SLH-DSA-sigGen-FIPS205/internalProjection.json",
+      "upstream_sha256": "62b42e7c27fda5de8a94aba2943ae413b59b6ea08141f3bc035b1eceae235dba",
+      "subset_sha256": "ab9493712ec62e851f96206ad97f4944fecd66d6f5a0e6f679d93a80b3db88c5",
+      "groups": 4,
+      "tests": 28
+    },
+    {
+      "file": "slh-sigver.json",
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/SLH-DSA-sigVer-FIPS205/internalProjection.json",
+      "upstream_sha256": "a013fc2104f4ed4799d96d51141f65b965969b2cf10646626a021b6d456ce792",
+      "subset_sha256": "24733e69996099c66fd40cad76dfcc2f3584c9da8a37283270855648f630a88b",
+      "groups": 2,
+      "tests": 28
+    }
+  ]
+}

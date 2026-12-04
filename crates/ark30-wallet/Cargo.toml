@@ -1,0 +1,26 @@
+[package]
+name = "ark30-wallet"
+description = "Durable staged-key ARK-30 wallets and fail-closed reconciliation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[features]
+# In-process chain used by SDK examples and integration tests.
+simulation = []
+
+[dependencies]
+ark30-core.workspace = true
+ark30-codec.workspace = true
+ark30-crypto.workspace = true
+ark30-keystore.workspace = true
+ark30-chain.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

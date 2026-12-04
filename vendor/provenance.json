@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "packages": [
+    {
+      "original_name": "slh-dsa",
+      "version": "0.1.0",
+      "directory": "slh-dsa",
+      "archive_sha256": "069c0368c5352eeea0134fa9bfd45feb28c5c5412719b2db81c12c784adb1aef",
+      "upstream_files": {
+        ".cargo_vcs_info.json": "6bc60aed480423d3b40328285655a8758c21971b536bca2f8d0dc651328fac60",
+        "CHANGELOG.md": "904d90a5d3af155f4e7f62b13eac7b97de07bdac4dba7b2acbfead55a639eb92",
+        "Cargo.toml": "9a3d34f64011426c540fa1dc99a20977bc2e6c056ea2215a452289d06c9ed8fc",
+        "Cargo.toml.orig": "232cda7ceb7e07bc5144a234b3a1f0c8b8265137511ce94340d94cbb80a52af8",
+        "LICENSE-APACHE": "391a7404ef6f0ad2b21e5270dd0b95c69ed09dc03be45252442542c010c9a9f6",
+        "LICENSE-MIT": "a4566345f4bf12e9bf201b6632a6f8f800b38077d19e056e96eedaf3cd995680",
+        "README.md": "0e0058d26ee46381f194a489abba79bff08699d871b26117a7680e4d78d4b377",
+        "benches/sign_verify.rs": "eff541e90fc02d6969ee219d5fddc02ccd11488280799cebee779bd2e6712e59",
+        "src/address.rs": "7c8dd42fca82e6306f7f152799a135bf90a56e094bdc6aa4919124959fc2d967",
+        "src/fors.rs": "6c07a62ca945ff4ec31a9e62f173ea5cccc63708bb2a7700fbdfd4702787059d",
+        "src/hashes.rs": "952a4d19e16526570daae1481ed8c0833e374fe63cca9262ec8fd6d0633019c2",
+        "src/hashes/sha2.rs": "c2f74a8a94ac2875acaf315c37cf5338227cd4362a0acdd544d84f76a0ec5ca0",
+        "src/hashes/shake.rs": "cfe3e4e2ff9e8ba3b4642ce4e0bbc22fcdfabb88e074a2045dcaf68c8acead22",
+        "src/hypertree.rs": "d453cc94901bf1f1ba85034ee23a154b8a2046bd89f29efc41a43f6f861ce66d",
+        "src/lib.rs": "3361d42f1357e51dce6e00c4e9618d631bbd15d55b455adb5f70d23af0cc2ac0",
+        "src/signature_encoding.rs": "4331403cb89beff1a8cdf36b280ada5a14dc4d807f730cf0610735e5ada95cb1",
+        "src/signing_key.rs": "5babad05aa7d18e30b543477daa95a444620c851dcdede3ee6d5553df947800a",
+        "src/util.rs": "61c0c7ecbbdb5e2429da5846d5c4500ce23507dbcfd72f9d363780bc02b07ee4",
+        "src/verifying_key.rs": "97a8b4a91e564fa3c35cd5e9251d33f0ad90e02062b000ea5e177fe418c5db75",
+        "src/wots.rs": "6229f8adf3e1f7548dbe8d294ae517e51613b190587858c0f1582bf03ea9228b",
+        "src/xmss.rs": "654fd0f0647fca61967a2b820e725f6f1336e73d78fcb34704735d2e152731dd",
+        "tests/acvp/COPYRIGHT": "190b4d844c588b79b493215b5060f18d344e2c4f7b699e8c56a23b16435ec9dd",
+        "tests/acvp/SLH-DSA-keyGen-FIPS205/internalProjection.json": "e3e23af56a1fdb198ba27cd508a11d42af82d14c467cbcfe9802b66d14977eb0",
+        "tests/acvp/SLH-DSA-sigGen-FIPS205/internalProjection.json": "4300db232e6e1cae551a5115a0224600cf0177262b15b90ac26d87301ca72660",
+        "tests/acvp/SLH-DSA-sigVer-FIPS205/internalProjection.json": "8445792888860743679ce4577e13d8593f6d1ca759519c59247713d93b78d401",
+        "tests/acvp_keygen.rs": "0b7482ebeb4eb1f375a661fbcc0b83f4a10dc015d1027f93d1f142bf91800d55",
+        "tests/acvp_sig.rs": "1f35e931f2e945cf2b16e0c2a82a7e8088c17bfc7c22b46d9d11dd40a95ae682",
+        "tests/acvp_ver.rs": "824980acb791a520497035e8f15686fe0bdec7c9d3df37e8a235b242a8d4bc99",
+        "tests/known_answer_tests.rs": "136a40a8794a52b85ea9105f20ac28fbf9f79a43cbbde6b96016f2c2d9ffe0fd"
+      }
+    },
+    {
+      "original_name": "signature",
+      "version": "2.3.0-pre.4",
+      "directory": "signature-slh",
+      "archive_sha256": "054d71959c7051b9042c26af337f05cc930575ed2604d7d3ced3158383e59734",
+      "upstream_files": {
+        ".cargo_vcs_info.json": "0822d8dfacef8e75c4d03e022ca3a61e61d8b25b01a98b11ca509a8df5637f01",
+        "CHANGELOG.md": "16a00584298b61a578cf097f4c1e27dba96af5d9956f3246705a15ae74d9539d",
+        "Cargo.toml": "0f87575f2cd8355a34c8bf85a5e50b7edf0b940a9ebc186f256d6314793ece10",
+        "Cargo.toml.orig": "4f715968265a394039fd3c445a3bf7e299e8d9e279b123578f77a2bb31f79e0c",
+        "LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+        "LICENSE-MIT": "b3470648aff02beb36d7a53240fc9260ed80ed93bd43bace6b67d7ef7336ee33",
+        "README.md": "aeec99e51e82af5bdfe1dadde6a6f33873ee76256b3fa67dd3d0d2f66f6c3633",
+        "src/encoding.rs": "872ae940d329d523335d1e28379de898f25ccf98c3366a6773a6728a9e0e1992",
+        "src/error.rs": "26b85a7b2671363cd92faad5d3cc511797df2792d79f29c4373535516e91b247",
+        "src/hazmat.rs": "c662aeb812a9ce24d0e2c7dedeca7d9ae7002bd527cbd484557b04a41bab1817",
+        "src/keypair.rs": "9b2f6cda46e3fe8c29b571b912745f4dfb7c6a1186c56790f0e3fd080ab3bdf7",
+        "src/lib.rs": "ae232990a997e3085d3230615d69252aa6127b3e290c9ed9459832daf9472157",
+        "src/prehash_signature.rs": "74b7641cfcf5692625adec58b550ac3a12125983e12076c4e811be7f28462a0c",
+        "src/signer.rs": "c01347ea61570af9c43442af2e5893cfb0fd6f108a3de77eb59aafd3b766d982",
+        "src/verifier.rs": "4eaeb33529879b3bbfc13442a5823905ca05f8f27316192360f9bbd416822976",
+        "tests/derive.rs": "657e998b0fdaa919331b14bc8243d71ef8531bb394ad44ed010929472efddd02"
+      }
+    }
+  ]
+}

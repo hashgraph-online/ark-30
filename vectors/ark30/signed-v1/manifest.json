@@ -1,0 +1,599 @@
+{
+  "bootstrap": {
+    "policy_hex": "a801010203036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306826561756469746f72656769737465722d706f6c6963790758400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008190258",
+    "state": {
+      "current_commitment": "69b0c3243aaa2885fce7e8d9ec1e128be855ee3679bd27b5dd08272fbaa4007cbe686ee117fbd26aabb14ff7a6ea28351575d44759e0eb96acdec8dd7d6fc824",
+      "current_epoch": 0,
+      "identity_id": "hol:ark:public-corpus",
+      "next_sequence": 0,
+      "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+      "recovery_epoch": 0
+    }
+  },
+  "cases": [
+    {
+      "artifact_bytes": 38343,
+      "artifact_sha3_512": "de7048177b72c29f0c314d9ab5e369bb59fd0c1fd249d4a22b1bfffc9c4214ef91d5d8ee8acdbb63e2e3b553d6283deaca5a1958162c3cd2fa253926565d881c",
+      "authorization_id": "8115e8433a0815d5f5b6a6191bde637ab2636bb0379f2258b2efdafcc9310403d953435bb9aa4080f5f5606ca04e0bf7ca7220d1088cfa4def984ffcbc070121",
+      "expected": "valid",
+      "expected_purpose": "register-policy",
+      "file": "root-register-standard.hex",
+      "name": "root-register-standard",
+      "next_state": {
+        "current_commitment": "8d333053c47c23c653521393ddf4482a7678a28c0ff298768cacb824654301e33b532c3b7f4ad0a05f48ae53c92ffa76ada112f1dcb61563231b5a3981253d53",
+        "current_epoch": 1,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 1,
+        "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+        "recovery_epoch": 0
+      },
+      "nist_key_index": 0,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 51,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 91,
+          "tgId": 10
+        }
+      ],
+      "now": 1700000000,
+      "trust": "explicit-root-bootstrap",
+      "trusted_policy_hex": "a801010203036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306826561756469746f72656769737465722d706f6c6963790758400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008190258",
+      "trusted_state": {
+        "current_commitment": "69b0c3243aaa2885fce7e8d9ec1e128be855ee3679bd27b5dd08272fbaa4007cbe686ee117fbd26aabb14ff7a6ea28351575d44759e0eb96acdec8dd7d6fc824",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 0,
+        "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 38343,
+      "artifact_sha3_512": "1d96576949251752a0f28419bbf39c3639a492148c3a46ddd395411436ebaf7fdb365137c82f0b5d7fd15421fc211090bf8479884009c4722def0a3c50010933",
+      "authorization_id": "44eefd367ec3e7440261de7e3c31875e6e2844d19262490688fe45a1394df7a051aa923da0cdb8a8de414b5875521f99a49b0f37c92b8de7bb0634b08023e683",
+      "expected": "valid",
+      "expected_purpose": "register-policy",
+      "file": "root-register-protected.hex",
+      "name": "root-register-protected",
+      "next_state": {
+        "current_commitment": "af7084c2a613eb0290f85f023cc310763eb2dec898b6b2968164bf766ef16b8790130362921b4851b17b2f304cecd2946252bdf90d9d4bf93e48dadb8dcfd285",
+        "current_epoch": 2,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 2,
+        "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+        "recovery_epoch": 0
+      },
+      "nist_key_index": 1,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 52,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 92,
+          "tgId": 10
+        }
+      ],
+      "now": 1700000000,
+      "trust": "explicit-root-bootstrap",
+      "trusted_policy_hex": "a801010203036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306826561756469746f72656769737465722d706f6c6963790758400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008190258",
+      "trusted_state": {
+        "current_commitment": "8d333053c47c23c653521393ddf4482a7678a28c0ff298768cacb824654301e33b532c3b7f4ad0a05f48ae53c92ffa76ada112f1dcb61563231b5a3981253d53",
+        "current_epoch": 1,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 1,
+        "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 38127,
+      "artifact_sha3_512": "830fd239913899068ddf6fb607358ba36cc8884d46f7dc8918c426eb6afd74f6a3221bfa40244aa2946d4a0c0d6620301137094f0755e29197e43c940a890f1f",
+      "authorization_id": "626299fdd1774511b7d8e51ad20186f9359380e158945f78efdc1ee2c0cc7222945140ba968bbc66cbbc6a4e3bea92f67c1fc9c145fce8a706138cc554d03f07",
+      "expected": "valid",
+      "expected_purpose": "audit",
+      "file": "root-audit.hex",
+      "name": "root-audit",
+      "next_state": {
+        "current_commitment": "7a45fb78c2c9c91e50ce734aa92a52759c19debf6ef8aaddabb95dbc5bfaf2036420fa767afb3f0b9cd8065f26bb8ac39fbeb55b86555128f533a3e4515cd177",
+        "current_epoch": 3,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 3,
+        "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+        "recovery_epoch": 0
+      },
+      "nist_key_index": 2,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 53,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 93,
+          "tgId": 10
+        }
+      ],
+      "now": 1700000000,
+      "trust": "explicit-root-bootstrap",
+      "trusted_policy_hex": "a801010203036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306826561756469746f72656769737465722d706f6c6963790758400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008190258",
+      "trusted_state": {
+        "current_commitment": "af7084c2a613eb0290f85f023cc310763eb2dec898b6b2968164bf766ef16b8790130362921b4851b17b2f304cecd2946252bdf90d9d4bf93e48dadb8dcfd285",
+        "current_epoch": 2,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 2,
+        "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 6281,
+      "artifact_sha3_512": "f91cbb643949d0079c8b4343ebd71378a060d14689d57234ea770addb746c9304cbbf36dd39fe2b536cf402e09a37cc698f16146521fd59d5d57225228e34c70",
+      "authorization_id": "b0f9f468dc84ab1dccc7e7b8939018be3280427bb66d023d50de0982a0f032bc97532d810e46c1cbf4828996b29f610d1cb216c967125450b5f7846d5018cb37",
+      "expected": "valid",
+      "expected_purpose": "audit",
+      "file": "standard-audit.hex",
+      "name": "standard-audit",
+      "next_state": {
+        "current_commitment": "0be846e58458c0d650f2db7ce1d91924355c3d09cbbe5d6f943bae130249bc0998fa9d53ec52bfea4bd021227dcc51c45b95e059e48915218f3bbb00ba04f32c",
+        "current_epoch": 1,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 1,
+        "policy_id": "c7d3fa5d2805fda1b83dcf4bc93c3a637438849b565dfb152f1a863fa535aeb13fdfab6445b25b173ab6299c560388b3dc747a1b25ba2f2d7d7de2c5c64556da",
+        "recovery_epoch": 0
+      },
+      "nist_key_index": 4,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 30,
+          "tgId": 2
+        }
+      ],
+      "now": 1700000000,
+      "trust": "root-register-standard",
+      "trusted_policy_hex": "a801010201036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f72707573068165617564697407584069b0c3243aaa2885fce7e8d9ec1e128be855ee3679bd27b5dd08272fbaa4007cbe686ee117fbd26aabb14ff7a6ea28351575d44759e0eb96acdec8dd7d6fc82408190258",
+      "trusted_state": {
+        "current_commitment": "ba169527b3f406c8a0c404aa8dae7f8c4b15e0da4d151b47bf2f7dc2b7b1cf519582d90adc0b00a2d46afaaea1a28b0d38fb94cd54e0f7684f7c77a30b204c7d",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 0,
+        "policy_id": "c7d3fa5d2805fda1b83dcf4bc93c3a637438849b565dfb152f1a863fa535aeb13fdfab6445b25b173ab6299c560388b3dc747a1b25ba2f2d7d7de2c5c64556da",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 24527,
+      "artifact_sha3_512": "11fdf96bf8bc17cb500c4bbd08d9f5b2dd5ef1ed4bb645486a9d8853d9785a1ee6a034c8363692d52888420adbf7162f6b6d3d22df01b727d520ef3b5d23d416",
+      "authorization_id": "a6f3a1fa5f332b4ec0306ec4409495eebf8384ea96565ea3352a5c0a56d8e17c8741d1e94a42504562bd9c25ed7e35743ab0c67e0e0688722c50c131c42a2563",
+      "expected": "valid",
+      "expected_purpose": "audit",
+      "file": "protected-audit.hex",
+      "name": "protected-audit",
+      "next_state": {
+        "current_commitment": "c12329f4d8fb0403af267a07a47893d68acb826443f09e239645db2e5c9064428e424499fc990a9efb845ef12746c582c466fd7b272c60a3fbb3b78172dba763",
+        "current_epoch": 1,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 1,
+        "policy_id": "bb64d2e91bc219f8935061d3a62669c2514941aefa15dc00025d77edc046c8177bf2e1e63949dacb5881b6975905fb1ab98a6de03ed1f759bd9ace763dc2c893",
+        "recovery_epoch": 0
+      },
+      "nist_key_index": 4,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 55,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 55,
+          "tgId": 6
+        }
+      ],
+      "now": 1700000000,
+      "trust": "root-register-protected",
+      "trusted_policy_hex": "a801010202036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306816561756469740758408d333053c47c23c653521393ddf4482a7678a28c0ff298768cacb824654301e33b532c3b7f4ad0a05f48ae53c92ffa76ada112f1dcb61563231b5a3981253d5308190258",
+      "trusted_state": {
+        "current_commitment": "0c4e5092a8c1709e074b08dae37c31e8b4fd0257410f3a64396a2d33eaf8253018a44e8186472ad1ec2bc2161514c73c008ae10feaf7c681c47bcffb2e5555ce",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 0,
+        "policy_id": "bb64d2e91bc219f8935061d3a62669c2514941aefa15dc00025d77edc046c8177bf2e1e63949dacb5881b6975905fb1ab98a6de03ed1f759bd9ace763dc2c893",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 38129,
+      "artifact_sha3_512": "1b61b58741ac57ede0f0a2436fef74bdb7da8583ae928f109348c7e9f2752c21edee446d7d345e0eabe19a0f99665e69c43f59cdfc625d44c32e29348bb49ab0",
+      "authorization_id": "a1dbdfd38b4b371afb1a57c81e53c6c09e3931d95b14208633ef98317acb7d9e40b550c271909bb5d08d7625934a33a24dc9115e2b6ce2fad911d438f00f4c1f",
+      "expected": "invalid_signature",
+      "expected_purpose": "audit",
+      "file": "root-audit-operation-mutated.hex",
+      "name": "root-audit-operation-mutated",
+      "nist_key_index": 2,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 53,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 93,
+          "tgId": 10
+        }
+      ],
+      "now": 1700000000,
+      "trust": "explicit-root-bootstrap",
+      "trusted_policy_hex": "a801010203036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306826561756469746f72656769737465722d706f6c6963790758400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008190258",
+      "trusted_state": {
+        "current_commitment": "af7084c2a613eb0290f85f023cc310763eb2dec898b6b2968164bf766ef16b8790130362921b4851b17b2f304cecd2946252bdf90d9d4bf93e48dadb8dcfd285",
+        "current_epoch": 2,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 2,
+        "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 38127,
+      "artifact_sha3_512": "117f57a709afac696dac981f21ffe6b3e289e3a4127a952ab08aac4253bf052250f6b644d54566aa11d06bf9f0599ae64c0b17d1113807bc8978fc1602e8a31c",
+      "authorization_id": "626299fdd1774511b7d8e51ad20186f9359380e158945f78efdc1ee2c0cc7222945140ba968bbc66cbbc6a4e3bea92f67c1fc9c145fce8a706138cc554d03f07",
+      "expected": "invalid_signature",
+      "expected_purpose": "audit",
+      "file": "root-audit-signature-mutated.hex",
+      "name": "root-audit-signature-mutated",
+      "nist_key_index": 2,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 53,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 93,
+          "tgId": 10
+        }
+      ],
+      "now": 1700000000,
+      "trust": "explicit-root-bootstrap",
+      "trusted_policy_hex": "a801010203036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306826561756469746f72656769737465722d706f6c6963790758400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008190258",
+      "trusted_state": {
+        "current_commitment": "af7084c2a613eb0290f85f023cc310763eb2dec898b6b2968164bf766ef16b8790130362921b4851b17b2f304cecd2946252bdf90d9d4bf93e48dadb8dcfd285",
+        "current_epoch": 2,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 2,
+        "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 6283,
+      "artifact_sha3_512": "05d4efc7b9d938906c5d70f945a04d76dbb596aa5b8315345141b5bc3bd9643db241bb833f48775096ea92bf75c7004b7059835295a540f5f36a9411f4126797",
+      "authorization_id": "7d61d04d3d42df3e25591cd0b0e31a4825b41cd52d9f97739398cbb25141370c01b8a55cd28b8b7c5e0fe4b9eda64f241c68ff9be379f0f0ffd67840e566497b",
+      "expected": "invalid_signature",
+      "expected_purpose": "audit",
+      "file": "standard-audit-operation-mutated.hex",
+      "name": "standard-audit-operation-mutated",
+      "nist_key_index": 4,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 30,
+          "tgId": 2
+        }
+      ],
+      "now": 1700000000,
+      "trust": "root-register-standard",
+      "trusted_policy_hex": "a801010201036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f72707573068165617564697407584069b0c3243aaa2885fce7e8d9ec1e128be855ee3679bd27b5dd08272fbaa4007cbe686ee117fbd26aabb14ff7a6ea28351575d44759e0eb96acdec8dd7d6fc82408190258",
+      "trusted_state": {
+        "current_commitment": "ba169527b3f406c8a0c404aa8dae7f8c4b15e0da4d151b47bf2f7dc2b7b1cf519582d90adc0b00a2d46afaaea1a28b0d38fb94cd54e0f7684f7c77a30b204c7d",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 0,
+        "policy_id": "c7d3fa5d2805fda1b83dcf4bc93c3a637438849b565dfb152f1a863fa535aeb13fdfab6445b25b173ab6299c560388b3dc747a1b25ba2f2d7d7de2c5c64556da",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 6281,
+      "artifact_sha3_512": "9da69a36ad196d6c4f12eb69a11e74178920c5ba3fc50b25154968134af93ecaa27e5e11eacba004784e11e26d274150c073487d5e46fc24ec67ad9bfe038a2f",
+      "authorization_id": "b0f9f468dc84ab1dccc7e7b8939018be3280427bb66d023d50de0982a0f032bc97532d810e46c1cbf4828996b29f610d1cb216c967125450b5f7846d5018cb37",
+      "expected": "invalid_signature",
+      "expected_purpose": "audit",
+      "file": "standard-audit-signature-mutated.hex",
+      "name": "standard-audit-signature-mutated",
+      "nist_key_index": 4,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 30,
+          "tgId": 2
+        }
+      ],
+      "now": 1700000000,
+      "trust": "root-register-standard",
+      "trusted_policy_hex": "a801010201036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f72707573068165617564697407584069b0c3243aaa2885fce7e8d9ec1e128be855ee3679bd27b5dd08272fbaa4007cbe686ee117fbd26aabb14ff7a6ea28351575d44759e0eb96acdec8dd7d6fc82408190258",
+      "trusted_state": {
+        "current_commitment": "ba169527b3f406c8a0c404aa8dae7f8c4b15e0da4d151b47bf2f7dc2b7b1cf519582d90adc0b00a2d46afaaea1a28b0d38fb94cd54e0f7684f7c77a30b204c7d",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 0,
+        "policy_id": "c7d3fa5d2805fda1b83dcf4bc93c3a637438849b565dfb152f1a863fa535aeb13fdfab6445b25b173ab6299c560388b3dc747a1b25ba2f2d7d7de2c5c64556da",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 24529,
+      "artifact_sha3_512": "81302810afbecf23b4842911a075c9279d23be9759dcb823f9a8cbf2568afd2313fa3ff937a62cd1fa2fe1d4698aff549138403bc07d5d7f94043528f856b7b5",
+      "authorization_id": "3c42b6277f12d8a3f8c02fb571a13717aaf09c35a4998dbf74efe5f9dee359e2817cddf0c288b641280590660d0cb0ce7ebce521215372a232c5d1eb93478146",
+      "expected": "invalid_signature",
+      "expected_purpose": "audit",
+      "file": "protected-audit-operation-mutated.hex",
+      "name": "protected-audit-operation-mutated",
+      "nist_key_index": 4,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 55,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 55,
+          "tgId": 6
+        }
+      ],
+      "now": 1700000000,
+      "trust": "root-register-protected",
+      "trusted_policy_hex": "a801010202036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306816561756469740758408d333053c47c23c653521393ddf4482a7678a28c0ff298768cacb824654301e33b532c3b7f4ad0a05f48ae53c92ffa76ada112f1dcb61563231b5a3981253d5308190258",
+      "trusted_state": {
+        "current_commitment": "0c4e5092a8c1709e074b08dae37c31e8b4fd0257410f3a64396a2d33eaf8253018a44e8186472ad1ec2bc2161514c73c008ae10feaf7c681c47bcffb2e5555ce",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 0,
+        "policy_id": "bb64d2e91bc219f8935061d3a62669c2514941aefa15dc00025d77edc046c8177bf2e1e63949dacb5881b6975905fb1ab98a6de03ed1f759bd9ace763dc2c893",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 24527,
+      "artifact_sha3_512": "2e46144651ed423c849b9e3d0606cfb052702b85bf713210b4f0be1dd6eb5c0841cde05f150f82187af93b2d994024c87b57a0f004ff775396d2edb85b8c1319",
+      "authorization_id": "a6f3a1fa5f332b4ec0306ec4409495eebf8384ea96565ea3352a5c0a56d8e17c8741d1e94a42504562bd9c25ed7e35743ab0c67e0e0688722c50c131c42a2563",
+      "expected": "invalid_signature",
+      "expected_purpose": "audit",
+      "file": "protected-audit-signature-mutated.hex",
+      "name": "protected-audit-signature-mutated",
+      "nist_key_index": 4,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 55,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 55,
+          "tgId": 6
+        }
+      ],
+      "now": 1700000000,
+      "trust": "root-register-protected",
+      "trusted_policy_hex": "a801010202036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306816561756469740758408d333053c47c23c653521393ddf4482a7678a28c0ff298768cacb824654301e33b532c3b7f4ad0a05f48ae53c92ffa76ada112f1dcb61563231b5a3981253d5308190258",
+      "trusted_state": {
+        "current_commitment": "0c4e5092a8c1709e074b08dae37c31e8b4fd0257410f3a64396a2d33eaf8253018a44e8186472ad1ec2bc2161514c73c008ae10feaf7c681c47bcffb2e5555ce",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 0,
+        "policy_id": "bb64d2e91bc219f8935061d3a62669c2514941aefa15dc00025d77edc046c8177bf2e1e63949dacb5881b6975905fb1ab98a6de03ed1f759bd9ace763dc2c893",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 6281,
+      "artifact_sha3_512": "bb77b8ada28ec4955d88ba70c669bf811b6150b49fa8010e8c14e4cb56d292828f254de0f78720d7075052285c376e84f54d215e7f5dee212f0b8b6adc315dc4",
+      "authorization_id": "b0f9f468dc84ab1dccc7e7b8939018be3280427bb66d023d50de0982a0f032bc97532d810e46c1cbf4828996b29f610d1cb216c967125450b5f7846d5018cb37",
+      "expected": "commitment_mismatch",
+      "expected_purpose": "audit",
+      "file": "standard-audit-commitment-salt.hex",
+      "name": "standard-audit-commitment-salt",
+      "nist_key_index": 4,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 30,
+          "tgId": 2
+        }
+      ],
+      "now": 1700000000,
+      "trust": "root-register-standard",
+      "trusted_policy_hex": "a801010201036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f72707573068165617564697407584069b0c3243aaa2885fce7e8d9ec1e128be855ee3679bd27b5dd08272fbaa4007cbe686ee117fbd26aabb14ff7a6ea28351575d44759e0eb96acdec8dd7d6fc82408190258",
+      "trusted_state": {
+        "current_commitment": "ba169527b3f406c8a0c404aa8dae7f8c4b15e0da4d151b47bf2f7dc2b7b1cf519582d90adc0b00a2d46afaaea1a28b0d38fb94cd54e0f7684f7c77a30b204c7d",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 0,
+        "policy_id": "c7d3fa5d2805fda1b83dcf4bc93c3a637438849b565dfb152f1a863fa535aeb13fdfab6445b25b173ab6299c560388b3dc747a1b25ba2f2d7d7de2c5c64556da",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 8239,
+      "artifact_sha3_512": "e82407fa865e83c02d6b9d685b7f174314bbf0b0feccba072b23aca6111a459ed76d562fb5d4cfd4eebcfe41358eec6446db29a611b8e7dbb2b65d58f0060954",
+      "authorization_id": "5f8a64cca86eedee218efdeee3fdcf9bd09ca3f7d7d3394db121a47ad897213dbee42a1b6170fe3505a79de4c58a2104a9e5a5d89060633512a14de8003bfa2a",
+      "expected": "algorithm_set_mismatch",
+      "expected_purpose": "audit",
+      "file": "protected-audit-downgrade.hex",
+      "name": "protected-audit-downgrade",
+      "nist_key_index": 4,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 55,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 55,
+          "tgId": 6
+        }
+      ],
+      "now": 1700000000,
+      "trust": "root-register-protected",
+      "trusted_policy_hex": "a801010202036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306816561756469740758408d333053c47c23c653521393ddf4482a7678a28c0ff298768cacb824654301e33b532c3b7f4ad0a05f48ae53c92ffa76ada112f1dcb61563231b5a3981253d5308190258",
+      "trusted_state": {
+        "current_commitment": "0c4e5092a8c1709e074b08dae37c31e8b4fd0257410f3a64396a2d33eaf8253018a44e8186472ad1ec2bc2161514c73c008ae10feaf7c681c47bcffb2e5555ce",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 0,
+        "policy_id": "bb64d2e91bc219f8935061d3a62669c2514941aefa15dc00025d77edc046c8177bf2e1e63949dacb5881b6975905fb1ab98a6de03ed1f759bd9ace763dc2c893",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 8328,
+      "artifact_sha3_512": "cf43f6cfe08312ca7829de1f731e897c67f9c3bcdd1bbf52f90923f139c2231f3b87b5973691ef9872843ce4b1f739393ebce89e01314362c8079017f1e063fe",
+      "authorization_id": "626299fdd1774511b7d8e51ad20186f9359380e158945f78efdc1ee2c0cc7222945140ba968bbc66cbbc6a4e3bea92f67c1fc9c145fce8a706138cc554d03f07",
+      "expected": "algorithm_set_mismatch",
+      "expected_purpose": "audit",
+      "file": "root-audit-one-signature.hex",
+      "name": "root-audit-one-signature",
+      "nist_key_index": 2,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 53,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 93,
+          "tgId": 10
+        }
+      ],
+      "now": 1700000000,
+      "trust": "explicit-root-bootstrap",
+      "trusted_policy_hex": "a801010203036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306826561756469746f72656769737465722d706f6c6963790758400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008190258",
+      "trusted_state": {
+        "current_commitment": "af7084c2a613eb0290f85f023cc310763eb2dec898b6b2968164bf766ef16b8790130362921b4851b17b2f304cecd2946252bdf90d9d4bf93e48dadb8dcfd285",
+        "current_epoch": 2,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 2,
+        "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 38129,
+      "artifact_sha3_512": "0a1bf794ae61f47e9dc43d845b5eb7bd58b8466de452f932ed41962782d95852753f985fc3eea1f46588b4ff7516aa526b4d9ba5befbaaf7935ed61d0ae98669",
+      "authorization_id": "13ea0abc76023216ac5e415d704e58cb22b62e1ffc69f4f70de2a563fd96b79d94594c1d37d49b77a8b383c595db7a733bce4de9d04e035ef46d764d5eec4b78",
+      "expected": "binding_mismatch",
+      "expected_purpose": "audit",
+      "file": "root-audit-wrong-network.hex",
+      "name": "root-audit-wrong-network",
+      "nist_key_index": 2,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 53,
+          "tgId": 3
+        },
+        {
+          "file": "slh-keygen.json",
+          "tcId": 93,
+          "tgId": 10
+        }
+      ],
+      "now": 1700000000,
+      "trust": "explicit-root-bootstrap",
+      "trusted_policy_hex": "a801010203036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f7270757306826561756469746f72656769737465722d706f6c6963790758400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008190258",
+      "trusted_state": {
+        "current_commitment": "af7084c2a613eb0290f85f023cc310763eb2dec898b6b2968164bf766ef16b8790130362921b4851b17b2f304cecd2946252bdf90d9d4bf93e48dadb8dcfd285",
+        "current_epoch": 2,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 2,
+        "policy_id": "46819cb62963d63bedc28d6591a7a01a5c86eb268afaadbd6c3e71ea82d8272a14d5ed025e3c6a4407155ba4c50e6880f3965f1c952b46e26620c9da264fdf5a",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 6281,
+      "artifact_sha3_512": "f91cbb643949d0079c8b4343ebd71378a060d14689d57234ea770addb746c9304cbbf36dd39fe2b536cf402e09a37cc698f16146521fd59d5d57225228e34c70",
+      "authorization_id": "b0f9f468dc84ab1dccc7e7b8939018be3280427bb66d023d50de0982a0f032bc97532d810e46c1cbf4828996b29f610d1cb216c967125450b5f7846d5018cb37",
+      "expected": "expired",
+      "expected_purpose": "audit",
+      "file": "standard-audit.hex",
+      "name": "standard-expired",
+      "nist_key_index": 4,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 30,
+          "tgId": 2
+        }
+      ],
+      "now": 1700000601,
+      "trust": "root-register-standard",
+      "trusted_policy_hex": "a801010201036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f72707573068165617564697407584069b0c3243aaa2885fce7e8d9ec1e128be855ee3679bd27b5dd08272fbaa4007cbe686ee117fbd26aabb14ff7a6ea28351575d44759e0eb96acdec8dd7d6fc82408190258",
+      "trusted_state": {
+        "current_commitment": "ba169527b3f406c8a0c404aa8dae7f8c4b15e0da4d151b47bf2f7dc2b7b1cf519582d90adc0b00a2d46afaaea1a28b0d38fb94cd54e0f7684f7c77a30b204c7d",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 0,
+        "policy_id": "c7d3fa5d2805fda1b83dcf4bc93c3a637438849b565dfb152f1a863fa535aeb13fdfab6445b25b173ab6299c560388b3dc747a1b25ba2f2d7d7de2c5c64556da",
+        "recovery_epoch": 0
+      }
+    },
+    {
+      "artifact_bytes": 6281,
+      "artifact_sha3_512": "f91cbb643949d0079c8b4343ebd71378a060d14689d57234ea770addb746c9304cbbf36dd39fe2b536cf402e09a37cc698f16146521fd59d5d57225228e34c70",
+      "authorization_id": "b0f9f468dc84ab1dccc7e7b8939018be3280427bb66d023d50de0982a0f032bc97532d810e46c1cbf4828996b29f610d1cb216c967125450b5f7846d5018cb37",
+      "expected": "replay_or_sequence_gap",
+      "expected_purpose": "audit",
+      "file": "standard-audit.hex",
+      "name": "standard-replay",
+      "nist_key_index": 4,
+      "nist_key_sources": [
+        {
+          "file": "ml-keygen.json",
+          "tcId": 30,
+          "tgId": 2
+        }
+      ],
+      "now": 1700000000,
+      "trust": "root-register-standard",
+      "trusted_policy_hex": "a801010201036a484f4c2d41524b2d3330046c6865646572613a6c6f63616c0575686f6c3a61726b3a7075626c69632d636f72707573068165617564697407584069b0c3243aaa2885fce7e8d9ec1e128be855ee3679bd27b5dd08272fbaa4007cbe686ee117fbd26aabb14ff7a6ea28351575d44759e0eb96acdec8dd7d6fc82408190258",
+      "trusted_state": {
+        "current_commitment": "ba169527b3f406c8a0c404aa8dae7f8c4b15e0da4d151b47bf2f7dc2b7b1cf519582d90adc0b00a2d46afaaea1a28b0d38fb94cd54e0f7684f7c77a30b204c7d",
+        "current_epoch": 0,
+        "identity_id": "hol:ark:public-corpus",
+        "next_sequence": 1,
+        "policy_id": "c7d3fa5d2805fda1b83dcf4bc93c3a637438849b565dfb152f1a863fa535aeb13fdfab6445b25b173ab6299c560388b3dc747a1b25ba2f2d7d7de2c5c64556da",
+        "recovery_epoch": 0
+      }
+    }
+  ],
+  "generator": "crates/ark30-chain/examples/archive_vectors.rs",
+  "keys_are_public_test_fixtures": true,
+  "nist_revision": "975de31eb83d87039ec88934fdc47d8c312b892d",
+  "nist_sources": {
+    "ml-keygen.json": "a8a78711ae49471e66d175d40dabced3f5313179de0329933cf57241c472109b9709b928ff585a45effed4567dd4c8a210eac9b942293ebb17156f191b057872",
+    "slh-keygen.json": "0039da8dfb00edba340aa50a5cee141c611eda802e8b93f7209223fca219fac1180992b1e5922c93e9afc6480408bde1678bd07909a98af7c7d343f81d401cc9"
+  },
+  "primitive_implementations": {
+    "ml-dsa": "0.1.1",
+    "slh-dsa": "0.1.0"
+  },
+  "signature_mode": "pure FIPS context empty; ML deterministic; SLH deterministic fixture only",
+  "version": 1
+}

@@ -1,0 +1,41 @@
+[package]
+name = "ark30-keystore"
+description = "Authenticated ARK-30 vaults, durable snapshots and wrapping-key storage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[features]
+default = []
+native-keyring = ["dep:keyring"]
+
+[dependencies]
+ark30-crypto.workspace = true
+ark30-codec.workspace = true
+aes-gcm.workspace = true
+aes.workspace = true
+ghash.workspace = true
+polyval.workspace = true
+argon2.workspace = true
+zeroize.workspace = true
+fs2.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { workspace = true, optional = true, features = ["apple-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { workspace = true, optional = true, features = ["sync-secret-service", "crypto-rust"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { workspace = true, optional = true, features = ["windows-native"] }
+
+[lints]
+workspace = true

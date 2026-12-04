@@ -1,0 +1,10 @@
+/target/
+/vendor/target/
+/dist/
+/.ark30/
+/adaptive-run/
+*.vault
+__pycache__/
+.DS_Store
+.env
+.env.*

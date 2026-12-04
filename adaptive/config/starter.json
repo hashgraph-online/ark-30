@@ -1,0 +1,14 @@
+{
+  "protocol": "ARK-30/ADAPTIVE/1",
+  "domain": "billing.example",
+  "network": "local",
+  "identity": "ark30:v1:aaaqeayeaudaocajbifqydiob4ibceqtcqkrmfyydenbwha5dypq",
+  "version": 1,
+  "classical_algorithm": "ed25519",
+  "max_age_seconds": 300,
+  "operations": [
+    { "operation": "session.open", "profile": "classical" },
+    { "operation": "invoice.approve", "profile": "classical" },
+    { "operation": "policy.upgrade", "profile": "classical" }
+  ]
+}

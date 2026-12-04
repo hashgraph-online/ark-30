@@ -1,0 +1,45 @@
+[package]
+name = "ark30-cli"
+description = "ARK-30 terminal workflows and stable redacted JSON"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[features]
+default = ["native-keyring"]
+native-keyring = ["ark30-keystore/native-keyring"]
+mainnet = ["ark30-client/mainnet", "ark30-chain/mainnet", "ark30-hedera/mainnet"]
+
+[[bin]]
+name = "ark"
+path = "src/main.rs"
+
+[dependencies]
+ark30-codec.workspace = true
+ark30-core.workspace = true
+ark30-crypto.workspace = true
+ark30-keystore.workspace = true
+ark30-wallet.workspace = true
+ark30-chain.workspace = true
+ark30-client.workspace = true
+ark30-hedera.workspace = true
+hiero-sdk.workspace = true
+tokio.workspace = true
+zeroize.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+clap.workspace = true
+rpassword.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+ark30-wallet = { workspace = true, features = ["simulation"] }
+base64.workspace = true
+
+[lints]
+workspace = true

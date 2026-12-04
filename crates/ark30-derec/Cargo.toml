@@ -1,0 +1,26 @@
+[package]
+name = "ark30-derec"
+description = "Versioned ARK-30 recovery bindings and official DeRec working-group POC"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[dependencies]
+ark30-codec.workspace = true
+ark30-core.workspace = true
+ark30-crypto.workspace = true
+derec-library.workspace = true
+derec-proto.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zeroize.workspace = true
+tokio = { workspace = true, features = ["macros"] }
+sha2-native.workspace = true
+
+[lints]
+workspace = true

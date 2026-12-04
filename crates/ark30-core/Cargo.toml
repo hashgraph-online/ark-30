@@ -1,0 +1,19 @@
+[package]
+name = "ark30-core"
+description = "Deterministic ARK-30 protocol model and authorization engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[dependencies]
+ark30-codec.workspace = true
+ark30-crypto.workspace = true
+sha2-native.workspace = true
+
+[lints]
+workspace = true

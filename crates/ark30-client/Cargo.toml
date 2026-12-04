@@ -1,0 +1,32 @@
+[package]
+name = "ark30-client"
+description = "Bounded asynchronous ARK-30 orchestration, semantic approvals and events"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[features]
+default = []
+mainnet = ["ark30-chain/mainnet"]
+
+[dependencies]
+ark30-codec.workspace = true
+ark30-crypto.workspace = true
+ark30-core.workspace = true
+ark30-keystore.workspace = true
+ark30-wallet.workspace = true
+ark30-chain.workspace = true
+tokio.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+ark30-wallet = { workspace = true, features = ["simulation"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

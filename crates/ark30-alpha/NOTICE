@@ -1,0 +1,7 @@
+ARK-30 Rust SDK
+Copyright 2026 HOL (Hashgraph Online) and contributors.
+
+This product includes software developed by HOL.
+The bundled RustCrypto source retains its upstream copyright notices and
+its Apache-2.0 OR MIT license. NIST test material retains the notices
+provided with the public test data.

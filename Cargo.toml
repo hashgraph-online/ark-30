@@ -1,0 +1,82 @@
+[workspace]
+resolver = "3"
+default-members = ["adaptive"]
+exclude = ["vendor/slh-dsa", "vendor/signature-slh"]
+members = [
+    "crates/ark30-codec",
+    "crates/ark30-core",
+    "crates/ark30-crypto",
+    "crates/ark30-keystore",
+    "crates/ark30-chain",
+    "crates/ark30-wallet",
+    "crates/ark30-client",
+    "crates/ark30-cli",
+    "crates/ark30-hedera",
+    "crates/ark30-derec",
+    "crates/ark30-alpha",
+    "adaptive",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["HOL"]
+homepage = "https://hol.org/ark-30"
+repository = "https://github.com/hashgraph-online/ark-30"
+license = "Apache-2.0"
+readme = "docs/crates.md"
+
+[workspace.dependencies]
+ark30-codec = { path = "crates/ark30-codec", version = "0.2.0" }
+ark30-crypto = { path = "crates/ark30-crypto", version = "0.2.0" }
+ml-dsa = { version = "=0.1.1", default-features = false, features = ["alloc", "zeroize"] }
+slh-dsa = { package = "ark30-slh-dsa", path = "vendor/slh-dsa", version = "=0.1.0" }
+sha3 = { version = "=0.12.0", default-features = false, features = ["zeroize"] }
+zeroize = { version = "=1.9.0", features = ["alloc"] }
+getrandom = { version = "=0.4.3" }
+rand_core_06 = { package = "rand_core", version = "=0.6.4" }
+# SLH 0.1.0 explicitly uses pre.4; pre.7 changes its RNG API incompatibly.
+signature_slh = { package = "ark30-signature-slh", path = "vendor/signature-slh", version = "=2.3.0-pre.4", features = ["rand_core"] }
+serde_json = { version = "=1.0.151" }
+serde = { version = "=1.0.229", features = ["derive"] }
+ark30-core = { path = "crates/ark30-core", version = "0.2.0" }
+ark30-keystore = { path = "crates/ark30-keystore", version = "0.2.0" }
+ark30-chain = { path = "crates/ark30-chain", version = "0.2.0" }
+ark30-wallet = { path = "crates/ark30-wallet", version = "0.2.0" }
+ark30-client = { path = "crates/ark30-client", version = "0.2.0" }
+ark30-hedera = { path = "crates/ark30-hedera", version = "0.2.0" }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt-multi-thread", "sync", "time"] }
+clap = { version = "=4.6.7", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
+rpassword = { version = "=7.5.4" }
+aes-gcm = { version = "=0.10.3", default-features = false, features = ["aes", "alloc", "zeroize"] }
+aes = { version = "=0.8.4", features = ["zeroize"] }
+ghash = { version = "=0.5.1", features = ["zeroize"] }
+polyval = { version = "=0.6.2", features = ["zeroize"] }
+argon2 = { version = "=0.5.3", default-features = false, features = ["alloc", "zeroize"] }
+fs2 = { version = "=0.4.3" }
+libc = { version = "=0.2.190" }
+keyring = { version = "=3.6.3", default-features = false }
+hiero-sdk = { version = "=0.45.0", default-features = false, features = ["serde"] }
+hiero-sdk-proto = { version = "=0.22.0", features = ["time_0_3", "fraction"] }
+prost = { version = "=0.13.5", default-features = false, features = ["std"] }
+time = { version = "=0.3.47" }
+reqwest = { version = "=0.13.5", default-features = false, features = ["native-tls-no-alpn"] }
+base64 = { version = "=0.22.1" }
+sha2-native = { package = "sha2", version = "=0.10.9", default-features = false }
+zstd = { version = "=0.14.5", default-features = false, features = ["vendored"] }
+derec-library = { version = "=0.0.8" }
+derec-proto = { version = "=0.0.8" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+overflow-checks = true
+strip = "debuginfo"
