@@ -31,3 +31,9 @@ python3 scripts/check_sdk_package.py ../ark30-cargo-bundle
 ```
 
 The bundle contains `archives/` with the Cargo packages and `sources/` with a local registry replacement. Its consumer check builds and runs against those packaged sources. A public registry release starts with `ark30-signature-slh`, followed by `ark30-slh-dsa`, then the HOL crates in the dependency order computed by the packager. Packaging locally does not submit any crate. [Third-party provenance](vendor/README.md)
+
+## Publish to crates.io
+
+The adaptive library and CLI share the `ark30-adaptive` package. For its first registry release, publish `ark30-signature-slh`, `ark30-slh-dsa`, `ark30-codec`, `ark30-crypto`, `ark30-core`, `ark30-keystore` and `ark30-adaptive` in that order. Wait for each dependency to appear in the crates.io index before continuing. Cargo uses the separate `vendor/Cargo.toml` workspace for the first two packages and the root workspace with `--locked` for the others. [Cargo publishing guide](https://doc.rust-lang.org/cargo/reference/publishing.html)
+
+For a package's first upload, a maintainer signs in to crates.io, verifies their email and authenticates locally with `cargo login`. For later versions, configure GitHub Trusted Publishing in that crate’s settings for owner `hashgraph-online`, repository `ark-30`, workflow `release.yml` and environment `crates-io`. Select **Publish a crate** in GitHub Actions, choose the package and run the workflow on `main` at the tested version. The workflow verifies the package and publishes it with a short-lived registry token. [Release workflow](.github/workflows/release.yml) · [crates.io Trusted Publishing](https://crates.io/docs/trusted-publishing)

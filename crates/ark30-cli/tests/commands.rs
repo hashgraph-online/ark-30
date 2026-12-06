@@ -42,8 +42,8 @@ impl ark30_client::Clock for LateClock {
 struct Root(PathBuf);
 impl Root {
     fn new() -> Self {
-        let path = PathBuf::from(format!(
-            "/private/tmp/ark30-cli-{}",
+        let path = std::env::temp_dir().join(format!(
+            "ark30-cli-{}",
             hex(&ark30_crypto::random_array::<16>().unwrap())
         ));
         let mut builder = std::fs::DirBuilder::new();
