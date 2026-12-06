@@ -3,7 +3,7 @@
 `ark30-alpha` is an additive, experimental adapter. It leaves existing SDK APIs
 and archived v1 artifacts intact. Its policy wire is `ARK-30/ALPHA-POLICY/1`;
 operational authorization uses real `ARK-30/2.0` envelopes, canonical CBOR,
-ML-DSA and SLH-DSA signatures from `ark30-crypto`. Reference units are local demo
+ML-DSA and SLH-DSA signatures from `hol-ark30-crypto`. Reference units are local demo
 units. This crate does not connect to a network, submit a spend, or claim a final
 standardized policy/recovery protocol.
 

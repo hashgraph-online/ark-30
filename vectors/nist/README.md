@@ -20,7 +20,7 @@ The subset includes complete groups for ML-DSA-65/87 and SLH-DSA-SHAKE-192s/256s
 
 ```sh
 python3 scripts/import_acvp.py --source-dir /path/to/downloads --check
-cargo test -p ark30-crypto --test nist --release --locked
+cargo test -p hol-ark30-crypto --test nist --release --locked
 ```
 
 The importer does not overwrite existing vectors. Retained hashes are also verified offline by scripts/check_corpus.py.

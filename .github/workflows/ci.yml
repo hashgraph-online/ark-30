@@ -21,12 +21,12 @@ jobs:
           cargo fmt --all -- --check
           cargo fetch --locked
           cargo test --release --workspace --all-features --locked --offline
-          cargo run --release --locked --offline -p ark30-adaptive --example authorize
+          cargo run --release --locked --offline -p hol-ark30-adaptive --example authorize
           python3 scripts/reference_vectors.py --check
           python3 scripts/check_corpus.py
           python3 scripts/check_ark_corpus.py
           python3 scripts/check_vendor.py
       - name: Exercise the file-backed signer and verifier
         run: |
-          cargo build --release --locked --offline -p ark30-adaptive
+          cargo build --release --locked --offline -p hol-ark30-adaptive
           python3 adaptive/tests/cli_workflow.py target/release/ark30-adaptive

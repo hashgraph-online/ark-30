@@ -1,5 +1,5 @@
 [package]
-name = "ark30-core"
+name = "hol-ark30-core"
 description = "Deterministic ARK-30 protocol model and authorization engine"
 version.workspace = true
 edition.workspace = true
@@ -9,6 +9,9 @@ homepage.workspace = true
 repository.workspace = true
 license.workspace = true
 readme.workspace = true
+
+[lib]
+name = "ark30_core"
 
 [dependencies]
 ark30-codec.workspace = true

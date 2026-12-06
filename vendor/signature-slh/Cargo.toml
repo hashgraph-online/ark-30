@@ -12,7 +12,7 @@
 [package]
 edition = "2021"
 rust-version = "1.72"
-name = "ark30-signature-slh"
+name = "hol-ark30-signature-slh"
 authors = ["RustCrypto Developers", "HOL (packaging)"]
 exclude = ["/Cargo.toml.orig", "/.cargo_vcs_info.json"]
 version = "2.3.0-pre.4"

@@ -8,13 +8,13 @@ on:
         required: true
         type: choice
         options:
-          - ark30-signature-slh
-          - ark30-slh-dsa
-          - ark30-codec
-          - ark30-crypto
-          - ark30-core
-          - ark30-keystore
-          - ark30-adaptive
+          - hol-ark30-signature-slh
+          - hol-ark30-slh-dsa
+          - hol-ark30-codec
+          - hol-ark30-crypto
+          - hol-ark30-core
+          - hol-ark30-keystore
+          - hol-ark30-adaptive
 
 permissions: {}
 
@@ -41,8 +41,8 @@ jobs:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
           case "$PACKAGE" in
-            ark30-signature-slh|ark30-slh-dsa) args=(--manifest-path vendor/Cargo.toml) ;;
-            ark30-codec|ark30-crypto|ark30-core|ark30-keystore|ark30-adaptive) args=(--locked) ;;
+            hol-ark30-signature-slh|hol-ark30-slh-dsa) args=(--manifest-path vendor/Cargo.toml) ;;
+            hol-ark30-codec|hol-ark30-crypto|hol-ark30-core|hol-ark30-keystore|hol-ark30-adaptive) args=(--locked) ;;
             *) exit 2 ;;
           esac
           cargo publish --registry crates-io -p "$PACKAGE" "${args[@]}" --dry-run

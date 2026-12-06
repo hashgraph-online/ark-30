@@ -4,7 +4,7 @@ The official Hiero SDK 0.45.0 uses stable signature 2.x through its Ed25519/ECDS
 
 These directories retain the **complete original public registry source** of slh-dsa 0.1.0 and signature 2.3.0-pre.4, including licenses, upstream tests, manifests and VCS metadata. The original normalized manifest is also retained as `Cargo.toml.upstream`. Only two normalized manifests change:
 
-- HOL packages the signature traits as `ark30-signature-slh` 2.3.0-pre.4 and SLH as `ark30-slh-dsa` 0.1.0. Both retain their upstream Rust library names and Apache-2.0 OR MIT licenses.
+- HOL packages the signature traits as `hol-ark30-signature-slh` 2.3.0-pre.4 and SLH as `hol-ark30-slh-dsa` 0.1.0. Both retain their upstream Rust library names and Apache-2.0 OR MIT licenses.
 - SLH's `signature` dependency selects the exact HOL traits package. Each manifest credits RustCrypto and HOL, points to HOL's homepage and excludes the two upstream filenames Cargo regenerates when packaging.
 
 The workspace declares the package names, exact versions and development paths. Cargo retains the names and versions in the distributed manifests. A consumer can therefore resolve both the SLH traits and the native SDK's stable signature traits without patching its workspace. Upstream sources remain outside workspace formatting and lints.

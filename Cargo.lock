@@ -295,37 +295,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "ark30-adaptive"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "ark30-codec",
- "ark30-core",
- "ark30-crypto",
- "ark30-keystore",
- "clap",
- "curve25519-dalek 5.1.0",
- "ed25519-dalek 3.0.0",
- "hex",
- "hiero-sdk",
- "rpassword",
- "secp256k1",
- "serde",
- "serde_json",
- "sha3 0.12.0",
- "tempfile",
- "zeroize",
-]
-
-[[package]]
 name = "ark30-alpha"
 version = "0.2.0"
 dependencies = [
- "ark30-codec",
- "ark30-core",
- "ark30-crypto",
- "ark30-keystore",
  "base64 0.22.1",
+ "hol-ark30-codec",
+ "hol-ark30-core",
+ "hol-ark30-crypto",
+ "hol-ark30-keystore",
  "libc",
  "serde",
  "serde_json",
@@ -336,10 +313,10 @@ dependencies = [
 name = "ark30-chain"
 version = "0.2.0"
 dependencies = [
- "ark30-codec",
- "ark30-core",
- "ark30-crypto",
- "ark30-slh-dsa",
+ "hol-ark30-codec",
+ "hol-ark30-core",
+ "hol-ark30-crypto",
+ "hol-ark30-slh-dsa",
  "libc",
  "serde_json",
  "zeroize",
@@ -351,15 +328,15 @@ version = "0.2.0"
 dependencies = [
  "ark30-chain",
  "ark30-client",
- "ark30-codec",
- "ark30-core",
- "ark30-crypto",
  "ark30-hedera",
- "ark30-keystore",
  "ark30-wallet",
  "base64 0.22.1",
  "clap",
  "hiero-sdk",
+ "hol-ark30-codec",
+ "hol-ark30-core",
+ "hol-ark30-crypto",
+ "hol-ark30-keystore",
  "libc",
  "rpassword",
  "serde",
@@ -373,40 +350,13 @@ name = "ark30-client"
 version = "0.2.0"
 dependencies = [
  "ark30-chain",
- "ark30-codec",
- "ark30-core",
- "ark30-crypto",
- "ark30-keystore",
  "ark30-wallet",
+ "hol-ark30-codec",
+ "hol-ark30-core",
+ "hol-ark30-crypto",
+ "hol-ark30-keystore",
  "serde_json",
  "tokio",
- "zeroize",
-]
-
-[[package]]
-name = "ark30-codec"
-version = "0.2.0"
-
-[[package]]
-name = "ark30-core"
-version = "0.2.0"
-dependencies = [
- "ark30-codec",
- "ark30-crypto",
- "sha2 0.10.9",
-]
-
-[[package]]
-name = "ark30-crypto"
-version = "0.2.0"
-dependencies = [
- "ark30-signature-slh",
- "ark30-slh-dsa",
- "getrandom 0.4.3",
- "ml-dsa",
- "rand_core 0.6.4",
- "serde_json",
- "sha3 0.12.0",
  "zeroize",
 ]
 
@@ -414,11 +364,11 @@ dependencies = [
 name = "ark30-derec"
 version = "0.2.0"
 dependencies = [
- "ark30-codec",
- "ark30-core",
- "ark30-crypto",
  "derec-library",
  "derec-proto",
+ "hol-ark30-codec",
+ "hol-ark30-core",
+ "hol-ark30-crypto",
  "serde",
  "serde_json",
  "sha2 0.10.9",
@@ -432,14 +382,14 @@ version = "0.2.0"
 dependencies = [
  "ark30-chain",
  "ark30-client",
- "ark30-codec",
- "ark30-core",
- "ark30-crypto",
- "ark30-keystore",
  "ark30-wallet",
  "base64 0.22.1",
  "hiero-sdk",
  "hiero-sdk-proto",
+ "hol-ark30-codec",
+ "hol-ark30-core",
+ "hol-ark30-crypto",
+ "hol-ark30-keystore",
  "prost 0.13.5",
  "reqwest",
  "serde",
@@ -452,53 +402,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "ark30-keystore"
-version = "0.2.0"
-dependencies = [
- "aes 0.8.4",
- "aes-gcm 0.10.3",
- "argon2",
- "ark30-codec",
- "ark30-crypto",
- "fs2",
- "ghash 0.5.1",
- "keyring",
- "libc",
- "polyval 0.6.2",
- "zeroize",
-]
-
-[[package]]
-name = "ark30-signature-slh"
-version = "2.3.0-pre.4"
-dependencies = [
- "rand_core 0.6.4",
-]
-
-[[package]]
-name = "ark30-slh-dsa"
-version = "0.1.0"
-dependencies = [
- "ark30-signature-slh",
- "digest 0.10.7",
- "hmac",
- "hybrid-array 0.2.3",
- "rand_core 0.6.4",
- "sha2 0.10.9",
- "sha3 0.10.9",
- "typenum",
- "zerocopy 0.7.35",
-]
-
-[[package]]
 name = "ark30-wallet"
 version = "0.2.0"
 dependencies = [
  "ark30-chain",
- "ark30-codec",
- "ark30-core",
- "ark30-crypto",
- "ark30-keystore",
+ "hol-ark30-codec",
+ "hol-ark30-core",
+ "hol-ark30-crypto",
+ "hol-ark30-keystore",
  "zeroize",
 ]
 
@@ -1970,6 +1881,95 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
 dependencies = [
  "digest 0.10.7",
+]
+
+[[package]]
+name = "hol-ark30-adaptive"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "curve25519-dalek 5.1.0",
+ "ed25519-dalek 3.0.0",
+ "hex",
+ "hiero-sdk",
+ "hol-ark30-codec",
+ "hol-ark30-core",
+ "hol-ark30-crypto",
+ "hol-ark30-keystore",
+ "rpassword",
+ "secp256k1",
+ "serde",
+ "serde_json",
+ "sha3 0.12.0",
+ "tempfile",
+ "zeroize",
+]
+
+[[package]]
+name = "hol-ark30-codec"
+version = "0.2.0"
+
+[[package]]
+name = "hol-ark30-core"
+version = "0.2.0"
+dependencies = [
+ "hol-ark30-codec",
+ "hol-ark30-crypto",
+ "sha2 0.10.9",
+]
+
+[[package]]
+name = "hol-ark30-crypto"
+version = "0.2.0"
+dependencies = [
+ "getrandom 0.4.3",
+ "hol-ark30-signature-slh",
+ "hol-ark30-slh-dsa",
+ "ml-dsa",
+ "rand_core 0.6.4",
+ "serde_json",
+ "sha3 0.12.0",
+ "zeroize",
+]
+
+[[package]]
+name = "hol-ark30-keystore"
+version = "0.2.0"
+dependencies = [
+ "aes 0.8.4",
+ "aes-gcm 0.10.3",
+ "argon2",
+ "fs2",
+ "ghash 0.5.1",
+ "hol-ark30-codec",
+ "hol-ark30-crypto",
+ "keyring",
+ "libc",
+ "polyval 0.6.2",
+ "zeroize",
+]
+
+[[package]]
+name = "hol-ark30-signature-slh"
+version = "2.3.0-pre.4"
+dependencies = [
+ "rand_core 0.6.4",
+]
+
+[[package]]
+name = "hol-ark30-slh-dsa"
+version = "0.1.0"
+dependencies = [
+ "digest 0.10.7",
+ "hmac",
+ "hol-ark30-signature-slh",
+ "hybrid-array 0.2.3",
+ "rand_core 0.6.4",
+ "sha2 0.10.9",
+ "sha3 0.10.9",
+ "typenum",
+ "zerocopy 0.7.35",
 ]
 
 [[package]]

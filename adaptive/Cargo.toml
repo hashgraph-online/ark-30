@@ -1,5 +1,5 @@
 [package]
-name = "ark30-adaptive"
+name = "hol-ark30-adaptive"
 version = "0.1.0"
 description = "Policy-selected ARK-30 signatures for existing accounts and post-quantum co-signers"
 edition.workspace = true
@@ -11,6 +11,13 @@ license.workspace = true
 readme = "README.md"
 keywords = ["post-quantum", "signatures", "crypto-agility", "identity"]
 categories = ["cryptography", "authentication"]
+
+[lib]
+name = "ark30_adaptive"
+
+[[bin]]
+name = "ark30-adaptive"
+path = "src/main.rs"
 
 [dependencies]
 anyhow = "=1.0.104"

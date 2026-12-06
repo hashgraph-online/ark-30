@@ -1,5 +1,5 @@
 [package]
-name = "ark30-crypto"
+name = "hol-ark30-crypto"
 description = "Replaceable post-quantum providers with opaque ARK-30 key custody"
 version.workspace = true
 edition.workspace = true
@@ -9,6 +9,9 @@ homepage.workspace = true
 repository.workspace = true
 license.workspace = true
 readme.workspace = true
+
+[lib]
+name = "ark30_crypto"
 
 [dependencies]
 ml-dsa.workspace = true
