@@ -35,7 +35,7 @@ def check():
             total += 1
         manifest = (directory / "Cargo.toml.upstream").read_text()
         name = package["original_name"]
-        local_name = {"signature": "ark30-signature-slh", "slh-dsa": "ark30-slh-dsa"}[name]
+        local_name = {"signature": "hol-ark30-signature-slh", "slh-dsa": "hol-ark30-slh-dsa"}[name]
         manifest = manifest.replace('authors = ["RustCrypto Developers"]\n', '')
         manifest = manifest.replace(f'name = "{name}"\n', (
             f'name = "{local_name}"\n'
@@ -47,7 +47,7 @@ def check():
         if name == "slh-dsa":
             old = '[dependencies.signature]\nversion = "2.3.0-pre.4"'
             assert manifest.count(old) == 1
-            manifest = manifest.replace(old, '[dependencies.signature]\npackage = "ark30-signature-slh"\npath = "../signature-slh"\nversion = "=2.3.0-pre.4"')
+            manifest = manifest.replace(old, '[dependencies.signature]\npackage = "hol-ark30-signature-slh"\npath = "../signature-slh"\nversion = "=2.3.0-pre.4"')
         assert (directory / "Cargo.toml").read_text() == manifest, identity
     assert seen == expected
     print(f"Verified {total} complete upstream files/licenses; two metadata-only manifest changes; no Rust source changes")

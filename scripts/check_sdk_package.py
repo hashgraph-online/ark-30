@@ -24,7 +24,7 @@ def check(bundle, work):
         assert hashlib.sha256(archive.read_bytes()).hexdigest() == checksums["package"], archive
         p = tomllib.loads((directory / "Cargo.toml").read_text())["package"]
         assert any("HOL" in a for a in p["authors"]), archive
-        if p["name"] in {"ark30-slh-dsa", "ark30-signature-slh"}:
+        if p["name"] in {"hol-ark30-slh-dsa", "hol-ark30-signature-slh"}:
             assert p["license"] == "Apache-2.0 OR MIT", archive
             continue
         assert p["license"] == "Apache-2.0" and (directory / "NOTICE").is_file(), archive
@@ -51,7 +51,7 @@ def check(bundle, work):
         if p["name"] != "sdk-consumer":
             assert Path(p["manifest_path"]).is_relative_to(sources), p["manifest_path"]
     subprocess.run([*cargo, "run", "--release", "--locked"], **options, check=True)
-    shutil.copyfile(package_dir("ark30-adaptive") / "examples/authorize.rs", src / "main.rs")
+    shutil.copyfile(package_dir("hol-ark30-adaptive") / "examples/authorize.rs", src / "main.rs")
     subprocess.run([*cargo, "run", "--release", "--locked"], **options, check=True)
 
     # Each example's own manifest must supply its development dependencies.

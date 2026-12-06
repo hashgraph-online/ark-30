@@ -1,5 +1,7 @@
 # ARK-30 Adaptive
 
+Add the library to a Rust project with `cargo add hol-ark30-adaptive@0.1.0` and import `ark30_adaptive`. Run `cargo install --locked --version 0.1.0 hol-ark30-adaptive` to install the CLI, then try `ark30-adaptive demo`.
+
 An ARK-30 ID can begin with post-quantum authority alone. Generate a public identifier with `Ark30Id::generate()` or `ark30-adaptive new-id`, use its canonical string in `Config::identity`, and omit `classical_algorithm` for a policy containing only Standard, Protected and Root. Enroll with an empty classical public key vector, or omit `--public-key` when using the CLI.
 
 For a classical or hybrid profile, enroll an Ed25519 or ECDSA (secp256k1) public key. A governed policy update can add a first or second classical key under the same ID. The optional `operation_accounts` map pins a specific classical algorithm to each named operation. The separate `account_requirements` configuration supports profiles that require both classical signatures. A wire transcript binds the chosen operation, algorithms and identity to the action. [Signing profiles](src/policy.rs)
@@ -11,9 +13,9 @@ This folder contains a Rust library, a local issuer and verifier CLI, sample pol
 From the repository root, run these commands with the workspace's Rust 1.88 toolchain and a C compiler. The demos generate disposable accounts and use real signatures throughout. After the locked dependencies have been fetched, add `--offline` to the Cargo commands for disconnected use.
 
 ```sh
-cargo run --release --locked -p ark30-adaptive -- demo --from adaptive/config/starter.json
-cargo run --release --locked -p ark30-adaptive -- demo --from adaptive/config/starter.json --algorithm ecdsa-secp256k1
-cargo run --release --locked -p ark30-adaptive -- demo --config adaptive/config/two-wallets.json
+cargo run --release --locked -p hol-ark30-adaptive -- demo --from adaptive/config/starter.json
+cargo run --release --locked -p hol-ark30-adaptive -- demo --from adaptive/config/starter.json --algorithm ecdsa-secp256k1
+cargo run --release --locked -p hol-ark30-adaptive -- demo --config adaptive/config/two-wallets.json
 ```
 
 The first two demos open a session with the original account, upgrade the same identity, approve invoices with hybrid signatures, and authorize a subsequent policy revision with the PQ Root. The last shows one setup using both wallet types. Its beneficiary change needs four signatures.
@@ -29,7 +31,7 @@ The first two demos open a session with the original account, upgrade the same i
 The file-backed CLI runs on Unix. Use a directory owned by the verifier user and writable only by that user. Set `ACCOUNT_PUBLIC_HEX` to your wallet's raw 32-byte Ed25519 key or compressed 33-byte SEC1 secp256k1 key in hexadecimal. Match `classical_algorithm` in the configuration. A Hiero public key exposes this encoding through `to_bytes_raw()`.
 
 ```sh
-cargo build --release --locked -p ark30-adaptive
+cargo build --release --locked -p hol-ark30-adaptive
 ark=./target/release/ark30-adaptive
 mkdir -m 700 adaptive-run
 "$ark" init --config adaptive/config/starter.json \
@@ -101,8 +103,8 @@ The next invoice now requires a PQ co-signature. Later revisions use the current
 ## Verify the implementation
 
 ```sh
-cargo test --release --locked -p ark30-adaptive
-cargo run --release --locked -p ark30-adaptive --example hiero_account
+cargo test --release --locked -p hol-ark30-adaptive
+cargo run --release --locked -p hol-ark30-adaptive --example hiero_account
 python3 adaptive/tests/cli_workflow.py target/release/ark30-adaptive
 ```
 

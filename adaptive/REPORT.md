@@ -87,4 +87,4 @@ The first enrollment and distribution of its fingerprint are trust decisions. In
 
 ## Reproduce the checks
 
-Run the protocol tests with `cargo test --release --locked -p ark30-adaptive`. The tests exercise the six profiles, policy upgrades, key commitments and stale-proof rejection. The Unix CLI test independently reconstructs signing bytes and drives two policy upgrades using a disposable account. The dependency versions for this edition are recorded in the workspace lockfile. [CLI workflow](tests/cli_workflow.py) · [Lockfile](../Cargo.lock) · [Dependency findings and trust boundaries](../SECURITY.md)
+Run the protocol tests with `cargo test --release --locked -p hol-ark30-adaptive`. The tests exercise the six profiles, policy upgrades, key commitments and stale-proof rejection. The Unix CLI test independently reconstructs signing bytes and drives two policy upgrades using a disposable account. The dependency versions for this edition are recorded in the workspace lockfile. [CLI workflow](tests/cli_workflow.py) · [Lockfile](../Cargo.lock) · [Dependency findings and trust boundaries](../SECURITY.md)

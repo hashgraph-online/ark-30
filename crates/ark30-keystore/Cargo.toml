@@ -1,5 +1,5 @@
 [package]
-name = "ark30-keystore"
+name = "hol-ark30-keystore"
 description = "Authenticated ARK-30 vaults, durable snapshots and wrapping-key storage"
 version.workspace = true
 edition.workspace = true
@@ -9,6 +9,9 @@ homepage.workspace = true
 repository.workspace = true
 license.workspace = true
 readme.workspace = true
+
+[lib]
+name = "ark30_keystore"
 
 [features]
 default = []

@@ -13,7 +13,7 @@ The full workspace includes Hiero SDK 0.45.0. Its cryptographic dependencies hav
 | `crypto-bigint` 0.5.5 via `k256` | Timing variability in operations intended to be constant-time. [RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html) |
 | `curve25519-dalek` 4.1.3 via `ed25519-dalek` 2.2.0 | An arithmetic error in the AVX-512 backend. [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html) |
 
-Hiero’s current dependency ranges exclude the patched major versions. Treat its integration as evaluation-only pending an upstream update and retest. The full lockfile also has unmaintained-package notices in optional integrations, including the Linux native keyring. To inspect a particular deployment, run `cargo audit` on its lockfile and compare its findings with `cargo tree -p ark30-adaptive -e normal,build` or the corresponding adapter tree.
+Hiero’s current dependency ranges exclude the patched major versions. Treat its integration as evaluation-only pending an upstream update and retest. The full lockfile also has unmaintained-package notices in optional integrations, including the Linux native keyring. To inspect a particular deployment, run `cargo audit` on its lockfile and compare its findings with `cargo tree -p hol-ark30-adaptive -e normal,build` or the corresponding adapter tree.
 
 ## Trust boundaries
 

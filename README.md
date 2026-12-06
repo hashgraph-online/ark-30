@@ -4,14 +4,25 @@
 
 ARK-30 lets an application keep the same identity as its signing keys and signature requirements change. An invoice service, for example, can enroll a supplier’s Ed25519 key today, require a post-quantum co-signature on invoices later, and keep the supplier’s approval history under one ARK-30 ID.
 
-This is HOL’s experimental Rust implementation. The SDK libraries are at **0.2.0**. The six-profile authorization API is **`ark30-adaptive` 0.1.0**, with wire identifier `ARK-30/ADAPTIVE/1`. [ARK-30 at HOL](https://hol.org/ark-30) · [Security and review status](SECURITY.md)
+This is HOL’s experimental Rust implementation. The SDK libraries are at **0.2.0**. The six-profile authorization API is **`hol-ark30-adaptive` 0.1.0**, with wire identifier `ARK-30/ADAPTIVE/1`. [ARK-30 at HOL](https://hol.org/ark-30) · [Security and review status](SECURITY.md)
+
+## Install with Cargo
+
+From a Rust project, add the library and install its command-line tool. Use `ark30_adaptive` in Rust and `ark30-adaptive` in the shell. Rust 1.88 or later and a C toolchain are required.
+
+```sh
+cargo add hol-ark30-adaptive@0.1.0
+cargo install --locked --version 0.1.0 hol-ark30-adaptive
+ark30-adaptive new-id
+ark30-adaptive demo
+```
 
 ## Try it from a download
 
 Download and extract the ZIP, or clone `https://github.com/hashgraph-online/ark-30.git`. Open the directory containing the top-level `Cargo.toml`. On macOS or Linux, install Rust through rustup and a C toolchain (Xcode Command Line Tools on macOS or `build-essential` on Debian/Ubuntu). The repository selects Rust 1.88.0. Cargo downloads the pinned dependencies on the first build. [Download the main branch ZIP](https://github.com/hashgraph-online/ark-30/archive/refs/heads/main.zip)
 
 ```sh
-cargo build --release --locked -p ark30-adaptive
+cargo build --release --locked -p hol-ark30-adaptive
 ./target/release/ark30-adaptive new-id
 ./target/release/ark30-adaptive demo --from adaptive/config/starter.json
 ```
@@ -28,7 +39,7 @@ With the SDK checkout beside your application, add the following dependency to t
 
 ```toml
 [dependencies]
-ark30-adaptive = { path = "../ark-30/adaptive" }
+hol-ark30-adaptive = { path = "../ark-30/adaptive" }
 ```
 
 The library exposes the issuer, public enrollment anchor, checkpoint and verifier. This example creates a public ID without provisioning a signing key.
@@ -46,7 +57,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 For a complete signing example, run the short Rust program below from the SDK checkout with the development prerequisites listed under **Verify the SDK**. It enrolls a new ID under ML-DSA-65, verifies an invoice approval and checks that the accepted proof cannot be reused. The wallet guide covers bringing an existing classical public key and keeping its private key with its current signer. [Rust example](adaptive/examples/authorize.rs) · [Wallet enrollment and migration](adaptive/README.md)
 
 ```sh
-cargo run --release --locked -p ark30-adaptive --example authorize
+cargo run --release --locked -p hol-ark30-adaptive --example authorize
 ```
 
 ## Why ARK-30

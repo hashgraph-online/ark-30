@@ -12,7 +12,7 @@
 [package]
 edition = "2021"
 rust-version = "1.75"
-name = "ark30-slh-dsa"
+name = "hol-ark30-slh-dsa"
 authors = ["RustCrypto Developers", "HOL (packaging)"]
 exclude = ["/Cargo.toml.orig", "/.cargo_vcs_info.json"]
 version = "0.1.0"
@@ -83,7 +83,7 @@ version = "0.10.8"
 default-features = false
 
 [dependencies.signature]
-package = "ark30-signature-slh"
+package = "hol-ark30-signature-slh"
 path = "../signature-slh"
 version = "=2.3.0-pre.4"
 features = ["rand_core"]
