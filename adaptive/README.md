@@ -1,6 +1,16 @@
 # ARK-30 Adaptive
 
-Add the library to a Rust project with `cargo add hol-ark30-adaptive@0.1.0` and import `ark30_adaptive`. Run `cargo install --locked --version 0.1.0 hol-ark30-adaptive` to install the CLI, then try `ark30-adaptive demo`.
+The invoice quickstart needs Rust 1.88.0 and a C compiler. Start in an empty directory.
+
+```sh
+cargo +1.88.0 new --bin invoice-demo
+cd invoice-demo
+cargo +1.88.0 add hol-ark30-adaptive@=0.1.1
+curl --fail --location --output src/main.rs https://raw.githubusercontent.com/hashgraph-online/ark-30/hol-ark30-adaptive-v0.1.1/adaptive/examples/authorize.rs
+cargo +1.88.0 run --release --locked
+```
+
+The program enrolls a disposable identity, signs invoice 1042, verifies the approval, and checks that accepting the same proof again fails. For the CLI, run `cargo install --locked --version 0.1.1 hol-ark30-adaptive`, then `ark30-adaptive demo`. HOL distributes the SDK under Apache-2.0. [Public source and license](https://github.com/hashgraph-online/ark-30/blob/hol-ark30-adaptive-v0.1.1/LICENSE)
 
 An ARK-30 ID can begin with post-quantum authority alone. Generate a public identifier with `Ark30Id::generate()` or `ark30-adaptive new-id`, use its canonical string in `Config::identity`, and omit `classical_algorithm` for a policy containing only Standard, Protected and Root. Enroll with an empty classical public key vector, or omit `--public-key` when using the CLI.
 

@@ -1,6 +1,6 @@
 [package]
 name = "hol-ark30-adaptive"
-version = "0.1.0"
+version = "0.1.1"
 description = "Policy-selected ARK-30 signatures for existing accounts and post-quantum co-signers"
 edition.workspace = true
 rust-version.workspace = true
