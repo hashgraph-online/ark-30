@@ -39,7 +39,7 @@ rand_core_06 = { package = "rand_core", version = "=0.6.4" }
 # SLH 0.1.0 explicitly uses pre.4; pre.7 changes its RNG API incompatibly.
 signature_slh = { package = "hol-ark30-signature-slh", path = "vendor/signature-slh", version = "=2.3.0-pre.4", features = ["rand_core"] }
 serde_json = { version = "=1.0.151" }
-serde = { version = "=1.0.229", features = ["derive"] }
+serde = { version = "=1.0.230", features = ["derive"] }
 ark30-core = { package = "hol-ark30-core", path = "crates/ark30-core", version = "0.2.0" }
 ark30-keystore = { package = "hol-ark30-keystore", path = "crates/ark30-keystore", version = "0.2.0" }
 ark30-chain = { path = "crates/ark30-chain", version = "0.2.0" }

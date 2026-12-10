@@ -4,15 +4,15 @@
 
 ARK-30 lets an application keep the same identity as its signing keys and signature requirements change. An invoice service, for example, can enroll a supplier’s Ed25519 key today, require a post-quantum co-signature on invoices later, and keep the supplier’s approval history under one ARK-30 ID.
 
-This is HOL’s experimental Rust implementation. The SDK libraries are at **0.2.0**. The six-profile authorization API is **`hol-ark30-adaptive` 0.1.0**, with wire identifier `ARK-30/ADAPTIVE/1`. [ARK-30 at HOL](https://hol.org/ark-30) · [Security and review status](SECURITY.md)
+This is HOL’s experimental Rust implementation. The SDK libraries are at **0.2.0**. The six-profile authorization API is **`hol-ark30-adaptive` 0.1.1**, with wire identifier `ARK-30/ADAPTIVE/1`. [ARK-30 at HOL](https://hol.org/ark-30) · [Security and review status](SECURITY.md)
 
 ## Install with Cargo
 
 From a Rust project, add the library and install its command-line tool. Use `ark30_adaptive` in Rust and `ark30-adaptive` in the shell. Rust 1.88 or later and a C toolchain are required.
 
 ```sh
-cargo add hol-ark30-adaptive@0.1.0
-cargo install --locked --version 0.1.0 hol-ark30-adaptive
+cargo add hol-ark30-adaptive@=0.1.1
+cargo install --locked --version 0.1.1 hol-ark30-adaptive
 ark30-adaptive new-id
 ark30-adaptive demo
 ```
@@ -35,11 +35,11 @@ The first command-line action prints a fresh `ark30:v1:` identifier. The second 
 
 ## Use it in a Rust application
 
-With the SDK checkout beside your application, add the following dependency to the application’s `Cargo.toml`.
+Add the published SDK to your application’s `Cargo.toml`.
 
 ```toml
 [dependencies]
-hol-ark30-adaptive = { path = "../ark-30/adaptive" }
+hol-ark30-adaptive = "=0.1.1"
 ```
 
 The library exposes the issuer, public enrollment anchor, checkpoint and verifier. This example creates a public ID without provisioning a signing key.
