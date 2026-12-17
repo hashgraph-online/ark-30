@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "adaptive-qualification"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+ark30_adaptive = { package = "hol-ark30-adaptive", version = "=0.2.0-beta.1", path = "../../sdk/adaptive", default-features = false, features = ["invoice"] }
+ark30_crypto = { package = "hol-ark30-crypto", version = "=0.2.0" }
+anyhow = "=1.0.104"
+ed25519-dalek = { version = "=3.0.0", default-features = false, features = ["fast", "zeroize"] }
+hex = "=0.4.3"
+rusqlite = { version = "=0.41.1", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tempfile = "=3.27.0"
+
+[profile.release]
+overflow-checks = true
+
+[lints.rust]
+unsafe_code = "forbid"

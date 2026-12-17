@@ -1,5 +1,6 @@
 //! Command-line reference issuer and independently pinned verifier.
 #![forbid(unsafe_code)]
+use ark30_adaptive::checked;
 mod cli_store;
 mod demo;
 
@@ -7,6 +8,7 @@ use anyhow::{Context, Result, ensure};
 use ark30_adaptive::{Anchor, Ark30Id, Checkpoint, Classical, MAX_PAYLOAD, Profile, Proof};
 use clap::{Args, Parser, Subcommand};
 use cli_store::{json, load, now, read, save, store, write_json, write_new};
+use serde_json::{Value, json};
 use std::{
     io::{self, Write},
     path::PathBuf,
@@ -15,9 +17,19 @@ use std::{
 #[derive(Parser)]
 #[command(
     name = "ark30-adaptive",
+    version,
     about = "ARK-30 signatures with policy-selected classical and post-quantum profiles"
 )]
 struct Cli {
+    /// Read requested vault passphrases as bounded newline-terminated stdin bytes.
+    #[arg(long, global = true)]
+    password_stdin: bool,
+    /// Return a stable, redacted JSON outcome on operational failure.
+    #[arg(long, global = true)]
+    json_errors: bool,
+    /// Emit one ARK-30/CLI/1 decision. Use --password-stdin for automation.
+    #[arg(long, global = true)]
+    json: bool,
     #[command(subcommand)]
     command: Command,
 }
@@ -49,6 +61,8 @@ struct Check {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Show package and wire versions, including in JSON mode.
+    Version,
     /// Generate a public ARK-30 ID independently of signing keys.
     NewId,
     /// Run locally with fresh disposable keys and real signatures.
@@ -116,6 +130,9 @@ enum Command {
     },
     /// Attach the external wallet's raw 64-byte signature to a prepared request.
     Attach {
+        /// Check slot, transcript and signature against this current checkpoint.
+        #[arg(long)]
+        state: Option<PathBuf>,
         #[arg(long)]
         request: PathBuf,
         #[arg(long)]
@@ -149,35 +166,140 @@ fn pin(value: &str) -> Result<[u8; 64]> {
     Ok(pin)
 }
 
-fn check(input: Check, accept: bool) -> Result<()> {
+fn check(input: Check, accept: bool, out: &mut dyn Write) -> Result<Reply> {
     let mut database = store(&input.action.state)?;
     let (state, previous) = load(&database)?;
     let payload = read(&input.action.payload, MAX_PAYLOAD)?;
-    let proof: Proof = json(&input.proof)?;
+    let proof = checked::proof(&read(&input.proof, checked::MAX_JSON)?)?;
+    let start = check_current(&state, &proof)?;
     let next = match input.require_profile {
         Some(profile) => {
-            state.verify_as(&proof, &input.action.operation, &payload, profile, now()?)?
+            state.verify_as(&proof, &input.action.operation, &payload, profile, start)?
         }
-        None => state.verify(&proof, &input.action.operation, &payload, now()?)?,
+        None => state.verify(&proof, &input.action.operation, &payload, start)?,
     };
     if accept {
-        ensure!(
-            (proof.issued_at..proof.expires_at).contains(&now()?),
-            "authorization expired during verification"
-        );
+        decision_time(proof.issued_at, proof.expires_at, start, now()?)?;
         save(&mut database, Some(previous), &next)?;
     }
     let outcome = if accept { "Accepted" } else { "Verified" };
-    println!(
+    writeln!(
+        out,
         "{outcome} {} at sequence {} with {:?}",
         proof.operation, proof.sequence, proof.profile
+    )?;
+    Ok((
+        outcome,
+        json!({"operation":proof.operation,"sequence":proof.sequence,
+        "profile":proof.profile,"committed":accept,"next_sequence":next.sequence()}),
+    ))
+}
+
+#[derive(Debug)]
+struct Decision(&'static str);
+impl std::fmt::Display for Decision {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.0)
+    }
+}
+impl std::error::Error for Decision {}
+
+fn check_current(state: &Checkpoint, proof: &Proof) -> Result<u64> {
+    if proof.sequence != state.sequence() || proof.anchor_id != state.anchor().fingerprint()? {
+        return Err(Decision("StaleCheckpoint").into());
+    }
+    let start = now()?;
+    decision_time(proof.issued_at, proof.expires_at, start, start)?;
+    Ok(start)
+}
+
+fn decision_time(issued: u64, expires: u64, start: u64, decision: u64) -> Result<()> {
+    if decision >= expires {
+        return Err(Decision("Expired").into());
+    }
+    ensure!(
+        issued <= start && start <= decision,
+        "clock outside authorization interval"
     );
     Ok(())
 }
 
+#[test]
+fn reject_clock_regression_at_commit() {
+    assert!(decision_time(5, 10, 5, 9).is_ok());
+    assert!(decision_time(5, 10, 5, 10).is_err());
+    assert!(decision_time(5, 10, 8, 7).is_err());
+    assert!(decision_time(5, 10, 4, 5).is_err());
+}
+
+type Reply = (&'static str, Value);
+
+fn envelope(ok: bool, code: &str, data: Value) -> Value {
+    json!({"schema":"ARK-30/CLI/1","version":env!("CARGO_PKG_VERSION"),
+        "protocol":ark30_adaptive::PROTOCOL,"ok":ok,"code":code,"data":data})
+}
+
 fn main() -> Result<()> {
-    match Cli::parse().command {
-        Command::NewId => println!("{}", Ark30Id::generate()?),
+    let cli = Cli::try_parse().unwrap_or_else(|error| {
+        if error.use_stderr() && std::env::args_os().any(|arg| arg == "--json") {
+            eprintln!("{}", envelope(false, "InvalidArguments", Value::Null));
+            std::process::exit(2);
+        }
+        error.exit()
+    });
+    let machine = cli.json;
+    let legacy = cli.json_errors;
+    let mut sink = io::sink();
+    let mut stdout = io::stdout();
+    let out: &mut dyn Write = if machine { &mut sink } else { &mut stdout };
+    match run(cli, out) {
+        Ok((code, data)) => {
+            if machine {
+                println!("{}", envelope(true, code, data));
+            }
+        }
+        Err(error) => {
+            if !machine && !legacy {
+                return Err(error);
+            }
+            use ark30_keystore::Error;
+            let code = match error.downcast_ref::<Error>() {
+                Some(Error::CommitUncertain) => "CommitUncertain",
+                Some(Error::Conflict) => "Busy",
+                Some(Error::Storage | Error::KeyUnavailable) => "Unavailable",
+                _ if error.is::<io::Error>() => "Unavailable",
+                _ => error
+                    .downcast_ref::<Decision>()
+                    .map_or("Rejected", |decision| decision.0),
+            };
+            let result = if machine {
+                envelope(false, code, Value::Null)
+            } else {
+                json!({"code":code})
+            };
+            eprintln!("{result}");
+            std::process::exit(1);
+        }
+    }
+    Ok(())
+}
+
+fn run(cli: Cli, output: &mut dyn Write) -> Result<Reply> {
+    Ok(match cli.command {
+        Command::Version => {
+            writeln!(
+                output,
+                "ark30-adaptive {} {}",
+                env!("CARGO_PKG_VERSION"),
+                ark30_adaptive::PROTOCOL
+            )?;
+            ("Version", json!({"package":env!("CARGO_PKG_NAME")}))
+        }
+        Command::NewId => {
+            let identity = Ark30Id::generate()?.to_string();
+            writeln!(output, "{identity}")?;
+            ("Generated", json!({"identity":identity}))
+        }
         Command::Demo {
             config,
             from,
@@ -187,29 +309,45 @@ fn main() -> Result<()> {
                 Some(file) => json(&file)?,
                 None => serde_json::from_str(include_str!("../config/example.json"))?,
             };
-            demo::run(config, from.as_deref().map(json).transpose()?, algorithm)?;
+            let sequence = demo::run(
+                config,
+                from.as_deref().map(json).transpose()?,
+                algorithm,
+                output,
+            )?;
+            ("DemoCompleted", json!({"sequence":sequence}))
         }
         Command::Init {
             config,
             public_key,
             additional_public_key,
             out,
-        } => cli_store::enroll(
-            json(&config)?,
-            public_key.map(hex::decode).transpose()?.unwrap_or_default(),
-            additional_public_key
-                .map(hex::decode)
-                .transpose()?
-                .unwrap_or_default(),
-            &out,
-        )?,
+        } => {
+            let fingerprint = cli_store::enroll(
+                json(&config)?,
+                public_key.map(hex::decode).transpose()?.unwrap_or_default(),
+                additional_public_key
+                    .map(hex::decode)
+                    .transpose()?
+                    .unwrap_or_default(),
+                &out,
+                cli.password_stdin,
+            )?;
+            writeln!(output, "Enrollment fingerprint {fingerprint}")?;
+            ("Enrolled", json!({"fingerprint":fingerprint}))
+        }
         Command::Fingerprint { anchor, raw } => {
+            ensure!(!(raw && cli.json), "choose either --raw or --json");
             let fingerprint = json::<Anchor>(&anchor)?.fingerprint()?;
             if raw {
-                io::stdout().lock().write_all(&fingerprint)?;
+                output.write_all(&fingerprint)?;
             } else {
-                println!("{}", hex::encode(fingerprint));
+                writeln!(output, "{}", hex::encode(fingerprint))?;
             }
+            (
+                "Fingerprint",
+                json!({"fingerprint":hex::encode(fingerprint)}),
+            )
         }
         Command::Trust {
             anchor,
@@ -218,10 +356,15 @@ fn main() -> Result<()> {
         } => {
             let initial = Checkpoint::install(json(&anchor)?, &pin(&expected)?)?;
             save(&mut store(&state)?, None, &initial)?;
-            println!(
+            writeln!(
+                output,
                 "Installed revision {} at sequence 0",
                 initial.anchor().config.version
-            );
+            )?;
+            (
+                "Installed",
+                json!({"revision":initial.anchor().config.version,"sequence":0}),
+            )
         }
         Command::Prepare {
             action,
@@ -239,7 +382,8 @@ fn main() -> Result<()> {
                     .0
             } else {
                 let path = vault.context("selected profile requires --vault")?;
-                let (mut vault, mut issuer) = cli_store::unlock(state.anchor(), &path)?;
+                let (mut vault, mut issuer) =
+                    cli_store::unlock(state.anchor(), &path, cli.password_stdin)?;
                 let (proof, _) = state.prepare(
                     &action.operation,
                     &payload,
@@ -251,14 +395,19 @@ fn main() -> Result<()> {
                 proof
             };
             write_json(&out, &proof)?;
-            println!(
+            writeln!(
+                output,
                 "Prepared {} at sequence {} with {:?}",
                 proof.operation, proof.sequence, selected
-            );
+            )?;
+            (
+                "Prepared",
+                json!({"operation":proof.operation,"sequence":proof.sequence,"profile":selected}),
+            )
         }
         Command::Message { check, out } => {
             let (state, _) = load(&store(&check.action.state)?)?;
-            let proof: Proof = json(&check.proof)?;
+            let proof = checked::proof(&read(&check.proof, checked::MAX_JSON)?)?;
             if let Some(profile) = check.require_profile {
                 ensure!(proof.profile == profile, "unexpected signing profile");
             }
@@ -266,14 +415,43 @@ fn main() -> Result<()> {
             let message =
                 state.signing_message(&proof, &check.action.operation, &payload, now()?)?;
             write_new(&out, &message)?;
+            ("Message", json!({"bytes":message.len()}))
         }
         Command::Attach {
+            state,
             request,
             signature,
             additional,
             out,
         } => {
-            let mut proof: Proof = json(&request)?;
+            let mut proof = checked::proof(&read(&request, checked::MAX_JSON)?)?;
+            let signature = read(&signature, 64)?;
+            ensure!(signature.len() == 64, "expected 64 raw signature bytes");
+            let validated = state.is_some();
+            if let Some(path) = state {
+                let (checkpoint, _) = load(&store(&path)?)?;
+                check_current(&checkpoint, &proof)?;
+                let anchor = checkpoint.anchor();
+                let primary = anchor
+                    .config
+                    .classical_algorithm
+                    .context("PQ-only policy")?;
+                let (algorithm, key) = if additional {
+                    (primary.other(), &anchor.additional_key)
+                } else {
+                    (primary, &anchor.account_key)
+                };
+                ensure!(
+                    anchor
+                        .config
+                        .accounts_for(&proof.operation, proof.profile)
+                        .contains(&algorithm),
+                    "unrequested account signature"
+                );
+                let message =
+                    checkpoint.signing_message(&proof, &proof.operation, &proof.payload, now()?)?;
+                algorithm.verify(key, &message, &signature)?;
+            }
             let slot = if additional {
                 &mut proof.additional_signature
             } else {
@@ -283,12 +461,15 @@ fn main() -> Result<()> {
                 proof.profile.has_classical() && slot.is_empty(),
                 "no open account signature slot"
             );
-            *slot = read(&signature, 64)?;
-            ensure!(slot.len() == 64, "expected 64 raw signature bytes");
+            *slot = signature;
             write_json(&out, &proof)?;
+            (
+                "Attached",
+                json!({"validated":validated,"additional":additional}),
+            )
         }
-        Command::Verify(input) => check(input, false)?,
-        Command::Accept(input) => check(input, true)?,
+        Command::Verify(input) => check(input, false, output)?,
+        Command::Accept(input) => check(input, true, output)?,
         Command::Upgrade {
             state,
             proof,
@@ -297,19 +478,21 @@ fn main() -> Result<()> {
         } => {
             let mut database = store(&state)?;
             let (current, previous) = load(&database)?;
-            let proof: Proof = json(&proof)?;
-            let next = current.upgrade(&proof, json(&anchor)?, &pin(&expected)?, now()?)?;
-            ensure!(
-                (proof.issued_at..proof.expires_at).contains(&now()?),
-                "upgrade expired during verification"
-            );
+            let proof = checked::proof(&read(&proof, checked::MAX_JSON)?)?;
+            let start = check_current(&current, &proof)?;
+            let next = current.upgrade(&proof, json(&anchor)?, &pin(&expected)?, start)?;
+            decision_time(proof.issued_at, proof.expires_at, start, now()?)?;
             save(&mut database, Some(previous), &next)?;
-            println!(
+            writeln!(
+                output,
                 "Installed revision {} at sequence {}",
                 next.anchor().config.version,
                 next.sequence()
-            );
+            )?;
+            (
+                "Upgraded",
+                json!({"revision":next.anchor().config.version,"sequence":next.sequence()}),
+            )
         }
-    }
-    Ok(())
+    })
 }

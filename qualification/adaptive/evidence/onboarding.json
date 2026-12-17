@@ -1,0 +1,36 @@
+{
+  "betaSha256": "08cad8e62bba860d9c9a2b8d338841d06578bdb1db9c91af28f61e500163f7ae",
+  "independentDevelopers": 0,
+  "scope": "Automated offline source installs. Excludes downloads and toolchain setup.",
+  "runs": [
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--example",
+        "authorize"
+      ],
+      "elapsedSeconds": 11.78,
+      "expectedOutput": "Replay rejected.",
+      "passed": true
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "invoice",
+        "--example",
+        "invoice"
+      ],
+      "elapsedSeconds": 18.82,
+      "expectedOutput": "Two approvals, one cancellation, no payments.",
+      "passed": true
+    }
+  ]
+}

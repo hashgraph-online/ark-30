@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 import tomllib
 
+from check_licenses import check_package
+
 
 def check(bundle, work):
     sources = bundle / "sources"
@@ -27,13 +29,23 @@ def check(bundle, work):
         if p["name"] in {"hol-ark30-slh-dsa", "hol-ark30-signature-slh"}:
             assert p["license"] == "Apache-2.0 OR MIT", archive
             continue
-        assert p["license"] == "Apache-2.0" and (directory / "NOTICE").is_file(), archive
-        assert "END OF TERMS AND CONDITIONS" in (directory / "LICENSE").read_text(), archive
+        check_package(p, (directory / "LICENSE").read_bytes(), (directory / "NOTICE").read_bytes())
+        if (directory / "LICENSE-HOL").exists():
+            raise ValueError(f"Conflicting license in {archive}")
+        if p["name"] == "hol-ark30-adaptive" and p["version"] == "0.2.0-beta.1" and p.get("publish") is not False:
+            raise ValueError(f"Adaptive publication changed in {archive}")
         assert p["repository"] == "https://github.com/hashgraph-online/ark-30", archive
         packages[p["name"]] = p["version"]
 
     def package_dir(name):
-        return sources / f"{name}-{packages[name]}"
+        # A bundle may be under a workspace's dist/ or target/ directory.
+        # Run its examples in an isolated copy so Cargo cannot inherit that
+        # parent workspace or write build state back to the vendored sources.
+        original = sources / f"{name}-{packages[name]}"
+        isolated = work / "examples" / original.name
+        if not isolated.exists():
+            shutil.copytree(original, isolated)
+        return isolated
 
     # Use plain version requirements. Even the signing fixture comes from the archive.
     (work / "Cargo.toml").write_text(
@@ -53,6 +65,10 @@ def check(bundle, work):
     subprocess.run([*cargo, "run", "--release", "--locked"], **options, check=True)
     shutil.copyfile(package_dir("hol-ark30-adaptive") / "examples/authorize.rs", src / "main.rs")
     subprocess.run([*cargo, "run", "--release", "--locked"], **options, check=True)
+    if packages["hol-ark30-adaptive"] == "0.2.0-beta.1":
+        subprocess.run([*cargo, "run", "--release", "--locked", "--example", "invoice",
+                        "--no-default-features", "--features", "invoice", "--manifest-path",
+                        package_dir("hol-ark30-adaptive") / "Cargo.toml"], **options, check=True)
 
     # Each example's own manifest must supply its development dependencies.
     for name in ("ark30-chain", "ark30-client"):

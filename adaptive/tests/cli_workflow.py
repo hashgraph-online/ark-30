@@ -1,7 +1,7 @@
 """Exercise the installed CLI, its vault prompts and an independent Ed25519 wallet.
 
-Usage: python3 adaptive/tests/cli_workflow.py target/release/ark30-adaptive
-Requires Unix, Python 3 and OpenSSL 3. All keys belong to a temporary test fixture.
+Usage: python3 tests/cli_workflow.py target/release/ark30-adaptive [--stdin]
+Requires Unix, Python 3 and OpenSSL 3 or later. All keys belong to a temporary test fixture.
 """
 
 import errno
@@ -32,8 +32,28 @@ def run(*args, fail=False):
     return result.stdout
 
 
+def decision(code, *args, status=0):
+    result = subprocess.run([BIN, "--json", *args], capture_output=True)
+    assert result.returncode == status, (code, result.stderr)
+    assert not (result.stdout if status else result.stderr)
+    output = json.loads(result.stderr if status else result.stdout)
+    assert output["schema"] == "ARK-30/CLI/1"
+    assert output["version"] == VERSION and output["protocol"] == "ARK-30/ADAPTIVE/1"
+    assert output["ok"] is (status == 0) and output["code"] == code
+    if status:
+        assert output["data"] is None
+        assert len(output) == 6
+    return output["data"]
+
+
 def terminal(args, prompts, fail=False):
     """Wait for each prompt before submitting a disposable fixture passphrase."""
+    if "--stdin" in sys.argv[2:]:
+        data = "".join(password + "\n" for _, password in prompts).encode()
+        result = subprocess.run([BIN, "--password-stdin", "--json", *args], input=data, capture_output=True)
+        assert (result.returncode != 0) == fail, (args[0], result.stderr)
+        assert json.loads(result.stderr if fail else result.stdout)["ok"] is not fail
+        return
     pid, fd = pty.fork()
     if pid == 0:
         os.execv(BIN, [str(BIN), *map(str, args)])
@@ -141,8 +161,10 @@ def workflow(base):
     run(BIN, "init", "--config", CONFIG / "starter.json", "--public-key", public, "--out", starter)
     starter_anchor = starter / "anchor.json"
     pin = run(BIN, "fingerprint", "--anchor", starter_anchor).decode().strip()
-    run(BIN, "trust", "--anchor", starter_anchor, "--pin", "00" * 64, "--state", state, fail=True)
-    run(BIN, "trust", "--anchor", starter_anchor, "--pin", pin, "--state", state)
+    decision("Rejected", "trust", "--anchor", starter_anchor, "--pin", "00" * 64, "--state", state, status=1)
+    assert not state.exists()
+    assert decision("Installed", "trust", "--anchor", starter_anchor, "--pin", pin, "--state", state) == {
+        "revision": 1, "sequence": 0}
     run(BIN, "trust", "--anchor", starter_anchor, "--pin", pin, "--state", state, fail=True)
     password_prompts = [("New operational PQ passphrase: ", OPS_PASS), ("Confirm passphrase: ", OPS_PASS),
                         ("New offline Root passphrase: ", ROOT_PASS), ("Confirm passphrase: ", ROOT_PASS)]
@@ -167,26 +189,30 @@ def workflow(base):
         assert msg.read_bytes() == reference(json.loads(state.read_text()), json.loads(req.read_text()))
         if account:
             run("openssl", "pkeyutl", "-sign", "-rawin", "-inkey", key, "-in", msg, "-out", sig)
-            run(BIN, "attach", "--request", req, "--signature", sig, "--out", proof)
+            assert decision("Attached", "attach", "--state", state, "--request", req,
+                            "--signature", sig, "--out", proof)["validated"]
         else:
             proof = req
         print(f"{tag:<12} {json.loads(req.read_text())['profile']:<18} {proof.stat().st_size:>7} public JSON bytes")
         return [*action, "--proof", proof]
 
     pre = request("pre", "invoice.approve", b"invoice-1")
-    run(BIN, "verify", *pre)
+    assert not decision("Verified", "verify", *pre)["committed"]
     contenders = [subprocess.Popen([BIN, "accept", *pre], stdout=subprocess.PIPE, stderr=subprocess.PIPE) for _ in range(2)]
     for contender in contenders:
         contender.communicate()
     assert sorted(p.returncode == 0 for p in contenders) == [False, True]
-    run(BIN, "accept", *pre, fail=True)
+    decision("StaleCheckpoint", "accept", *pre, status=1)
+    legacy = subprocess.run([BIN, "--json-errors", "accept", *pre], capture_output=True)
+    assert legacy.returncode == 1 and json.loads(legacy.stderr) == {"code": "StaleCheckpoint"}
     update = request("update", "policy.upgrade", successor_id)
     run(BIN, "upgrade", "--state", state, "--proof", update[-1], "--anchor", successor, "--pin", successor_id.hex())
     run(BIN, "verify", *pre, fail=True)
     for n in (1, 2):
         args = request(f"hybrid{n}", "invoice.approve", f"invoice-{n + 1}".encode(), vault="pq.vault")
         run(BIN, "verify", *args, "--require-profile", "hybrid-protected", fail=True)
-        run(BIN, "accept", *args, "--require-profile", "hybrid-standard")
+        accepted = decision("Accepted", "accept", *args, "--require-profile", "hybrid-standard")
+        assert accepted["committed"] and accepted["next_sequence"] == n + 2
         run(BIN, "accept", *args, fail=True)
     protected = request("protected", "session.open", b"elevated session", vault="pq.vault", profile="hybrid-protected")
     run(BIN, "accept", *protected, "--require-profile", "hybrid-protected")
@@ -238,6 +264,11 @@ def pq_only_identity(base):
 
 
 if __name__ == "__main__":
+    name, VERSION = run(BIN, "--version").decode().split()
+    assert name == "ark30-adaptive"
+    assert decision("Version", "version")["package"] == "hol-ark30-adaptive"
+    decision("InvalidArguments", "missing-command", status=2)
+    assert decision("DemoCompleted", "demo", "--from", CONFIG / "starter.json")["sequence"] == 9
     with tempfile.TemporaryDirectory(prefix="ark30-adaptive-test-") as directory:
         workflow(Path(directory))
         pq_only_identity(Path(directory))

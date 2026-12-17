@@ -1,0 +1,146 @@
+{
+  "checked": "2026-12-17",
+  "repository": "hashgraph-online/ark-30",
+  "pullRequest": "https://github.com/hashgraph-online/ark-30/pull/3",
+  "head": "37745bbd738829b058045b7ebca88d5b29fbe1926db89766c83c4c709313c8ec",
+  "base": "558c3ef208195682d3663022bc8b174114964d892b1d49ded2777069c3bb2806",
+  "merged": false,
+  "state": "open",
+  "tag": "hol-ark30-adaptive-v0.1.1",
+  "tagResolution": 404,
+  "workflowRuns": [
+    {
+      "id": 48589752988,
+      "name": "Rust SDK",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "archive": "hol-ark30-adaptive-0.1.1.crate",
+  "sha256": "9f659335d68cbf03ffc1dbfc9b0eff9171fa5ecd9fed2551dfd53546dbf3b87c",
+  "method": "Compared the archive bytes decoded as UTF-8 against GitHub Contents responses at the PR head. Cargo.toml.orig maps to the repository manifest.",
+  "matches": {
+    "Cargo.toml.orig": {
+      "path": "adaptive/Cargo.toml",
+      "blob": "0978300ed869504191aa8352a11f84ca2a3279c16927369cc9cdd7ea387913e7",
+      "exact": true,
+      "sha256": "5a95e370c2557dfaad2257a117c4a358b8bdd46bfec1d4c8c07053f857ff5f8c"
+    },
+    "LICENSE": {
+      "path": "adaptive/LICENSE",
+      "blob": "81fbaf6d7a24a013d2c8588c428e559917d23403cf3de65ead263df54b05b851",
+      "exact": true,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "NOTICE": {
+      "path": "adaptive/NOTICE",
+      "blob": "d0a8fbdddb2ac000a1f33a2520e485d9c45c6fd15fd9b33b36fc10986365ad74",
+      "exact": true,
+      "sha256": "1b56381dc522748ffc46db3ca65b5feb842b98d11315af1d79790651cc69fc2e"
+    },
+    "README.md": {
+      "path": "adaptive/README.md",
+      "blob": "4bfadf754637368d5479ed6025e5355d68e63f7c11ed92e390c157309d2bc9c9",
+      "exact": true,
+      "sha256": "0204634453153bccc0471f5113048576405068ab8f5ccb513596d91a0523cb76"
+    },
+    "REPORT.md": {
+      "path": "adaptive/REPORT.md",
+      "blob": "4ce7ab01615d7f0f2ab42d7adda9f88ae993c63939056ac141630e678486c091",
+      "exact": true,
+      "sha256": "a0c3024047afb4986dfb425463440507c6ac518397f153fb46a839cae976a837"
+    },
+    "config/example.json": {
+      "path": "adaptive/config/example.json",
+      "blob": "3bd8c910bd53ec148d3beb79d413e53a1b3e18518eeea9740f7ece9164e6800c",
+      "exact": true,
+      "sha256": "d3843d4cc994e00e037b9edcf63e9c162b057ec05afd2180030ab42f8c861d42"
+    },
+    "config/starter.json": {
+      "path": "adaptive/config/starter.json",
+      "blob": "0e39168e92dc9837138440080f4d36be86afa66f9f804eef3a227288f71793bc",
+      "exact": true,
+      "sha256": "38b90907e0d4b25adac1d4dd2492b2763e52a4d849f1855aa27ffff658e4c1e6"
+    },
+    "config/two-wallets.json": {
+      "path": "adaptive/config/two-wallets.json",
+      "blob": "bd6cba54f8f51365450dd4906f62080a344c0d13a58ddf6188f59c9b101155ec",
+      "exact": true,
+      "sha256": "088ee1cf57506683b3e2d2c760962bb4422a7c691754f8b9e9db1b05088dc564"
+    },
+    "examples/authorize.rs": {
+      "path": "adaptive/examples/authorize.rs",
+      "blob": "09bf3361b585a6cc8536149044bd7750590a471b24c5d4c1c0963fc42a25dc1e",
+      "exact": true,
+      "sha256": "973de8053f87b9f5e3d1bbc902955692bf0daad81242c7bc98e9ce54d7bf38bf"
+    },
+    "examples/hiero_account.rs": {
+      "path": "adaptive/examples/hiero_account.rs",
+      "blob": "ac6bf04b72c648fcb8c916701947aea3d71f9d699fc8c82773e97c8e17926c1a",
+      "exact": true,
+      "sha256": "80807899c1b0b0a1bc8f5628b64532a6b10a0c9e0cbeb90a638c9e0fc25ac34f"
+    },
+    "src/classical.rs": {
+      "path": "adaptive/src/classical.rs",
+      "blob": "2aa70038408db618a56c3389d2111c2c95ffade4a4b9064cba611049c79696f3",
+      "exact": true,
+      "sha256": "9af1371c110db004d964b2bf492dbec6342b68173b236f941e3a2889fedfa075"
+    },
+    "src/cli_store.rs": {
+      "path": "adaptive/src/cli_store.rs",
+      "blob": "dd94cc1a7d6f608c2f00389dadc61b11ea36ef230246caaa1c8d8bc06aedd671",
+      "exact": true,
+      "sha256": "b2353c12a0ca157e4c3e5f6c541c303f6b0079fe9ead246abc24296f9b4d3e47"
+    },
+    "src/demo.rs": {
+      "path": "adaptive/src/demo.rs",
+      "blob": "9bcb2036697e06809b4af1855d13337164ed4bdc69b9f4a6f201e854ed87a754",
+      "exact": true,
+      "sha256": "7b2f0417fadd2d74118b20666b14b5159250eca7f5a85b9c41a5caa90e16d081"
+    },
+    "src/lib.rs": {
+      "path": "adaptive/src/lib.rs",
+      "blob": "d5d7eb161c01a70a34184dc99ee42939fe357df5e48d3ff1271858a3c396a769",
+      "exact": true,
+      "sha256": "9a45783e001489e56f2a329b944a2a84de78db55ab21181e3de02625964d588a"
+    },
+    "src/main.rs": {
+      "path": "adaptive/src/main.rs",
+      "blob": "20a830438ddddffe06ee8378954e2aba26787aab4460b84bbfe322934c61fabb",
+      "exact": true,
+      "sha256": "f7449296ae716904749bda048a282a2f3e1a3672de6289c0b28330794558d563"
+    },
+    "src/policy.rs": {
+      "path": "adaptive/src/policy.rs",
+      "blob": "232880e9b97c941891d64aa08f9f33d5cea371fc1740bb509102d34ee9dec171",
+      "exact": true,
+      "sha256": "265119c5800cd5459c8ce0c3ae56452680db6ad1b9c1c4fd851e7e4b2de7fb43"
+    },
+    "src/signer.rs": {
+      "path": "adaptive/src/signer.rs",
+      "blob": "171a76ac233884785bb39949024d3c6424dad19e42bcb93f27ed9f5039deb970",
+      "exact": true,
+      "sha256": "07bf096cd2381740d9c279f9c47865016b1f802cc7e4b5aa3afab44f739d30df"
+    },
+    "tests/cli_workflow.py": {
+      "path": "adaptive/tests/cli_workflow.py",
+      "blob": "7a365d7839d15fd9276c9d5bf53fef50e6b8c636d1b9e0ccf9724240f4bd606e",
+      "exact": true,
+      "sha256": "57ec3d046669cba61a8ee67fdf820687ae313a94d91a0f19ac053ccfa790cca9"
+    },
+    "tests/protocol.rs": {
+      "path": "adaptive/tests/protocol.rs",
+      "blob": "31261797a1367adc7535dccf361c2c8e59fc792a226bd293c68bae229febabdb",
+      "exact": true,
+      "sha256": "19dc323bb86e4d35339c3ef50a46a10cc004151d591b9501a51204b558bee6c2"
+    }
+  },
+  "generated": [
+    "Cargo.lock",
+    "Cargo.toml"
+  ],
+  "pages": {
+    "https://hol.org/ark-30": "0.1.0",
+    "https://hol.org/ark-30/developers": "0.1.0"
+  }
+}

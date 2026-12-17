@@ -4,18 +4,23 @@
 
 ARK-30 lets an application keep the same identity as its signing keys and signature requirements change. An invoice service, for example, can enroll a supplier’s Ed25519 key today, require a post-quantum co-signature on invoices later, and keep the supplier’s approval history under one ARK-30 ID.
 
-This is HOL’s experimental Rust implementation. The SDK libraries are at **0.2.0**. The six-profile authorization API is **`hol-ark30-adaptive` 0.1.1**, with wire identifier `ARK-30/ADAPTIVE/1`. [ARK-30 at HOL](https://hol.org/ark-30) · [Security and review status](SECURITY.md)
+This is HOL’s experimental Rust implementation. The SDK libraries are at **0.2.0**. The six-profile authorization API is **`hol-ark30-adaptive` 0.2.0-beta.1 (local review)**, with wire identifier `ARK-30/ADAPTIVE/1`. [ARK-30 at HOL](https://hol.org/ark-30) · [Security and review status](SECURITY.md)
 
-## Install with Cargo
+## Local release review
 
-From a Rust project, add the library and install its command-line tool. Use `ark30_adaptive` in Rust and `ark30-adaptive` in the shell. Rust 1.88 or later and a C toolchain are required.
+The maintenance and beta candidates use [Apache-2.0](LICENSE). Test them with disposable data.
+The manifests disable publication to crates.io while HOL checks the release.
 
 ```sh
-cargo add hol-ark30-adaptive@=0.1.1
-cargo install --locked --version 0.1.1 hol-ark30-adaptive
-ark30-adaptive new-id
-ark30-adaptive demo
+cargo run --release --locked -p hol-ark30-adaptive --features invoice --example invoice
+python3 -B scripts/check_adaptive_archives.py --test
 ```
+
+Expect two approvals and one cancellation at sequence 3. See [wallet integration](adaptive/WALLET.md)
+and [migration limits](adaptive/CHANGELOG.md). The isolated package locks omit the workspace's Hiero
+integration. Check both graphs before enabling any additional adapter.
+The [qualification record](docs/adaptive-release-gates.md) includes local measurements,
+reproduction commands, outstanding reviews and the operator runbook.
 
 ## Try it from a download
 
@@ -35,11 +40,11 @@ The first command-line action prints a fresh `ark30:v1:` identifier. The second 
 
 ## Use it in a Rust application
 
-Add the published SDK to your application’s `Cargo.toml`.
+Add the local SDK to your application’s `Cargo.toml`.
 
 ```toml
 [dependencies]
-hol-ark30-adaptive = "=0.1.1"
+hol-ark30-adaptive = { path = "../ark-30/adaptive", version = "=0.2.0-beta.1" }
 ```
 
 The library exposes the issuer, public enrollment anchor, checkpoint and verifier. This example creates a public ID without provisioning a signing key.
@@ -54,7 +59,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-For a complete signing example, run the short Rust program below from the SDK checkout with the development prerequisites listed under **Verify the SDK**. It enrolls a new ID under ML-DSA-65, verifies an invoice approval and checks that the accepted proof cannot be reused. The wallet guide covers bringing an existing classical public key and keeping its private key with its current signer. [Rust example](adaptive/examples/authorize.rs) · [Wallet enrollment and migration](adaptive/README.md)
+For a complete signing example, run the short Rust program below from the SDK checkout with the development prerequisites listed under **Verify the SDK**. It enrolls a new ID under ML-DSA-65, verifies an invoice approval and checks that the accepted proof cannot be reused. The wallet guide covers bringing an existing classical public key and keeping its private key with its current signer. [Rust example](adaptive/examples/authorize.rs) · [Wallet enrollment and migration](adaptive/WALLET.md)
 
 ```sh
 cargo run --release --locked -p hol-ark30-adaptive --example authorize
@@ -107,4 +112,8 @@ python3 scripts/check_vendor.py
 | [Chain](crates/ark30-chain/), [Hiero adapter](crates/ark30-hedera/), [CLI](crates/ark30-cli/) | Receipts, optional ledger integration and the `ark` command |
 | [Headless reference host](crates/ark30-alpha/), [DeRec adapter](crates/ark30-derec/) | Separate experimental host and recovery interfaces |
 
-HOL’s SDK code is available under the Apache License, Version 2.0. Third-party source and public test fixtures carry their original notices. [License](LICENSE) · [Attribution](NOTICE) · [Vendor provenance](vendor/README.md) · [NIST fixture notice](vectors/NIST-NOTICE.txt) · [Contributing and release verification](CONTRIBUTING.md)
+## License
+
+HOL licenses ARK-30, including Adaptive, under [Apache-2.0](LICENSE). You can use, modify and redistribute the software under those terms. Keep the [NOTICE](NOTICE) and applicable attributions, and identify modified files. Third-party code and public fixtures retain their original terms.
+
+[Distribution and third-party terms](docs/licensing.md) · [Vendor provenance](vendor/README.md) · [NIST fixture notice](vectors/NIST-NOTICE.txt) · [Contributing and release verification](CONTRIBUTING.md)

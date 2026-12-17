@@ -12,9 +12,8 @@ pub const PROTOCOL: &str = "ARK-30/ADAPTIVE/1";
 pub const UPGRADE: &str = "policy.upgrade";
 
 /// The three PQ suites retain the exact ARK-30/2 algorithm sets.
-#[derive(
-    Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord, clap::ValueEnum,
-)]
+#[cfg_attr(feature = "cli", derive(clap::ValueEnum))]
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord)]
 #[serde(rename_all = "kebab-case")]
 pub enum Profile {
     /// Only the enrolled account key.

@@ -14,7 +14,6 @@ on:
           - hol-ark30-crypto
           - hol-ark30-core
           - hol-ark30-keystore
-          - hol-ark30-adaptive
 
 permissions: {}
 
@@ -42,7 +41,7 @@ jobs:
         run: |
           case "$PACKAGE" in
             hol-ark30-signature-slh|hol-ark30-slh-dsa) args=(--manifest-path vendor/Cargo.toml) ;;
-            hol-ark30-codec|hol-ark30-crypto|hol-ark30-core|hol-ark30-keystore|hol-ark30-adaptive) args=(--locked) ;;
+            hol-ark30-codec|hol-ark30-crypto|hol-ark30-core|hol-ark30-keystore) args=(--locked) ;;
             *) exit 2 ;;
           esac
           cargo publish --registry crates-io -p "$PACKAGE" "${args[@]}" --dry-run

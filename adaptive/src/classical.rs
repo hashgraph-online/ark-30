@@ -7,17 +7,16 @@ use serde::{Deserialize, Serialize};
 use sha3::{Digest, Keccak256};
 
 /// The account algorithm is pinned at enrollment.
-#[derive(
-    Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord, clap::ValueEnum,
-)]
+#[cfg_attr(feature = "cli", derive(clap::ValueEnum))]
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Classical {
     /// Pure Ed25519 over the exact transcript.
     #[serde(rename = "ed25519")]
-    #[value(name = "ed25519")]
+    #[cfg_attr(feature = "cli", value(name = "ed25519"))]
     Ed25519,
     /// secp256k1 over Keccak-256, compact low-S signatures.
     #[serde(rename = "ecdsa-secp256k1")]
-    #[value(name = "ecdsa-secp256k1")]
+    #[cfg_attr(feature = "cli", value(name = "ecdsa-secp256k1"))]
     Secp256k1,
 }
 

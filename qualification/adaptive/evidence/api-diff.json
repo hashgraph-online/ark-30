@@ -1,0 +1,40 @@
+{
+  "rustdoc": "rustdoc 1.88.0 (6b00bc388 2025-06-23)",
+  "scope": "Default features on this host. Public item declarations, method signatures and trait headers. Excludes semantic behavior, downstream trait coherence, target-specific API and ABI.",
+  "versions": [
+    {
+      "version": "0.1.1",
+      "sha256": "9f659335d68cbf03ffc1dbfc9b0eff9171fa5ecd9fed2551dfd53546dbf3b87c",
+      "count": 318,
+      "surfaceSha256": "178709f1cd5297bf2a053cfca4616a57bd790d846b24f4b099f04fa28e1a0ef3",
+      "removed": [],
+      "added": []
+    },
+    {
+      "version": "0.1.2",
+      "sha256": "0d52f19d1977277985acbcaef3dee821628cb9ff61a1c22039472ee88a18c223",
+      "count": 322,
+      "surfaceSha256": "7476142a8e61e7cb474e206b66b75e21bbfda9fbcaedbded7603379ed8d3ea38",
+      "removed": [],
+      "added": [
+        "checked/constant.MAX_JSON.html pub const MAX_JSON: usize = _; // 262_144usize",
+        "checked/fn.decode.html pub fn decode<T: DeserializeOwned>(bytes: &[u8]) -> Result<T>",
+        "checked/fn.proof.html pub fn proof(bytes: &[u8]) -> Result<Proof>",
+        "checked/fn.validate.html pub fn validate(state: &Checkpoint) -> Result<()>"
+      ]
+    },
+    {
+      "version": "0.2.0-beta.1",
+      "sha256": "08cad8e62bba860d9c9a2b8d338841d06578bdb1db9c91af28f61e500163f7ae",
+      "count": 322,
+      "surfaceSha256": "7476142a8e61e7cb474e206b66b75e21bbfda9fbcaedbded7603379ed8d3ea38",
+      "removed": [],
+      "added": [
+        "checked/constant.MAX_JSON.html pub const MAX_JSON: usize = _; // 262_144usize",
+        "checked/fn.decode.html pub fn decode<T: DeserializeOwned>(bytes: &[u8]) -> Result<T>",
+        "checked/fn.proof.html pub fn proof(bytes: &[u8]) -> Result<Proof>",
+        "checked/fn.validate.html pub fn validate(state: &Checkpoint) -> Result<()>"
+      ]
+    }
+  ]
+}
