@@ -1,14 +1,14 @@
 {
   "repository": "hashgraph-online/ark-30",
-  "testedIndexSha256": "3c2ba4710a3e3c746ab1b0321ffd54e27740726e97470a8f0cff057b76c997b2",
+  "testedIndexSha256": "8e75038e884782da66fd7c9c347bb0a83b465e7e85196bff2665115e41e92c69",
   "offlineBundle": {
     "packages": 14,
     "sdk": 12,
     "consumerVerified": true
   },
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "head": "37745bbd738829b058045b7ebca88d5b29fbe1926db89766c83c4c709313c8ec",
-  "state": "Local qualification of staged Apache-2.0 sources based on signed commit 38a10f7. The SDK and fixture inputs are bound by testedIndexSha256. No hosted run or release signature.",
+  "state": "Local qualification of the staged beta package based on merged PR 4. The head field identifies the 0.1.1 historical source. No release approval.",
   "platform": "aarch64-apple-darwin",
   "rustc": "1.88.0",
   "workspace": {
@@ -16,16 +16,24 @@
     "passed": 308,
     "failed": 0,
     "ignored": 1,
-    "reason": "crates/ark30-wallet/tests/process_crash.rs:168 is a child driver run explicitly by its parent test."
+    "reason": "crates/ark30-wallet/tests/process_crash.rs:168 is a child driver run explicitly by its parent test.",
+    "initialRun": {
+      "passed": 307,
+      "failed": 1,
+      "ignored": 1,
+      "sets": 78,
+      "failure": "ark30-derec lost_device_and_agent_revocation returned Authorization during a run with a wall-clock discontinuity. The cause is unconfirmed.",
+      "retest": "Passed alone and on the full workspace rerun with the original flags and unchanged Rust sources."
+    }
   },
   "adaptiveTests": 60,
   "adaptiveCommand": "cargo test --release --locked --offline -p hol-ark30-adaptive --all-features --quiet --jobs 3 -- --test-threads=2",
   "archiveHashes": {
     "0.1.2": "0d52f19d1977277985acbcaef3dee821628cb9ff61a1c22039472ee88a18c223",
-    "0.2.0-beta.1": "08cad8e62bba860d9c9a2b8d338841d06578bdb1db9c91af28f61e500163f7ae"
+    "0.2.0-beta.1": "f2f8684f17a96dcc5c7e4fbb3155825f84fcc4b371fad13dd6b12cab5fb1c2e2"
   },
   "archiveTests": 67,
-  "archiveCommand": "python3 -B scripts/check_adaptive_archives.py --offline --test --output dist/open-source/adaptive",
+  "archiveCommand": "RUST_TEST_THREADS=2 RUSTUP_TOOLCHAIN=1.88.0 RUSTFLAGS=-Dwarnings python3 -B scripts/check_adaptive_archives.py --offline --test --output dist/adaptive",
   "archiveStdinChecks": 2,
   "otherChecks": {
     "rustfmt": true,
@@ -35,5 +43,13 @@
     "vendorFiles": 45
   },
   "hostedCandidateJobs": 0,
-  "checkoutBase": "38a10f7968caf927499f1a5adf12a1f669dde5aa940e2ca562bb416d5f1761e6"
+  "checkoutBase": "ebc7288874e8f848244fa69bdec75f0255b3d49e60605b7fe4fbc5d4a66f9f1f",
+  "betaDryRun": {
+    "command": "RUSTUP_TOOLCHAIN=1.88.0 python3 -B scripts/check_adaptive_archives.py --beta-dry-run --output dist/dry-check",
+    "registry": "crates-io",
+    "version": "0.2.0-beta.1",
+    "sha256": "f2f8684f17a96dcc5c7e4fbb3155825f84fcc4b371fad13dd6b12cab5fb1c2e2",
+    "matches": true,
+    "uploaded": false
+  }
 }

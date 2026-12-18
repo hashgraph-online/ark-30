@@ -39,6 +39,9 @@ jobs:
           cargo audit --file adaptive/packaging/0.1.2.lock --deny warnings
           cargo audit --file adaptive/packaging/0.2.0-beta.1.lock --deny warnings
           python3 -B scripts/check_adaptive_archives.py --test --output dist/adaptive
+      - name: Compare the crates.io dry run to the beta archive
+        if: matrix.rust == '1.88.0' && matrix.runner == 'ubuntu-24.04'
+        run: python3 -B scripts/check_adaptive_archives.py --beta-dry-run
       - name: Validate release decisions and recover after process termination
         if: matrix.rust == '1.88.0' && matrix.runner == 'ubuntu-24.04'
         env:

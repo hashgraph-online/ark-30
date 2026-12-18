@@ -134,15 +134,15 @@
     },
     "files": {
       "CHANGELOG.md": {
-        "sha256": "f0952a19f95ee0dd37d7032460d3dd7981e9607bdab3a68ad419adecd53816a2",
-        "source": "CHANGELOG.md"
+        "sha256": "271e340bb81e03bee66b449c766a5d71ff21b6b8ea7b6d328d812233e7639f89",
+        "source": "packaging/beta/CHANGELOG.md"
       },
       "Cargo.lock": {
         "sha256": "3728cd6312d7d076045862dfb278b6790cfef891234da99fdcd0cab24d349a91",
         "source": "packaging/0.2.0-beta.1.lock"
       },
       "Cargo.toml": {
-        "sha256": "03ed997b48feb1f3d28a316a55bbe4e2100f2b07813b24c5dbda4d2ce4193ba1",
+        "sha256": "18ac42879c47771e712c7d53be79da14a0e9a8f468cc12aa5f7ccb899e0df450",
         "source": "packaging/0.2.0-beta.1.toml"
       },
       "LICENSE": {
@@ -154,8 +154,8 @@
         "source": "NOTICE"
       },
       "README.md": {
-        "sha256": "dc62ff16e0affb1c0a05ca3d17c5fb9e86dd46dba3d0e8f8e5c7eedc5f7e1115",
-        "source": "README.md"
+        "sha256": "ee0c79a0f8671940c1ecc3dc80a7751d074b0641cc2ea62767618a9eea9b3486",
+        "source": "packaging/beta/README.md"
       },
       "config/example.json": {
         "sha256": "d3843d4cc994e00e037b9edcf63e9c162b057ec05afd2180030ab42f8c861d42",
@@ -283,7 +283,7 @@
       }
     },
     "name": "hol-ark30-adaptive-0.2.0-beta.1.crate",
-    "sha256": "08cad8e62bba860d9c9a2b8d338841d06578bdb1db9c91af28f61e500163f7ae",
+    "sha256": "f2f8684f17a96dcc5c7e4fbb3155825f84fcc4b371fad13dd6b12cab5fb1c2e2",
     "version": "0.2.0-beta.1"
   }
 ]

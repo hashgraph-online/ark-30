@@ -19,7 +19,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import adaptive_release_gate as gate
-from check_adaptive_archives import candidates
+from check_adaptive_archives import BETA, STABLE, candidates
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "hol-ark30-adaptive"
@@ -102,13 +102,24 @@ def public_tag(version):
     return target["sha"]
 
 
-def installs(guide):
-    return re.findall(r"cargo install --locked --version ['\"]?=?([0-9.a-z-]+)['\"]? hol-ark30-adaptive(?![\w-])",
+def installs(guide, *, exact=False):
+    pins = re.findall(r"""cargo install --locked --version (['"]?)(=?)([0-9.a-z-]+)\1 hol-ark30-adaptive(?![\w-])""",
                       guide.visible)
+    return [version for _, equals, version in pins if not exact or equals]
+
+
+def stable_matches(index, checksum):
+    """Check the stable line independently of the prerelease."""
+    current = index.get(STABLE, {})
+    active = [tuple(map(int, v.split("+")[0].split("."))) for v, row in index.items()
+              if "-" not in v.split("+")[0] and row.get("yanked") is False]
+    return (current.get("cksum") == checksum and current.get("yanked") is False
+            and max(active, default=()) == tuple(map(int, STABLE.split("."))))
 
 
 def registry_install(version, checksum):
     """Only execute explicitly requested installs after the reviewed bytes are public."""
+    gate.require(version == BETA, "Only the approved beta may be installed")
     with tempfile.TemporaryDirectory(prefix="adaptive-registry-") as folder:
         work = Path(folder).resolve()
         env = dict(os.environ, CARGO_HOME=str(work / "cargo"), CARGO_TARGET_DIR=str(work / "target"),
@@ -135,10 +146,9 @@ def verify_version(candidate, index, guide, landing, expected_commit):
     commit = public_tag(version)
     docs_url = f"https://docs.rs/{NAME}/{version}/ark30_adaptive/"
     raw = f"https://raw.githubusercontent.com/{REPO}/{tag}/adaptive/"
-    example = "invoice" if "invoice" in candidate["features"] else "authorize"
-    paths = [f"examples/{example}.rs", "config/starter.json", "config/example.json"]
-    if example == "invoice":
-        paths.append("examples/invoice/wallet.rs")
+    paths = ["examples/authorize.rs", "config/starter.json", "config/example.json"]
+    if "invoice" in candidate["features"]:
+        paths.extend(["examples/invoice.rs", "examples/invoice/wallet.rs"])
     matches = {}
     for path in paths:
         data = read(raw + path)
@@ -149,7 +159,7 @@ def verify_version(candidate, index, guide, landing, expected_commit):
         "registry": bool(record and record["yanked"] is False and record["cksum"] == expected),
         "download": False,
         "docs": bool(docs and version in docs.visible and "ark30_adaptive" in docs.visible),
-        "guideVersion": version in installs(guide),
+        "guideVersion": version in installs(guide, exact=True),
         "guideTaggedExample": all(raw + path in guide.visible.split() or raw + path in guide.links for path in paths),
         "guideDocs": any(link.rstrip("/") in {f"https://docs.rs/{NAME}/{version}", docs_url.rstrip("/")}
                          for link in guide.links),
@@ -174,7 +184,7 @@ def authorized_inputs(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--install", action="store_true", help="Test both registry installs after all public checks pass")
+    parser.add_argument("--install", action="store_true", help="Test the beta install after all public checks pass")
     parser.add_argument("--artifacts", type=Path, default=ROOT / "dist/adaptive")
     parser.add_argument("--db", type=Path, default=ROOT / "dist/rustsec")
     parser.add_argument("--previous", type=Path, default=ROOT / "dist/hol-ark30-adaptive-0.1.1.crate")
@@ -200,35 +210,37 @@ def main():
     landing = page("https://hol.org/ark-30")
     if not guide or not landing:
         raise ValueError("HOL page missing")
-    specs = candidates()
-    for candidate in specs:
-        for name, item in candidate["files"].items():
-            if name.startswith(("examples/", "config/")):
-                path = ROOT / "adaptive" / item["source"]
-                if hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
-                    raise ValueError("Changed example or config in " + name)
-    prior_commit = public_tag("0.1.1")
+    beta, = (spec for spec in candidates() if spec["version"] == BETA)
+    for name, item in beta["files"].items():
+        if name.startswith(("examples/", "config/")):
+            path = ROOT / "adaptive" / item["source"]
+            if hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
+                raise ValueError("Changed example or config in " + name)
+    prior_commit = public_tag(STABLE)
     prior = gate.load(gate.REPORT / "public-source.json")
-    prior_matches = (prior_commit == gate.BASE and index.get("0.1.1", {}).get("cksum") == prior["sha256"])
-    results = [verify_version(c, index, guide, landing, commit) for c in specs]
-    consistent = (prior_matches and all(c["passed"] for c in results)
-                  and set(installs(guide)) == {r["version"] for r in results})
+    stable_ok = stable_matches(index, prior["sha256"])
+    prior_matches = prior_commit == gate.BASE and stable_ok
+    result = verify_version(beta, index, guide, landing, commit)
+    versions = installs(guide)
+    consistent = (prior_matches and result["passed"] and versions == installs(guide, exact=True)
+                  and set(versions) == {STABLE, BETA})
     installed = {}
     if consistent and approved:
         gate.require(not gate.git(ROOT, "status", "--porcelain") and gate.git(ROOT, "rev-parse", "HEAD") == commit,
                      "Release checkout changed during public verification")
-        gate.require(all(approved["versions"][row["version"]] == row["expectedSha256"] for row in results),
+        gate.require(approved["distribution"] == gate.beta_distribution(approved["versions"])
+                     and approved["versions"][STABLE] == prior["sha256"]
+                     and approved["versions"][BETA] == result["expectedSha256"],
                      "Unapproved package")
-        for row in results:
-            installed[row["version"]] = registry_install(row["version"], row["expectedSha256"])
+        installed[BETA] = registry_install(BETA, result["expectedSha256"])
     report = dict(package=NAME, checkedAt=datetime.now(timezone.utc).isoformat(), localHead=head,
                   expectedCommit=commit, cleanCheckout=bool(commit),
                   approvalSubjectSha256=gate.digest(gate.canonical(approved)) if approved else None,
                   baselineTagCommit=prior_commit, baselineExpectedCommit=gate.BASE, baselineMatches=prior_matches,
                   publicVersions={v: {"sha256": p["cksum"], "yanked": p["yanked"]}
-                  for v, p in index.items()}, observedInstallVersions=installs(guide),
-                  candidates=results, publicSurfacesMatch=consistent, registryInstalls=installed,
-                  ready=consistent and len(installed) == 2 and all(installed.values()))
+                  for v, p in index.items()}, observedInstallVersions=versions, stableRegistryMatches=stable_ok,
+                  candidates=[result], publicSurfacesMatch=consistent, registryInstalls=installed,
+                  ready=consistent and installed == {BETA: True})
     with args.output.open("x") as stream:
         json.dump(report, stream, indent=2)
         stream.write("\n")
