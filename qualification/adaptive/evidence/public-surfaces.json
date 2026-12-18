@@ -1,7 +1,7 @@
 {
   "package": "hol-ark30-adaptive",
-  "checkedAt": "2026-12-17T21:12:49.476536+00:00",
-  "localHead": "38a10f7968caf927499f1a5adf12a1f669dde5aa940e2ca562bb416d5f1761e6",
+  "checkedAt": "2026-12-18T22:51:37.563049+00:00",
+  "localHead": "ebc7288874e8f848244fa69bdec75f0255b3d49e60605b7fe4fbc5d4a66f9f1f",
   "expectedCommit": null,
   "cleanCheckout": false,
   "approvalSubjectSha256": null,
@@ -21,40 +21,18 @@
   "observedInstallVersions": [
     "0.1.0"
   ],
+  "stableRegistryMatches": true,
   "candidates": [
     {
-      "version": "0.1.2",
-      "expectedSha256": "0d52f19d1977277985acbcaef3dee821628cb9ff61a1c22039472ee88a18c223",
-      "tag": "hol-ark30-adaptive-v0.1.2",
+      "version": "0.2.0-beta.1",
+      "expectedSha256": "f2f8684f17a96dcc5c7e4fbb3155825f84fcc4b371fad13dd6b12cab5fb1c2e2",
+      "tag": "hol-ark30-adaptive-v0.2.0-beta.1",
       "tagCommit": null,
       "taggedFiles": {
         "examples/authorize.rs": false,
         "config/starter.json": false,
-        "config/example.json": false
-      },
-      "checks": {
-        "tagCommit": false,
-        "registry": false,
-        "download": false,
-        "docs": false,
-        "guideVersion": false,
-        "guideTaggedExample": false,
-        "guideDocs": false,
-        "landingVersion": false,
-        "taggedFiles": false
-      },
-      "registryChecksum": null,
-      "passed": false
-    },
-    {
-      "version": "0.2.0-beta.1",
-      "expectedSha256": "08cad8e62bba860d9c9a2b8d338841d06578bdb1db9c91af28f61e500163f7ae",
-      "tag": "hol-ark30-adaptive-v0.2.0-beta.1",
-      "tagCommit": null,
-      "taggedFiles": {
-        "examples/invoice.rs": false,
-        "config/starter.json": false,
         "config/example.json": false,
+        "examples/invoice.rs": false,
         "examples/invoice/wallet.rs": false
       },
       "checks": {

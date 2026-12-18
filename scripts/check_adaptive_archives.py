@@ -15,6 +15,9 @@ from check_licenses import APACHE, check_package, check_source
 ROOT = Path(__file__).resolve().parents[1]
 SDK = ROOT / "adaptive"
 SPECS = SDK / "packaging"
+STABLE = "0.1.1"
+MAINTENANCE = "0.1.2"
+BETA = "0.2.0-beta.1"
 
 
 def check(condition, path):
@@ -22,24 +25,52 @@ def check(condition, path):
         raise ValueError(f"Adaptive release input differs at {path}")
 
 
+def check_publication(version, package):
+    """Only the isolated beta can be submitted, and only to crates.io."""
+    check(version in (MAINTENANCE, BETA) and package["version"] == version
+          and package["name"] == "hol-ark30-adaptive", "package identity")
+    policy = package.get("publish")
+    check(policy == ["crates-io"] if version == BETA else policy is False, "publication scope")
+
+
 def candidates():
     specs = json.loads((SPECS / "candidates.json").read_bytes())
-    check([s["version"] for s in specs] == ["0.1.2", "0.2.0-beta.1"], "versions")
+    check([s["version"] for s in specs] == [MAINTENANCE, BETA], "versions")
+    check(tomllib.loads((SDK / "Cargo.toml").read_text())["package"].get("publish") is False,
+          "workspace publication must stay disabled")
     for spec in specs:
         check(spec["name"] == "hol-ark30-adaptive-" + spec["version"] + ".crate", "name")
-        check(("invoice" in spec["features"]) == (spec["version"] == "0.2.0-beta.1"), "invoice")
+        check(("invoice" in spec["features"]) == (spec["version"] == BETA), "invoice")
+        manifest = SPECS / (spec["version"] + ".toml")
+        check(spec["files"]["Cargo.toml"]["source"] == "packaging/" + manifest.name, "manifest path")
+        check_publication(spec["version"], tomllib.loads(manifest.read_text())["package"])
         check(spec["files"]["LICENSE"] == {"source": "LICENSE", "sha256": APACHE}
               and spec["files"]["NOTICE"]["source"] == "NOTICE"
               and "LICENSE-HOL" not in spec["files"], "license inventory")
     return specs
 
 
+def beta_dry_run(spec, source, target):
+    """Make Cargo build a fresh upload candidate. Never reuse the package target."""
+    check(spec["version"] == BETA and not target.exists(), "beta dry run")
+    check_publication(BETA, tomllib.loads((source / "Cargo.toml").read_text())["package"])
+    subprocess.run(["cargo", "publish", "--dry-run", "--locked", "--registry", "crates-io",
+                    "--target-dir", target], cwd=source, check=True)
+    result = target / "package" / spec["name"]
+    check(sha256(result.read_bytes()).hexdigest() == spec["sha256"], "beta dry-run bytes")
+    print("Cargo dry run matched the isolated beta archive.", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--test", action="store_true")
+    parser.add_argument("--beta-dry-run", action="store_true",
+                        help="Compare the crates.io dry run to the beta archive. Requires index access.")
     parser.add_argument("--output", type=Path, help="Retain both verified archives in a new local directory")
     args = parser.parse_args()
+    if args.offline and args.beta_dry_run:
+        parser.error("Cargo needs crates.io index access for --beta-dry-run")
     check_source()
     specs = candidates()
     if args.output and args.output.exists():
@@ -74,8 +105,11 @@ def main():
             with tarfile.open(archive) as crate:
                 def contents(name):
                     return crate.extractfile(f"{archive.stem}/{name}").read()
-                check_package(tomllib.loads(contents("Cargo.toml").decode())["package"],
-                              contents("LICENSE"), contents("NOTICE"))
+                package = tomllib.loads(contents("Cargo.toml").decode())["package"]
+                check_publication(spec["version"], package)
+                check_package(package, contents("LICENSE"), contents("NOTICE"))
+            if args.beta_dry_run and spec["version"] == BETA:
+                beta_dry_run(spec, source, base / "dry-run")
             print(spec["name"], actual, flush=True)
             ready.append(archive)
             if args.test:

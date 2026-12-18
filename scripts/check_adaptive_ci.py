@@ -41,6 +41,7 @@ def required_steps(runner, rust):
     if rust == "1.88.0":
         steps.add("Qualify archive bytes using the original packaging toolchain")
         if runner == "ubuntu-24.04":
+            steps.add("Compare the crates.io dry run to the beta archive")
             steps.add("Validate release decisions and recover after process termination")
     return steps
 

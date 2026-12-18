@@ -1,13 +1,15 @@
 """Negative controls use only temporary signing fixtures. No local identities are opened."""
 from contextlib import redirect_stdout
-from io import StringIO
+from io import BytesIO, StringIO
 from pathlib import Path
 import sys
+import tarfile
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 import adaptive_release_gate as gate
+import check_adaptive_archives as archives
 import check_adaptive_ci as ci
 import check_adaptive_rollout as rollout
 import check_licenses as licenses
@@ -41,6 +43,101 @@ class LicenseChecks(unittest.TestCase):
             licenses.check_review()
 
 
+class BetaScopeChecks(unittest.TestCase):
+    def test_only_beta_can_target_crates_io(self):
+        for version, expected in ((archives.BETA, ["crates-io"]), (archives.MAINTENANCE, False)):
+            pkg = dict(name=rollout.NAME, version=version, publish=expected)
+            archives.check_publication(version, pkg)
+            for permission in (None, True, False, [], ["crates-io"], ["other", "crates-io"]):
+                if permission != expected:
+                    with self.assertRaisesRegex(ValueError, "publication scope"):
+                        archives.check_publication(version, dict(pkg, publish=permission))
+
+    def test_dry_run_is_beta_only_and_compares_fresh_bytes(self):
+        maintenance, beta = archives.candidates()
+        with TemporaryDirectory() as folder, patch.object(archives.subprocess, "run") as run:
+            src = Path(folder)
+            target = src / "new"
+            with self.assertRaisesRegex(ValueError, "beta dry run"):
+                archives.beta_dry_run(maintenance, src, target)
+            run.assert_not_called()
+            (src / "Cargo.toml").write_bytes((archives.SPECS / (archives.BETA + ".toml")).read_bytes())
+
+            def mismatch(command, **kwargs):
+                self.assertEqual(command, ["cargo", "publish", "--dry-run", "--locked",
+                                           "--registry", "crates-io", "--target-dir", target])
+                self.assertEqual(kwargs, dict(cwd=src, check=True))
+                (target / "package").mkdir(parents=True)
+                (target / "package" / beta["name"]).write_bytes(b"other archive")
+
+            run.side_effect = mismatch
+            with self.assertRaisesRegex(ValueError, "dry-run bytes"):
+                archives.beta_dry_run(beta, src, target)
+            with self.assertRaisesRegex(ValueError, "beta dry run"):
+                archives.beta_dry_run(beta, src, target)
+            run.assert_called_once()
+
+    def test_reject_wider_distribution_even_if_both_archives_are_present(self):
+        hashes = {s["version"]: s["sha256"] for s in archives.candidates()}
+        hashes[archives.STABLE] = "0" * 64
+        target = gate.beta_distribution(hashes)
+        self.assertEqual(target["version"], archives.BETA)
+        subject = dict(versions=hashes, distribution=target, publishDisabled=[archives.MAINTENANCE])
+        for changes in (dict(publishDisabled=[]), dict(publishDisabled=[archives.BETA]),
+                        dict(distribution=dict(target, version=archives.MAINTENANCE)),
+                        dict(distribution=dict(target, sha256=hashes[archives.MAINTENANCE]))):
+            with self.assertRaisesRegex(ValueError, "only the isolated beta"):
+                gate.verify_promotion(dict(subject, **changes), None, None)
+
+    def test_stable_cannot_be_replaced_yanked_or_advanced(self):
+        valid = dict(cksum="original", yanked=False)
+        index = {archives.STABLE: valid, archives.BETA: dict(cksum="beta", yanked=False)}
+        self.assertTrue(rollout.stable_matches(index, "original"))
+        self.assertFalse(rollout.stable_matches(index, "other"))
+        for extra in ({archives.STABLE: dict(valid, yanked=True)}, {archives.MAINTENANCE: valid},
+                      {"0.1.10": valid}, {"0.2.0": valid}):
+            self.assertFalse(rollout.stable_matches({**index, **extra}, "original"))
+        with self.assertRaisesRegex(ValueError, "Only the approved beta"):
+            rollout.registry_install(archives.MAINTENANCE, "ignored")
+
+    def test_staging_never_runs_on_missing_approval(self):
+        with TemporaryDirectory() as folder, patch.object(gate, "subject", return_value={}), \
+                patch.object(gate, "verify_rehearsal"), patch.object(gate, "stage_beta") as stage, \
+                patch.object(gate, "verify_promotion", side_effect=ValueError("unapproved")), \
+                redirect_stdout(StringIO()), patch.object(sys, "argv", [
+                    "gate", "promote", folder, "--db", folder, "--stage-beta", folder]):
+            with self.assertRaisesRegex(ValueError, "unapproved"):
+                gate.main()
+            stage.assert_not_called()
+
+    def test_stage_checks_bytes_and_restores_only_original_inputs(self):
+        spec = archives.candidates()[1]
+        manifest = (archives.SPECS / (archives.BETA + ".toml")).read_bytes()
+        with TemporaryDirectory() as folder:
+            base = Path(folder)
+            archive = base / spec["name"]
+            spec["files"] = {"Cargo.toml": {"sha256": gate.digest(manifest)}}
+            with tarfile.open(archive, "w") as tar:
+                for name, data in (("Cargo.toml", b"normalized by Cargo"), ("Cargo.toml.orig", manifest)):
+                    item = tarfile.TarInfo(archive.stem + "/" + name)
+                    item.size = len(data)
+                    tar.addfile(item, BytesIO(data))
+            spec["sha256"] = gate.sha(archive)
+            hashes = {archives.STABLE: "a" * 64, archives.MAINTENANCE: "b" * 64, archives.BETA: spec["sha256"]}
+            inputs = dict(versions=hashes, distribution=gate.beta_distribution(hashes), releaseCommit="fixture")
+            destination = base / "stage"
+            with patch.object(gate, "candidates", return_value=[spec]):
+                gate.stage_beta(inputs, base, destination)
+                self.assertEqual([p.name for p in destination.iterdir()], ["Cargo.toml"])
+                self.assertEqual((destination / "Cargo.toml").read_bytes(), manifest)
+                with self.assertRaises(FileExistsError):
+                    gate.stage_beta(inputs, base, destination)
+                archive.write_bytes(b"substituted")
+                with self.assertRaisesRegex(ValueError, "changed after approval"):
+                    gate.stage_beta(inputs, base, base / "bad")
+                self.assertFalse((base / "bad").exists())
+
+
 class PublicChecks(unittest.TestCase):
     def setUp(self):
         self.candidate = rollout.candidates()[1]
@@ -51,7 +148,8 @@ class PublicChecks(unittest.TestCase):
         self.guide = rollout.Page()
         self.guide.feed(f"cargo install --locked --version '={self.version}' {rollout.NAME}")
         self.guide.links = [self.doc] + [self.base + name for name in (
-            "examples/invoice.rs", "config/starter.json", "config/example.json", "examples/invoice/wallet.rs")]
+            "examples/authorize.rs", "examples/invoice.rs", "config/starter.json", "config/example.json",
+            "examples/invoice/wallet.rs")]
         self.landing = rollout.Page()
         self.landing.links = [f"https://crates.io/crates/{rollout.NAME}/{self.version}"]
         self.archive = b"fixture archive"
@@ -124,12 +222,13 @@ class PublicChecks(unittest.TestCase):
             read.assert_not_called()
             install.assert_not_called()
 
-    def test_public_rollout_checks_both_packages_before_either_install(self):
-        specs = rollout.candidates()
+    def test_public_rollout_requires_stable_and_beta_but_installs_only_beta(self):
+        maintenance, beta = rollout.candidates()
+        specs = [beta]
         versions = {"0.1.1": gate.load(gate.REPORT / "public-source.json")["sha256"]}
         tags = {s["version"]: self.commit for s in specs}
         tags["0.1.1"] = gate.BASE
-        data, guide, landing = {}, [], []
+        data, guide, landing = {}, [f"cargo install --locked --version '=0.1.1' {rollout.NAME}"], []
         for spec in specs:
             v = spec["version"]
             name = rollout.NAME
@@ -149,9 +248,11 @@ class PublicChecks(unittest.TestCase):
             gate.canonical(dict(name=rollout.NAME, vers=v, cksum=h, yanked=False)) for v, h in versions.items())
         data["https://hol.org/ark-30"] = " ".join(landing).encode()
         data["https://hol.org/ark-30/developers"] = " ".join(guide).encode()
-        approved = {"releaseCommit": self.commit, "versions": versions}
+        versions[maintenance["version"]] = maintenance["sha256"]
+        approved = {"releaseCommit": self.commit, "versions": versions,
+                    "distribution": gate.beta_distribution(versions)}
         with TemporaryDirectory() as folder, redirect_stdout(StringIO()), \
-                patch.object(rollout, "candidates", return_value=specs), \
+                patch.object(rollout, "candidates", return_value=[maintenance, beta]), \
                 patch.object(rollout, "read", side_effect=data.__getitem__), \
                 patch.object(rollout, "public_tag", side_effect=tags.__getitem__), \
                 patch.object(rollout, "authorized_inputs", return_value=approved), \
@@ -171,11 +272,12 @@ class PublicChecks(unittest.TestCase):
             install.assert_not_called()
             with patch.object(sys, "argv", ["check", str(Path(folder) / "result"), "--install"]):
                 rollout.main()
-            self.assertEqual([c.args for c in install.call_args_list],
-                             [(s["version"], s["sha256"]) for s in specs])
+            install.assert_called_once_with(beta["version"], beta["sha256"])
 
     def test_version_in_prose_does_not_replace_install(self):
         self.assertTrue(self.ready())
+        self.guide.parts = [f"cargo install --locked --version {self.version} {rollout.NAME}"]
+        self.assertFalse(self.ready())
         self.guide.parts = [f"{self.version} cargo install --locked --version 0.1.0 {rollout.NAME}"]
         self.assertFalse(self.ready())
 
@@ -199,6 +301,10 @@ class EvidenceChecks(unittest.TestCase):
         workspace = gate.load(gate.REPORT / "workspace.json")
         hashes = workspace["archiveHashes"]
         gate.validate_workspace(workspace, hashes)
+        workspace["betaDryRun"]["sha256"] = hashes[archives.MAINTENANCE]
+        with self.assertRaisesRegex(ValueError, "beta dry run"):
+            gate.validate_workspace(workspace, hashes)
+        workspace["betaDryRun"]["sha256"] = hashes[archives.BETA]
         workspace["workspace"]["failed"] = 1
         with self.assertRaisesRegex(ValueError, "Workspace suite"):
             gate.validate_workspace(workspace, hashes)
@@ -263,6 +369,14 @@ def ci_fixture():
 
 
 class HostedChecks(unittest.TestCase):
+    def test_missing_beta_dry_run_blocks_ci_evidence(self):
+        fixture = ci_fixture()
+        job = next(j for j in fixture[ci.ADAPTIVE]["jobs"]["jobs"]
+                   if j["name"] == "verify (ubuntu-24.04, 1.88.0)")
+        job["steps"] = [s for s in job["steps"] if "crates.io dry run" not in s["name"]]
+        with self.assertRaisesRegex(ValueError, "crates.io dry run"):
+            ci.validate_ci(fixture, "test-commit")
+
     def test_collect_one_complete_attempt_per_workflow(self):
         expected = ci_fixture()
         paths = {}

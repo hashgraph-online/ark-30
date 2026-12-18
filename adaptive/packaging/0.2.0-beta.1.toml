@@ -4,7 +4,7 @@ resolver = "3"
 [package]
 name = "hol-ark30-adaptive"
 version = "0.2.0-beta.1"
-description = "ARK-30 Adaptive/1 signatures and policy migration for local evaluation"
+description = "Experimental ARK-30 signatures, policy upgrades and recoverable invoice approvals for Rust"
 edition = "2024"
 rust-version = "1.88"
 license = "Apache-2.0"
@@ -12,7 +12,7 @@ authors = ["HOL"]
 repository = "https://github.com/hashgraph-online/ark-30"
 homepage = "https://hol.org/ark-30"
 readme = "README.md"
-publish = false
+publish = ["crates-io"]
 include = ["src/**", "tests/**", "config/**", "examples/**", "LICENSE", "NOTICE", "README.md", "CHANGELOG.md"]
 
 [package.metadata.ark30]

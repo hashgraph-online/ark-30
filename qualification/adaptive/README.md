@@ -24,31 +24,31 @@ This queue governs cooperating threads in a single process. It cannot fence a se
 
 The [tests](tests/operations.rs) compare a receipt and checkpoint with the SDK reference host. Two tenants use identical invoice, request and effect IDs. Cross-tenant submissions and disallowed writes fail. Eight independent connections race two proofs. The result must be one acceptance, three exact retries and four rejections. Children exit before commit, after commit and after receiver commit before acknowledgement. Recovery returns the same decision after expiry and produces one receiver row. A snapshot from sequence 64 fails the external check at 100. A matching backup preserves receipt zero and advances to 101.
 
-The [measurements](evidence/operations.json) used Rust 1.92.0 on macOS ARM64. The record identifies the beta archive, the runner, the executable and every application input by SHA-256. All ten operational tests passed. The load run took 361.15 seconds and the separate profile run took 1,327.38 seconds. Allow additional time to build the application.
+The [measurements](evidence/operations.json) used Rust 1.92.0 on macOS ARM64. The record identifies the isolated crates.io beta archive, runner, executable and application inputs by SHA-256. All 10 operational tests passed. The load run measured 393.76 seconds and the profile run measured 1,105.25 seconds. Timings exclude the build.
 
 | Workers | Decisions and matching receiver rows | Approvals/s | Decision p50 / p95 / p99 | Largest decision | Largest logical database |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 4,096 | 58.42 | 16.385 / 20.388 / 25.361 ms | 215.059 ms | 58,916,864 bytes |
-| 4 | 16,384 | 80.87 | 45.786 / 65.564 / 164.583 ms | 742.345 ms | 235,491,328 bytes |
+| 1 | 4,096 | 66.23 | 14.542 / 17.136 / 19.129 ms | 190.535 ms | 58,916,864 bytes |
+| 4 | 16,384 | 82.12 | 46.388 / 59.030 / 149.738 ms | 835.266 ms | 235,466,752 bytes |
 
 Decision time runs from registration through durable approval, including issuer preparation, serialization, writer wait, verification, evidence export and commit. The individual verification and write timers exclude evidence export. The throughput window includes one mid-run issuer restart per worker. Each worker checks history and drains the receiver after finishing its approvals. Other workers may still be approving requests then.
 
-With four workers the wait to enter the acceptance transaction reached 23.548 ms at p99 and 303.503 ms at maximum. Peak process RSS across both load cases was 286,179,328 bytes. Logical pages exclude WAL, receiver, issuer and backup space. Repeat the test with representative traffic and storage before setting capacity, latency targets or timeouts.
+With four workers the wait to enter the acceptance transaction reached 16.888 ms at p99 and 91.152 ms at maximum. Peak process RSS across both load cases was 286,113,792 bytes. Logical pages exclude WAL, receiver, issuer and backup space.
 
-Across five workers, vault provisioning took 165.286–182.668 ms. Reopening the issuer with key derivation and checking the pending proof took 158.270–170.039 ms. Reopening the database and checking 4,096 decisions per tenant took 2,047.111–2,673.868 ms. The latter excludes external restore and reconciliation.
+Across five workers, vault provisioning took 182.818–196.900 ms. Reopening the issuer with key derivation and checking the pending proof took 151.955–174.717 ms. Reopening the database and checking 4,096 decisions per tenant took 2,277.542–4,022.132 ms. The latter excludes external restore and reconciliation.
 
-The profile run used 101 observations at each of 64 and 4,096 payload bytes. Times are nearest-rank percentiles in milliseconds. Signing includes preparation and any Ed25519 signature. These in-memory operations omit the issuer journal and disk I/O. The 64-byte results follow. See the raw measurements for 4,096 bytes and maxima. Peak process RSS for this run was 5,586,944 bytes.
+The profile run used 101 observations at each of 64 and 4,096 payload bytes. Times are nearest-rank percentiles in milliseconds. Signing includes preparation and any Ed25519 signature. These in-memory operations omit the issuer journal and disk I/O. The 64-byte results follow. See the raw measurements for 4,096 bytes and maxima. Peak process RSS for this run was 5,619,712 bytes.
 
 | Profile | Sign p50 / p95 / p99 | Verify p50 / p95 / p99 | Median JSON proof bytes |
 | --- | ---: | ---: | ---: |
-| Classical | 0.130 / 0.135 / 0.140 | 0.157 / 0.163 / 0.172 | 656 |
-| Standard | 1.528 / 3.626 / 4.040 | 0.209 / 0.225 / 0.238 | 11,350 |
-| Hybrid Standard | 1.585 / 3.555 / 4.252 | 0.367 / 0.397 / 0.420 | 11,485 |
-| Protected | 1716.669 / 1980.050 / 2665.092 | 1.648 / 1.762 / 2.255 | 47,837 |
-| Hybrid Protected | 2459.384 / 5212.545 / 47635.810 | 2.792 / 7.720 / 29.652 | 47,972 |
-| Root | 1468.497 / 2686.060 / 3313.218 | 2.208 / 3.555 / 3.628 | 75,000 |
+| Classical | 0.140 / 0.159 / 0.163 | 0.170 / 0.192 / 0.195 | 656 |
+| Standard | 1.637 / 3.162 / 4.608 | 0.224 / 0.229 / 0.260 | 11,350 |
+| Hybrid Standard | 1.774 / 3.818 / 4.001 | 0.392 / 0.397 / 0.426 | 11,485 |
+| Protected | 1,705.332 / 1,721.151 / 1,743.614 | 1.629 / 1.686 / 1.792 | 47,837 |
+| Hybrid Protected | 1,702.277 / 1,706.649 / 1,709.201 | 1.791 / 1.843 / 1.859 | 47,972 |
+| Root | 1,463.696 / 1,470.165 / 1,757.016 | 2.195 / 2.268 / 2.445 | 75,000 |
 
-These observations are for the Apache-2.0 beta archive. Other builds shared this computer during qualification. The 64-byte Hybrid Protected case had a 47.636 s p99 and an 82.736 s maximum. The observations include scheduling delays. Repeat on an isolated host before attributing the outliers to the signing implementation or setting service limits.
+Other builds shared this host and a wall-clock discontinuity occurred during qualification. The 4,096-byte Protected signing case reached 8.009 s. The [previous run](https://github.com/hashgraph-online/ark-30/blob/ebc7288874e8f848244fa69bdec75f0255b3d49e60605b7fe4fbc5d4a66f9f1f/qualification/adaptive/README.md#test-record) recorded a larger Hybrid Protected outlier. These observations do not establish service limits. Repeat the measurements on isolated, representative hardware before setting timeouts or capacity targets.
 
 ## Recovery runbook
 

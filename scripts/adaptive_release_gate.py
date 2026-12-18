@@ -6,6 +6,7 @@ public key pins outside the bundle when actual independent decisions exist.
 """
 import argparse
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
@@ -14,7 +15,7 @@ import tempfile
 import tomllib
 import tarfile
 
-from check_adaptive_archives import candidates
+from check_adaptive_archives import BETA, MAINTENANCE, STABLE, candidates, check_publication
 from check_adaptive_ci import TARGET, validate_ci
 from check_licenses import check_package, check_review
 
@@ -194,6 +195,10 @@ def validate_workspace(workspace, hashes):
     require(workspace["testedIndexSha256"] == digest(tracked), "Retest changed SDK sources")
     require(workspace["offlineBundle"] == dict(packages=14, sdk=12, consumerVerified=True),
             "Missing offline consumer checks")
+    dry = workspace["betaDryRun"]
+    require(dry["version"] == BETA and dry["registry"] == "crates-io"
+            and dry["sha256"] == hashes[BETA] and dry["matches"] is True and dry["uploaded"] is False,
+            "Missing or mismatched beta dry run")
     require(workspace["adaptiveTests"] >= 60 and workspace["archiveTests"] >= 67
             and workspace["archiveStdinChecks"] == 2 and workspace["archiveHashes"] == {
                 key: hashes[key] for key in ("0.1.2", "0.2.0-beta.1")}, "Incomplete archive checks")
@@ -202,6 +207,13 @@ def validate_workspace(workspace, hashes):
             "Workspace suite is incomplete or failed")
     require(workspace["otherChecks"] == dict(rustfmt=True, referenceVectors=28, nistCorpus=216,
                                              arkCorpus=17, vendorFiles=45), "Incomplete fixture checks")
+
+
+def beta_distribution(hashes):
+    """Bind the only intended upload separately from the two compatibility inputs."""
+    require(set(hashes) == {STABLE, MAINTENANCE, BETA}, "Unexpected Adaptive version set")
+    return dict(package="hol-ark30-adaptive", registry="crates-io", version=BETA,
+                sha256=hashes[BETA], stableVersion=STABLE, stableSha256=hashes[STABLE])
 
 
 def subject(artifacts, db, previous):
@@ -234,10 +246,8 @@ def subject(artifacts, db, previous):
             package = tomllib.loads(archive.extractfile(prefix + "Cargo.toml").read().decode())["package"]
             check_package(package, archive.extractfile(prefix + "LICENSE").read(),
                           archive.extractfile(prefix + "NOTICE").read())
-            require(package["name"] == "hol-ark30-adaptive" and package["version"] == version,
-                    "Mismatched archive metadata")
-            publish = package.get("publish", True)
-            if publish is False or isinstance(publish, list) and "crates-io" not in publish:
+            check_publication(version, package)
+            if package["publish"] is False:
                 publish_disabled.append(version)
     audits = dependencies(ROOT, db)
     require(audits == load(REPORT / "dependencies.json"), "Refresh and review changed advisory results")
@@ -255,6 +265,7 @@ def subject(artifacts, db, previous):
     validate_workspace(load(REPORT / "workspace.json"), hashes)
     require(git(ROOT, "write-tree") == tree and not git(ROOT, "diff", "--name-only"), "Review changed")
     return dict(repository=TARGET, baseline=BASE, tree=tree, versions=hashes, publishDisabled=publish_disabled,
+                distribution=beta_distribution(hashes),
                 qualification={p.name: sha(p) for p in sorted(REPORT.glob("*.json"))},
                 integrationFindings=len(audits["repository"]["findings"]), protocol="ARK-30/ADAPTIVE/1")
 
@@ -351,10 +362,10 @@ def verify_rehearsal(current, path):
 
 def verify_promotion(current, trust, receipts):
     """Shared by offline promotion and the explicit public registry install check."""
+    require(current.get("publishDisabled") == [MAINTENANCE]
+            and current.get("distribution") == beta_distribution(current["versions"]),
+            "Expected only the isolated beta for crates.io, with maintenance disabled")
     missing = []
-    if current["publishDisabled"]:
-        missing.append("Publication disabled in the reviewed manifests for " +
-                       ", ".join(current["publishDisabled"]) + ". Requalify the final packages.")
     if git(ROOT, "status", "--porcelain") or git(ROOT, "rev-parse", "HEAD") == BASE:
         missing.append("reviewed clean release commit")
     elif not git(ROOT, "tag", "--list", "hol-ark30-adaptive-v0.1.1"):
@@ -369,6 +380,34 @@ def verify_promotion(current, trust, receipts):
     return current
 
 
+def stage_beta(approved, artifacts, destination):
+    """Materialize the approved Cargo inputs outside the checkout without contacting a registry."""
+    target = approved["distribution"]
+    require(target == beta_distribution(approved["versions"]) and approved.get("releaseCommit"),
+            "Expected an approved beta release")
+    require(not destination.resolve().is_relative_to(ROOT), "Stage outside the release checkout")
+    spec = next(s for s in candidates() if s["version"] == BETA)
+    data = (artifacts / spec["name"]).read_bytes()
+    require(digest(data) == target["sha256"] == spec["sha256"], "Beta archive changed after approval")
+    files = {}
+    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+        for name, item in spec["files"].items():
+            require(not Path(name).is_absolute() and ".." not in Path(name).parts, "Invalid package path")
+            member = "Cargo.toml.orig" if name == "Cargo.toml" else name
+            entry = archive.getmember(Path(spec["name"]).stem + "/" + member)
+            require(entry.isfile(), "Expected regular package file")
+            content = archive.extractfile(entry).read()
+            require(digest(content) == item["sha256"], "Changed release input " + name)
+            files[name] = content
+    check_publication(BETA, tomllib.loads(files["Cargo.toml"].decode())["package"])
+    destination.mkdir(mode=0o700)
+    for name, content in files.items():
+        path = destination / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as stream:
+            stream.write(content)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["rehearse","verify","promote"])
@@ -377,8 +416,11 @@ def main():
     parser.add_argument("--previous", type=Path, default=ROOT / "dist/hol-ark30-adaptive-0.1.1.crate")
     parser.add_argument("--trust", type=Path)
     parser.add_argument("--receipts", type=Path)
+    parser.add_argument("--stage-beta", type=Path, help="After promotion checks, write only the approved beta to a new directory")
     parser.add_argument("--rehearsal", type=Path, default=ROOT / "dist/adaptive-rehearsal.json")
     args = parser.parse_args()
+    if args.stage_beta and args.mode != "promote":
+        parser.error("--stage-beta requires signed promotion checks")
     current = subject(args.artifacts, args.db.resolve(), args.previous)
     path = args.rehearsal
     if args.mode == "rehearse":
@@ -388,8 +430,11 @@ def main():
     verify_rehearsal(current, path)
     print("Verified repository tree, both archives, scoped audits, operations and rehearsal signature.")
     if args.mode == "promote":
-        verify_promotion(current, args.trust, args.receipts)
-        print("Verified signed decisions. No publication performed.")
+        approved = verify_promotion(current, args.trust, args.receipts)
+        if args.stage_beta:
+            stage_beta(approved, args.artifacts, args.stage_beta)
+            print(f"Staged beta Cargo inputs in {args.stage_beta}.")
+        print(f"Verified signed decisions for hol-ark30-adaptive {BETA} only. No publication performed.")
     else:
         print("Local only. No release authorization.")
 

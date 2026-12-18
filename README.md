@@ -11,7 +11,7 @@
 
 A supplier signs in with an Ed25519 wallet. Your service can require two signatures to approve an invoice and three to change the beneficiary. The supplier keeps one `ark30:v1:` ID. Your service keeps a **checkpoint** that records the current policy, key commitments and next expected sequence.
 
-**Local evaluation only.** Use disposable keys and test data. This checkout contains Adaptive `0.2.0-beta.1` and the Rust SDK libraries at `0.2.0`. Both Adaptive candidates have crates.io publication disabled. [Security status](SECURITY.md) · [Release checklist](docs/adaptive-release-gates.md)
+**Local evaluation only.** Use disposable keys and test data. The stable Adaptive release on [crates.io](https://crates.io/crates/hol-ark30-adaptive/0.1.1) is `0.1.1`. This checkout contains Adaptive `0.2.0-beta.1` and the Rust SDK libraries at `0.2.0`. Only the [isolated beta](adaptive/packaging/0.2.0-beta.1.toml) is being prepared for publication. [Security status](SECURITY.md) · [Release checklist](docs/adaptive-release-gates.md)
 
 [Quickstart](#quickstart) · [New features](#whats-new-in-adaptive) · [Invoice walkthrough](#try-the-invoice-workflow) · [Rust integration](#use-it-in-a-rust-application) · [Signing profiles](#signing-profiles) · [Documentation](#documentation)
 
@@ -19,14 +19,14 @@ A supplier signs in with an Ed25519 wallet. Your service can require two signatu
 
 Use macOS or Linux with [rustup](https://rustup.rs/) and a C toolchain. Install Xcode Command Line Tools on macOS or `build-essential` on Debian and Ubuntu. The repository selects Rust 1.88.0.
 
-The [HOL developer guide](https://hol.org/ark-30/developers) covers the published 0.1 series. To try the beta, clone the review branch.
+The [HOL developer guide](https://hol.org/ark-30/developers) covers the published 0.1 series. To try the beta from source, clone the repository.
 
 ```bash
-git clone --branch release/adaptive-0.2.0-beta.1 https://github.com/hashgraph-online/ark-30.git
+git clone https://github.com/hashgraph-online/ark-30.git
 cd ark-30
 ```
 
-You can also choose **Code → Download ZIP** on the review branch. Check that [adaptive/Cargo.toml](adaptive/Cargo.toml) lists `0.2.0-beta.1`. Run the following commands from the repository root.
+You can also choose **Code → Download ZIP** on GitHub. Check that [adaptive/Cargo.toml](adaptive/Cargo.toml) lists `0.2.0-beta.1`. Run the following commands from the repository root.
 
 ```bash
 cargo build --locked --release -p hol-ark30-adaptive
@@ -48,7 +48,7 @@ Look for `"code":"DemoCompleted"` and `"sequence":9`. For a fresh public ID with
 
 | Candidate | What you can build |
 | :--- | :--- |
-| **0.1.2** · Maintenance | Validate bounded JSON and reject duplicate fields with `checked`. Automate CLI decisions with `--json` or turn off the default `cli` feature to use the library alone. |
+| **0.1.2** · Unpublished comparison build | Validate bounded JSON and reject duplicate fields with `checked`. Automate CLI decisions with `--json` or turn off the default `cli` feature to use the library alone. |
 | **0.2.0-beta.1** · Beta | Keep the maintenance changes and enable `invoice` for a durable approval book, wallet signing plans, a password-protected issuer journal, receipt recovery and policy migration checks. |
 
 Both candidates keep the `ARK-30/ADAPTIVE/1` wire format. The [migration notes](adaptive/CHANGELOG.md) cover historical proofs, dependency requirements and storage compatibility. The [archive checks](docs/adaptive-release-gates.md#reproduce-locally) build and test both candidates separately.

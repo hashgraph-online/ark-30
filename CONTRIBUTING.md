@@ -40,11 +40,18 @@ The bundle contains `archives/` with the Cargo packages and `sources/` with a lo
 
 ## Publish to crates.io
 
-**Hold Adaptive publication.** The general workflow below describes previous
-releases. It cannot qualify either local candidate. Both manifests disable
-publication. Obtain the decisions in the release checklist and requalify the
-final bytes before publishing an official HOL release.
+**Hold Adaptive publication pending signed review.** Keep `0.1.1` stable.
+The workspace and `0.1.2` comparison package disable publication. Only the
+isolated `0.2.0-beta.1` package targets crates.io. To compare Cargo’s dry run
+with the reviewed bytes, run the following from the repository root with
+Rust 1.88.0 and access to the public registry index.
 
-The adaptive library and CLI share the `hol-ark30-adaptive` package. For its first registry release, publish `hol-ark30-signature-slh`, `hol-ark30-slh-dsa`, `hol-ark30-codec`, `hol-ark30-crypto`, `hol-ark30-core`, `hol-ark30-keystore` and `hol-ark30-adaptive` in that order. Wait for each dependency to appear in the crates.io index before continuing. Cargo uses the separate `vendor/Cargo.toml` workspace for the first two packages and the root workspace with `--locked` for the others. [Cargo publishing guide](https://doc.rust-lang.org/cargo/reference/publishing.html)
+```sh
+python3 -B scripts/check_adaptive_archives.py --beta-dry-run
+```
+
+Follow the [Adaptive release checklist](docs/adaptive-release-gates.md) for
+the required reviews, hashes, approvals and release handoff. The generic
+workflow below supports only the dependency crates listed in its inputs.
 
 For a package's first upload, a maintainer signs in to crates.io, verifies their email and authenticates locally with `cargo login`. For later versions, configure GitHub Trusted Publishing in that crate’s settings for owner `hashgraph-online`, repository `ark-30`, workflow `release.yml` and environment `crates-io`. Select **Publish a crate** in GitHub Actions, choose the package and run the workflow on `main` at the tested version. The workflow verifies the package and publishes it with a short-lived registry token. [Release workflow](.github/workflows/release.yml) · [crates.io Trusted Publishing](https://crates.io/docs/trusted-publishing)
