@@ -25,11 +25,13 @@ jobs:
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy
           python3 -c 'import tomllib'
           if [[ "$RUNNER_OS" == macOS ]]; then
+            brew install protobuf
             echo "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
           else
             sudo apt-get update
             sudo apt-get install -y protobuf-compiler libssl-dev libdbus-1-dev
           fi
+          protoc --version
       - name: Qualify archive bytes using the original packaging toolchain
         if: matrix.rust == '1.88.0'
         run: |
