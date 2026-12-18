@@ -1,0 +1,59 @@
+name: Adaptive distribution
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: verify (${{ matrix.runner }}, ${{ matrix.rust }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+        rust: ["1.88.0", stable]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      RUSTUP_TOOLCHAIN: ${{ matrix.rust }}
+      RUST_TEST_THREADS: "2"
+      RUSTFLAGS: "-Dwarnings"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare toolchain
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy
+          python3 -c 'import tomllib'
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            brew install protobuf
+            echo "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
+          else
+            sudo apt-get update
+            sudo apt-get install -y protobuf-compiler libssl-dev libdbus-1-dev
+          fi
+          protoc --version
+      - name: Qualify archive bytes using the original packaging toolchain
+        if: matrix.rust == '1.88.0'
+        run: |
+          cargo +stable install cargo-audit --locked --version 0.22.2
+          cargo audit --file adaptive/packaging/0.1.2.lock --deny warnings
+          cargo audit --file adaptive/packaging/0.2.0-beta.1.lock --deny warnings
+          python3 -B scripts/check_adaptive_archives.py --test --output dist/adaptive
+      - name: Validate release decisions and recover after process termination
+        if: matrix.rust == '1.88.0' && matrix.runner == 'ubuntu-24.04'
+        env:
+          RUSTUP_TOOLCHAIN: "1.92.0"
+        run: |
+          rustup toolchain install 1.92.0 --profile minimal --component rustfmt,clippy
+          cargo audit --file qualification/adaptive/Cargo.lock --deny warnings
+          python3 -B scripts/test_adaptive_release_gate.py -v
+          python3 -B scripts/qualify_adaptive.py dist/adaptive dist/operations-tests.json --fetch --tests-only
+          cargo +1.88.0 fetch --locked
+          python3 -B scripts/check_licenses.py --cache "${CARGO_HOME:-$HOME/.cargo}/registry/cache"
+          target/adaptive-ops/release/adaptive-qualification load 4096
+      - name: Check workspace integration
+        run: |
+          cargo fmt -p hol-ark30-adaptive --check
+          cargo test --release --locked -p hol-ark30-adaptive --all-features
+          cargo check --locked -p hol-ark30-adaptive --lib --no-default-features
+          cargo doc --no-deps --locked -p hol-ark30-adaptive --all-features

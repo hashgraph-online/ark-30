@@ -1,0 +1,289 @@
+[
+  {
+    "features": {
+      "cli": [
+        "dep:clap",
+        "dep:rpassword",
+        "dep:tempfile"
+      ],
+      "default": [
+        "cli"
+      ]
+    },
+    "files": {
+      "CHANGELOG.md": {
+        "sha256": "f0952a19f95ee0dd37d7032460d3dd7981e9607bdab3a68ad419adecd53816a2",
+        "source": "CHANGELOG.md"
+      },
+      "Cargo.lock": {
+        "sha256": "894ace824677fbaeac9a300ce9babc5a0decfe9fdb257a0f1d42980e85ee737e",
+        "source": "packaging/0.1.2.lock"
+      },
+      "Cargo.toml": {
+        "sha256": "62503f02129b01f62710bd2cd832b1e2b68ca548769af46b73b58842a061aacf",
+        "source": "packaging/0.1.2.toml"
+      },
+      "LICENSE": {
+        "sha256": "51b88fd3e9e24edcdce1dd145a4fca2dcd12911407f00b06dfa6ff600f9733c1",
+        "source": "LICENSE"
+      },
+      "NOTICE": {
+        "sha256": "1b56381dc522748ffc46db3ca65b5feb842b98d11315af1d79790651cc69fc2e",
+        "source": "NOTICE"
+      },
+      "README.md": {
+        "sha256": "dc62ff16e0affb1c0a05ca3d17c5fb9e86dd46dba3d0e8f8e5c7eedc5f7e1115",
+        "source": "README.md"
+      },
+      "config/example.json": {
+        "sha256": "d3843d4cc994e00e037b9edcf63e9c162b057ec05afd2180030ab42f8c861d42",
+        "source": "config/example.json"
+      },
+      "config/starter.json": {
+        "sha256": "38b90907e0d4b25adac1d4dd2492b2763e52a4d849f1855aa27ffff658e4c1e6",
+        "source": "config/starter.json"
+      },
+      "config/two-wallets.json": {
+        "sha256": "088ee1cf57506683b3e2d2c760962bb4422a7c691754f8b9e9db1b05088dc564",
+        "source": "config/two-wallets.json"
+      },
+      "examples/authorize.rs": {
+        "sha256": "973de8053f87b9f5e3d1bbc902955692bf0daad81242c7bc98e9ce54d7bf38bf",
+        "source": "examples/authorize.rs"
+      },
+      "src/checked.rs": {
+        "sha256": "7c539a3855123c8e4e8fbcf2414afa8bc213d5e8f0ce0a1046664929723d42ad",
+        "source": "src/checked.rs"
+      },
+      "src/classical.rs": {
+        "sha256": "af8ed33dd34c8f494e077d7fc1542fd80325cc0e4491caa7610d83823e058b7b",
+        "source": "src/classical.rs"
+      },
+      "src/cli_store.rs": {
+        "sha256": "1981711a9fb135281b3c69b0f47deb70e5e49c698dbdc65ec60e2a0c13910b9d",
+        "source": "src/cli_store.rs"
+      },
+      "src/demo.rs": {
+        "sha256": "93e9650da2d5c0e9dddb46b0bcf59adedcec8f945bd88867d123b97b01163e9c",
+        "source": "src/demo.rs"
+      },
+      "src/lib.rs": {
+        "sha256": "48ed25ad2fa24d2c2b0104ded82abd53984f83f929152018469fc5795b4ccc9d",
+        "source": "src/lib.rs"
+      },
+      "src/main.rs": {
+        "sha256": "18e7bd5e1d191a556c66fe985eabf8def26830e3e114e026d5a6ecb3533dce4d",
+        "source": "src/main.rs"
+      },
+      "src/policy.rs": {
+        "sha256": "4c96e694d81d218f07c229e3236214f169d90adcb30579f9535bbf523fbcc9c8",
+        "source": "src/policy.rs"
+      },
+      "src/signer.rs": {
+        "sha256": "07bf096cd2381740d9c279f9c47865016b1f802cc7e4b5aa3afab44f739d30df",
+        "source": "src/signer.rs"
+      },
+      "tests/cli_workflow.py": {
+        "sha256": "3e4b834f743a9b2fcaaf1ed1457db9ae542d7e3af0ef552589bd74702313db93",
+        "source": "tests/cli_workflow.py"
+      },
+      "tests/compat.rs": {
+        "sha256": "435b1057a204db7f5654b80b64d3f2302410a36d118f7740ba036609732f7734",
+        "source": "tests/compat.rs"
+      },
+      "tests/compat/cli-0.1.0.json": {
+        "sha256": "59ea0df60b4a89e7cef22fa488dabaa46df25855244278cb88f4fbba56403bc1",
+        "source": "tests/compat/cli-0.1.0.json"
+      },
+      "tests/compat/cli-0.1.1.json": {
+        "sha256": "d2e9ded05013317bd82a919c5e5983a7cf21c978b6afe616010c0219838eafce",
+        "source": "tests/compat/cli-0.1.1.json"
+      },
+      "tests/openssl-v1.json": {
+        "sha256": "812a82ab24cd9bc27f74e516832c9b0dc00505b7c5f7db0987f3f8db3a261773",
+        "source": "tests/openssl-v1.json"
+      },
+      "tests/openssl.rs": {
+        "sha256": "94fb1517ae7b001a13d19623c07e08112284837eb30989180ad1fde5c299b3cb",
+        "source": "tests/openssl.rs"
+      },
+      "tests/protocol.rs": {
+        "sha256": "2de670281b744f95cf89dd735ed3bdd328a822b76cdbca029a0f51486bd1cd5d",
+        "source": "tests/protocol.rs"
+      },
+      "tests/support/mod.rs": {
+        "sha256": "b22b259f2072cb31eac4422a245fc5db59fad30eb92988a23990eacbd8961e8b",
+        "source": "tests/support/mod.rs"
+      }
+    },
+    "name": "hol-ark30-adaptive-0.1.2.crate",
+    "sha256": "0d52f19d1977277985acbcaef3dee821628cb9ff61a1c22039472ee88a18c223",
+    "version": "0.1.2"
+  },
+  {
+    "features": {
+      "cli": [
+        "dep:clap",
+        "dep:rpassword",
+        "dep:tempfile"
+      ],
+      "default": [
+        "cli"
+      ],
+      "invoice": []
+    },
+    "files": {
+      "CHANGELOG.md": {
+        "sha256": "f0952a19f95ee0dd37d7032460d3dd7981e9607bdab3a68ad419adecd53816a2",
+        "source": "CHANGELOG.md"
+      },
+      "Cargo.lock": {
+        "sha256": "3728cd6312d7d076045862dfb278b6790cfef891234da99fdcd0cab24d349a91",
+        "source": "packaging/0.2.0-beta.1.lock"
+      },
+      "Cargo.toml": {
+        "sha256": "03ed997b48feb1f3d28a316a55bbe4e2100f2b07813b24c5dbda4d2ce4193ba1",
+        "source": "packaging/0.2.0-beta.1.toml"
+      },
+      "LICENSE": {
+        "sha256": "51b88fd3e9e24edcdce1dd145a4fca2dcd12911407f00b06dfa6ff600f9733c1",
+        "source": "LICENSE"
+      },
+      "NOTICE": {
+        "sha256": "1b56381dc522748ffc46db3ca65b5feb842b98d11315af1d79790651cc69fc2e",
+        "source": "NOTICE"
+      },
+      "README.md": {
+        "sha256": "dc62ff16e0affb1c0a05ca3d17c5fb9e86dd46dba3d0e8f8e5c7eedc5f7e1115",
+        "source": "README.md"
+      },
+      "config/example.json": {
+        "sha256": "d3843d4cc994e00e037b9edcf63e9c162b057ec05afd2180030ab42f8c861d42",
+        "source": "config/example.json"
+      },
+      "config/starter.json": {
+        "sha256": "38b90907e0d4b25adac1d4dd2492b2763e52a4d849f1855aa27ffff658e4c1e6",
+        "source": "config/starter.json"
+      },
+      "config/two-wallets.json": {
+        "sha256": "088ee1cf57506683b3e2d2c760962bb4422a7c691754f8b9e9db1b05088dc564",
+        "source": "config/two-wallets.json"
+      },
+      "examples/authorize.rs": {
+        "sha256": "973de8053f87b9f5e3d1bbc902955692bf0daad81242c7bc98e9ce54d7bf38bf",
+        "source": "examples/authorize.rs"
+      },
+      "examples/invoice.rs": {
+        "sha256": "cc6b5aa3f8096e5d26e34453dc20dfa8816d647f6a6ac28712fcfdb42460a4c1",
+        "source": "examples/invoice.rs"
+      },
+      "examples/invoice/wallet.rs": {
+        "sha256": "8632a4a8fcacde9ec28b1d56a0e29f9693704a51b9c78fa1e5c50b6a3e221ec2",
+        "source": "examples/invoice/wallet.rs"
+      },
+      "src/checked.rs": {
+        "sha256": "7c539a3855123c8e4e8fbcf2414afa8bc213d5e8f0ce0a1046664929723d42ad",
+        "source": "src/checked.rs"
+      },
+      "src/classical.rs": {
+        "sha256": "af8ed33dd34c8f494e077d7fc1542fd80325cc0e4491caa7610d83823e058b7b",
+        "source": "src/classical.rs"
+      },
+      "src/cli_store.rs": {
+        "sha256": "1981711a9fb135281b3c69b0f47deb70e5e49c698dbdc65ec60e2a0c13910b9d",
+        "source": "src/cli_store.rs"
+      },
+      "src/demo.rs": {
+        "sha256": "93e9650da2d5c0e9dddb46b0bcf59adedcec8f945bd88867d123b97b01163e9c",
+        "source": "src/demo.rs"
+      },
+      "src/host/invoice.rs": {
+        "sha256": "b92d68d62184a7bbf34fedf716c558088c5af47a2c34458eaea8dd561d35df05",
+        "source": "src/host/invoice.rs"
+      },
+      "src/host/issuer.rs": {
+        "sha256": "ed3c57983f0610a28e0d9c4aa04a115a2d73a1ca16a296533835a568f1cdf240",
+        "source": "src/host/issuer.rs"
+      },
+      "src/host/mod.rs": {
+        "sha256": "888a382da7dc5e159256f29b1058150af27b5746d0bce9d5df2675d85cc69a19",
+        "source": "src/host/mod.rs"
+      },
+      "src/host/signing.rs": {
+        "sha256": "e8644f7d0e6081435f27e9128fe9783fb37f67781bade1e76b4439dc2ab5d606",
+        "source": "src/host/signing.rs"
+      },
+      "src/lib.rs": {
+        "sha256": "5ed994b8c606f507bd766714e3d6daf581e56119d5903f5ff40f0994f47a5d12",
+        "source": "src/lib.rs"
+      },
+      "src/main.rs": {
+        "sha256": "18e7bd5e1d191a556c66fe985eabf8def26830e3e114e026d5a6ecb3533dce4d",
+        "source": "src/main.rs"
+      },
+      "src/policy.rs": {
+        "sha256": "4c96e694d81d218f07c229e3236214f169d90adcb30579f9535bbf523fbcc9c8",
+        "source": "src/policy.rs"
+      },
+      "src/signer.rs": {
+        "sha256": "07bf096cd2381740d9c279f9c47865016b1f802cc7e4b5aa3afab44f739d30df",
+        "source": "src/signer.rs"
+      },
+      "tests/acceptance.rs": {
+        "sha256": "4a0be60f0be75a926ec1c5b6c764147481789e2ded86aa132f998b39ae5932b0",
+        "source": "tests/acceptance.rs"
+      },
+      "tests/business.rs": {
+        "sha256": "da1b306f093196117f7ba2739f770475d78336824a345fa26014783143f2281c",
+        "source": "tests/business.rs"
+      },
+      "tests/cli_workflow.py": {
+        "sha256": "3e4b834f743a9b2fcaaf1ed1457db9ae542d7e3af0ef552589bd74702313db93",
+        "source": "tests/cli_workflow.py"
+      },
+      "tests/compat.rs": {
+        "sha256": "435b1057a204db7f5654b80b64d3f2302410a36d118f7740ba036609732f7734",
+        "source": "tests/compat.rs"
+      },
+      "tests/compat/cli-0.1.0.json": {
+        "sha256": "59ea0df60b4a89e7cef22fa488dabaa46df25855244278cb88f4fbba56403bc1",
+        "source": "tests/compat/cli-0.1.0.json"
+      },
+      "tests/compat/cli-0.1.1.json": {
+        "sha256": "d2e9ded05013317bd82a919c5e5983a7cf21c978b6afe616010c0219838eafce",
+        "source": "tests/compat/cli-0.1.1.json"
+      },
+      "tests/migration.rs": {
+        "sha256": "cabc31f36baa404bc58ce8dcee9771da6b451ad61c9380061bdc1a4bc2c2eb7a",
+        "source": "tests/migration.rs"
+      },
+      "tests/openssl-v1.json": {
+        "sha256": "812a82ab24cd9bc27f74e516832c9b0dc00505b7c5f7db0987f3f8db3a261773",
+        "source": "tests/openssl-v1.json"
+      },
+      "tests/openssl.rs": {
+        "sha256": "94fb1517ae7b001a13d19623c07e08112284837eb30989180ad1fde5c299b3cb",
+        "source": "tests/openssl.rs"
+      },
+      "tests/process.rs": {
+        "sha256": "738b50a7874f922d1d5ba16d9c39d42a8a0790288d09815c05041c38a677cedb",
+        "source": "tests/process.rs"
+      },
+      "tests/protocol.rs": {
+        "sha256": "2de670281b744f95cf89dd735ed3bdd328a822b76cdbca029a0f51486bd1cd5d",
+        "source": "tests/protocol.rs"
+      },
+      "tests/review_acceptance.rs": {
+        "sha256": "fd403740046ebb1c53a1d239ec0a18ca5aaabb9d641921cb24967d050ebb558c",
+        "source": "tests/review_acceptance.rs"
+      },
+      "tests/support/mod.rs": {
+        "sha256": "b22b259f2072cb31eac4422a245fc5db59fad30eb92988a23990eacbd8961e8b",
+        "source": "tests/support/mod.rs"
+      }
+    },
+    "name": "hol-ark30-adaptive-0.2.0-beta.1.crate",
+    "sha256": "08cad8e62bba860d9c9a2b8d338841d06578bdb1db9c91af28f61e500163f7ae",
+    "version": "0.2.0-beta.1"
+  }
+]

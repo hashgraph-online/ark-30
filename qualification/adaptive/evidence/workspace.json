@@ -1,0 +1,39 @@
+{
+  "repository": "hashgraph-online/ark-30",
+  "testedIndexSha256": "3c2ba4710a3e3c746ab1b0321ffd54e27740726e97470a8f0cff057b76c997b2",
+  "offlineBundle": {
+    "packages": 14,
+    "sdk": 12,
+    "consumerVerified": true
+  },
+  "checked": "2026-12-17",
+  "head": "37745bbd738829b058045b7ebca88d5b29fbe1926db89766c83c4c709313c8ec",
+  "state": "Local qualification of staged Apache-2.0 sources based on signed commit 38a10f7. The SDK and fixture inputs are bound by testedIndexSha256. No hosted run or release signature.",
+  "platform": "aarch64-apple-darwin",
+  "rustc": "1.88.0",
+  "workspace": {
+    "command": "cargo test --release --workspace --all-features --jobs 3 --locked --offline --quiet --no-fail-fast -- --test-threads=2",
+    "passed": 308,
+    "failed": 0,
+    "ignored": 1,
+    "reason": "crates/ark30-wallet/tests/process_crash.rs:168 is a child driver run explicitly by its parent test."
+  },
+  "adaptiveTests": 60,
+  "adaptiveCommand": "cargo test --release --locked --offline -p hol-ark30-adaptive --all-features --quiet --jobs 3 -- --test-threads=2",
+  "archiveHashes": {
+    "0.1.2": "0d52f19d1977277985acbcaef3dee821628cb9ff61a1c22039472ee88a18c223",
+    "0.2.0-beta.1": "08cad8e62bba860d9c9a2b8d338841d06578bdb1db9c91af28f61e500163f7ae"
+  },
+  "archiveTests": 67,
+  "archiveCommand": "python3 -B scripts/check_adaptive_archives.py --offline --test --output dist/open-source/adaptive",
+  "archiveStdinChecks": 2,
+  "otherChecks": {
+    "rustfmt": true,
+    "referenceVectors": 28,
+    "nistCorpus": 216,
+    "arkCorpus": 17,
+    "vendorFiles": 45
+  },
+  "hostedCandidateJobs": 0,
+  "checkoutBase": "38a10f7968caf927499f1a5adf12a1f669dde5aa940e2ca562bb416d5f1761e6"
+}

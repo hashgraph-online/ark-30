@@ -1,8 +1,29 @@
 //! Experimental ARK-30 adaptive authorization. A verifier starts from an
 //! independently enrolled public checkpoint and an application-supplied action.
+//!
+//! A verifier can parse its reviewed policy without enabling the CLI.
+//! Use [checked::proof] at the JSON boundary, [Checkpoint::verify_as] for
+//! an exact required profile and [Checkpoint::upgrade] for governance.
+//! Persist a verified successor atomically with its business decision.
+//!
+//! ```
+//! use ark30_adaptive::{Config, Profile, checked};
+//! let config: Config = checked::decode(br#"{
+//!     "protocol":"ARK-30/ADAPTIVE/1","domain":"billing.example","network":"local",
+//!     "identity":"ap","version":1,"max_age_seconds":60,
+//!     "operations":[{"operation":"invoice.approve","profile":"standard"}]
+//! }"#)?;
+//! config.validate()?;
+//! assert_eq!(config.select("invoice.approve", None)?, Profile::Standard);
+//! assert!(config.select("invoice.approve", Some(Profile::Classical)).is_err());
+//! # Ok::<(), anyhow::Error>(())
+//! ```
 #![forbid(unsafe_code)]
 
+pub mod checked;
 mod classical;
+#[cfg(feature = "invoice")]
+pub mod host;
 mod policy;
 mod signer;
 pub use ark30_core::Ark30Id;
@@ -415,15 +436,9 @@ impl Checkpoint {
         self.verify(proof, operation, payload, now)
     }
 
-    /// Verify governance over the successor fingerprint, then install the new PQ commitments.
-    pub fn upgrade(
-        &self,
-        proof: &Proof,
-        successor: Anchor,
-        expected_pin: &[u8; 64],
-        now: u64,
-    ) -> Result<Self> {
-        let mut replacement = Self::install(successor, expected_pin)?;
+    // Shared structural validation. This cannot authorize a transition.
+    fn pinned_successor(&self, successor: Anchor, expected_pin: &[u8; 64]) -> Result<Self> {
+        let replacement = Self::install(successor, expected_pin)?;
         ensure!(
             (self.anchor.account_key.is_empty()
                 || self.anchor.account_key == replacement.anchor.account_key)
@@ -434,6 +449,18 @@ impl Checkpoint {
         self.anchor
             .config
             .check_successor(&replacement.anchor.config)?;
+        Ok(replacement)
+    }
+
+    /// Verify governance over the successor fingerprint, then install the new PQ commitments.
+    pub fn upgrade(
+        &self,
+        proof: &Proof,
+        successor: Anchor,
+        expected_pin: &[u8; 64],
+        now: u64,
+    ) -> Result<Self> {
+        let mut replacement = self.pinned_successor(successor, expected_pin)?;
         replacement.sequence = self
             .authenticated_next(proof, UPGRADE, expected_pin, now)?
             .sequence;

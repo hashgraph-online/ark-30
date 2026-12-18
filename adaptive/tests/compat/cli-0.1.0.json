@@ -1,0 +1,89 @@
+{
+  "after": {
+    "anchor": {
+      "account_key": "b11ca3a8a7e83f20e42b8af795066ee4512c70b6a4b8484a7fe916579fd10f38",
+      "config": {
+        "classical_algorithm": "ed25519",
+        "domain": "billing.example",
+        "identity": "ark30:v1:aaaqeayeaudaocajbifqydiob4ibceqtcqkrmfyydenbwha5dypq",
+        "max_age_seconds": 300,
+        "network": "local",
+        "operations": [
+          {
+            "operation": "session.open",
+            "profile": "classical",
+            "step_up": []
+          },
+          {
+            "operation": "invoice.approve",
+            "profile": "classical",
+            "step_up": []
+          },
+          {
+            "operation": "policy.upgrade",
+            "profile": "classical",
+            "step_up": []
+          }
+        ],
+        "protocol": "ARK-30/ADAPTIVE/1",
+        "version": 1
+      },
+      "enrollment": "d9fe7440d16a58f0a6a60c487e7bd1e7",
+      "genesis": []
+    },
+    "heads": [],
+    "sequence": 1
+  },
+  "archive": "2e77df9a00e90144b037c93e7e14301b6d73cc2e28c282c8a30e0bc3d09691c6",
+  "before": {
+    "anchor": {
+      "account_key": "b11ca3a8a7e83f20e42b8af795066ee4512c70b6a4b8484a7fe916579fd10f38",
+      "config": {
+        "classical_algorithm": "ed25519",
+        "domain": "billing.example",
+        "identity": "ark30:v1:aaaqeayeaudaocajbifqydiob4ibceqtcqkrmfyydenbwha5dypq",
+        "max_age_seconds": 300,
+        "network": "local",
+        "operations": [
+          {
+            "operation": "session.open",
+            "profile": "classical",
+            "step_up": []
+          },
+          {
+            "operation": "invoice.approve",
+            "profile": "classical",
+            "step_up": []
+          },
+          {
+            "operation": "policy.upgrade",
+            "profile": "classical",
+            "step_up": []
+          }
+        ],
+        "protocol": "ARK-30/ADAPTIVE/1",
+        "version": 1
+      },
+      "enrollment": "d9fe7440d16a58f0a6a60c487e7bd1e7",
+      "genesis": []
+    },
+    "heads": [],
+    "sequence": 0
+  },
+  "message": "484f4c2d41524b2d33302f41444150544956452f415554482f7631008f7141524b2d33302f41444150544956452f316f62696c6c696e672e6578616d706c65656c6f63616c783d61726b33303a76313a6161617165617965617564616f63616a626966717964696f623469626365717463716b726d66797964656e627768613564797071015840bd9f5f1c4e4c76683fbdcd66ad781a0a9ce791ca9c016e0ca05b6d84dd3fc170d35c5387ffeaebf7f78526f5c2c2e0bfbf20c689c2344420ef48a7b96dc5a8786f696e766f6963652e617070726f7665018101001a6b2416a91a6b2417d55820f3088ffce4044c8b15c5a56572e3882024ecdae6fdaf3c859ebe19b0bfdb2f5a5818696e766f6963652031303432202f204555522037352e303080",
+  "pin": "bd9f5f1c4e4c76683fbdcd66ad781a0a9ce791ca9c016e0ca05b6d84dd3fc170d35c5387ffeaebf7f78526f5c2c2e0bfbf20c689c2344420ef48a7b96dc5a878",
+  "proof": {
+    "account_signature": "e593641f2a6a9e16bf58ec55b357fdd588bc4590d62628ac639a0d6ac406ce0ad5de87fbc54f043eb85e8dded5537a5abca0abd1645d3c623bf29dc37e667b00",
+    "anchor_id": "bd9f5f1c4e4c76683fbdcd66ad781a0a9ce791ca9c016e0ca05b6d84dd3fc170d35c5387ffeaebf7f78526f5c2c2e0bfbf20c689c2344420ef48a7b96dc5a878",
+    "expires_at": 1797527509,
+    "issued_at": 1797527209,
+    "nonce": "f3088ffce4044c8b15c5a56572e3882024ecdae6fdaf3c859ebe19b0bfdb2f5a",
+    "operation": "invoice.approve",
+    "payload": "696e766f6963652031303432202f204555522037352e3030",
+    "pq": null,
+    "profile": "classical",
+    "protocol": "ARK-30/ADAPTIVE/1",
+    "sequence": 0
+  },
+  "version": "0.1.0"
+}

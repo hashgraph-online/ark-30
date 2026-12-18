@@ -5,6 +5,7 @@ use ed25519_dalek::Signer;
 use secp256k1::{Message, PublicKey, Secp256k1, SecretKey, SignOnly};
 use sha3::{Digest, Keccak256};
 use std::collections::BTreeMap;
+use std::io::Write;
 use zeroize::Zeroizing;
 
 // Only the disposable demo owns an account secret. CLI enrollment and the issuer accept public keys.
@@ -88,7 +89,7 @@ fn signed(
     Ok(proof)
 }
 
-fn report(proof: &Proof) {
+fn report(proof: &Proof, out: &mut dyn Write) -> Result<()> {
     let signature_bytes = proof
         .profile
         .pq()
@@ -97,7 +98,8 @@ fn report(proof: &Proof) {
         .sum::<usize>()
         + proof.account_signature.len()
         + proof.additional_signature.len();
-    println!(
+    writeln!(
+        out,
         "{:>3}  {:<21} {:<18} {:>8} B",
         proof.sequence,
         proof.operation,
@@ -105,7 +107,8 @@ fn report(proof: &Proof) {
             .expect("named profile")
             .get_name(),
         signature_bytes
-    );
+    )?;
+    Ok(())
 }
 
 fn upgrade(
@@ -113,15 +116,17 @@ fn upgrade(
     issuer: &mut Issuer,
     account: &Wallets,
     next: Anchor,
+    out: &mut dyn Write,
 ) -> Result<Checkpoint> {
     let pin = next.fingerprint()?;
     let proof = signed(state, issuer, account, UPGRADE, &pin, None)?;
     let after = state.upgrade(&proof, next, &pin, crate::cli_store::now()?)?;
-    report(&proof);
-    println!(
+    report(&proof, out)?;
+    writeln!(
+        out,
         "     Installed policy revision {}",
         after.anchor().config.version
-    );
+    )?;
     Ok(after)
 }
 
@@ -129,7 +134,8 @@ pub fn run(
     mut config: Config,
     mut from: Option<Config>,
     algorithm: Option<Classical>,
-) -> Result<()> {
+    out: &mut dyn Write,
+) -> Result<u64> {
     let mut account = Wallets::new();
     for policy in std::iter::once(&mut config).chain(from.as_mut()) {
         if let Some(primary) = policy.classical_algorithm {
@@ -146,19 +152,24 @@ pub fn run(
     }
     let (anchor, mut issuer) = enroll(config.clone(), &account)?;
     if let Some(primary) = config.classical_algorithm {
-        println!(
+        writeln!(
+            out,
             "Disposable {primary:?} account  {}",
             hex::encode(&anchor.account_key)
-        );
+        )?;
         if !anchor.additional_key.is_empty() {
-            println!(
+            writeln!(
+                out,
                 "Additional {:?} account  {}",
                 primary.other(),
                 hex::encode(&anchor.additional_key)
-            );
+            )?;
         }
     }
-    println!("Seq  Operation             Profile             Signatures");
+    writeln!(
+        out,
+        "Seq  Operation             Profile             Signatures"
+    )?;
     let mut state = if let Some(old) = from {
         let (initial, mut old_issuer) = enroll(old, &account)?;
         let initial_pin = initial.fingerprint()?;
@@ -184,9 +195,9 @@ pub fn run(
                 b"before migration",
                 crate::cli_store::now()?,
             )?;
-            report(&proof);
+            report(&proof, out)?;
         }
-        upgrade(&state, &mut old_issuer, &account, anchor)?
+        upgrade(&state, &mut old_issuer, &account, anchor, out)?
     } else {
         let pin = anchor.fingerprint()?;
         Checkpoint::install(anchor, &pin)?
@@ -220,7 +231,7 @@ pub fn run(
                     .is_err(),
                 "replay accepted"
             );
-            report(&proof);
+            report(&proof, out)?;
         }
     }
     if config.operations.iter().any(|r| r.operation == UPGRADE) {
@@ -229,8 +240,8 @@ pub fn run(
             .checked_add(1)
             .ok_or_else(|| anyhow!("revision exhausted"))?;
         let (successor, _keys) = enroll(config, &account)?;
-        state = upgrade(&state, &mut issuer, &account, successor)?;
+        state = upgrade(&state, &mut issuer, &account, successor, out)?;
     }
-    println!("Final checkpoint sequence {}", state.sequence());
-    Ok(())
+    writeln!(out, "Final checkpoint sequence {}", state.sequence())?;
+    Ok(state.sequence())
 }

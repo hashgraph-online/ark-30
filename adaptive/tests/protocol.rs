@@ -3,8 +3,9 @@ use ark30_adaptive::{
     Anchor, Checkpoint, Classical, Config, Issuer, Profile, Proof, Rule, UPGRADE,
 };
 use ark30_core::{PublicKeyBundle, SignatureBundle};
-use hiero_sdk::PrivateKey;
+mod support;
 use secp256k1::SecretKey;
+use support::Wallet;
 
 const NOW: u64 = 1_800_000_000;
 const DATA: &[u8] = b"invoice 1042, EUR 75.00";
@@ -12,15 +13,14 @@ const DATA: &[u8] = b"invoice 1042, EUR 75.00";
 #[test]
 fn two_wallet_policy_can_select_either_account_or_require_both_and_both_pq_signatures() {
     let cfg: Config = serde_json::from_str(include_str!("../config/two-wallets.json")).unwrap();
-    let ed = PrivateKey::generate_ed25519();
-    let ec = PrivateKey::generate_ecdsa();
-    let primary = ec.public_key().to_bytes_raw();
+    let ed = Wallet::generate_ed25519();
+    let ec = Wallet::generate_ecdsa();
+    let primary = ec.public();
     assert!(Issuer::enroll(cfg.clone(), primary.clone()).is_err());
     let mut invalid = cfg.clone();
     invalid.operations[0].step_up.push(Profile::HybridStandard);
     assert!(invalid.validate().is_err()); // Would drop ECDSA during this login's step-up.
-    let (anchor, mut issuer) =
-        Issuer::enroll_accounts(cfg, primary, ed.public_key().to_bytes_raw()).unwrap();
+    let (anchor, mut issuer) = Issuer::enroll_accounts(cfg, primary, ed.public()).unwrap();
     let pin = anchor.fingerprint().unwrap();
     let mut state = Checkpoint::install(anchor, &pin).unwrap();
     for (op, primary, additional) in [
@@ -69,15 +69,15 @@ fn starter() -> Config {
 fn expansion() -> Config {
     serde_json::from_str(include_str!("../config/example.json")).unwrap()
 }
-fn enroll(cfg: Config, account: &PrivateKey) -> (Checkpoint, Issuer) {
-    let (anchor, issuer) = Issuer::enroll(cfg, account.public_key().to_bytes_raw()).unwrap();
+fn enroll(cfg: Config, account: &Wallet) -> (Checkpoint, Issuer) {
+    let (anchor, issuer) = Issuer::enroll(cfg, account.public()).unwrap();
     let pin = anchor.fingerprint().unwrap();
     (Checkpoint::install(anchor, &pin).unwrap(), issuer)
 }
 fn sign(
     state: &Checkpoint,
     issuer: &mut Issuer,
-    wallet: &PrivateKey,
+    wallet: &Wallet,
     op: &str,
     data: &[u8],
     requested: Option<Profile>,
@@ -86,21 +86,24 @@ fn sign(
         .prepare(op, data, requested, NOW, Some(issuer))
         .unwrap();
     if proof.profile.has_classical() {
-        // A separate SDK owns this account and signs exactly the bytes a wallet receives.
+        // A disposable wallet owns this account and signs exactly the bytes a wallet receives.
         proof.account_signature = wallet.sign(&message);
-        wallet
-            .public_key()
-            .verify(&message, &proof.account_signature)
+        state
+            .anchor()
+            .config
+            .classical_algorithm
+            .unwrap()
+            .verify(&wallet.public(), &message, &proof.account_signature)
             .unwrap();
     }
     proof
 }
 
 #[test]
-fn independent_hiero_accounts_sign_classical_and_hybrid_without_private_key_import() {
+fn independent_accounts_sign_classical_and_hybrid_without_private_key_import() {
     for (algorithm, wallet) in [
-        (Classical::Ed25519, PrivateKey::generate_ed25519()),
-        (Classical::Secp256k1, PrivateKey::generate_ecdsa()),
+        (Classical::Ed25519, Wallet::generate_ed25519()),
+        (Classical::Secp256k1, Wallet::generate_ecdsa()),
     ] {
         let mut cfg = starter();
         cfg.classical_algorithm = Some(algorithm);
@@ -156,8 +159,8 @@ fn classical_registry_uses_strict_ed25519_and_compact_low_s_ecdsa() {
     identity_point[0] = 1;
     assert!(Classical::Ed25519.validate_key(&identity_point).is_err());
     assert!(Classical::Ed25519.verify(&key, b"", &sig[..63]).is_err());
-    let wallet = PrivateKey::generate_ecdsa();
-    let key = wallet.public_key().to_bytes_raw();
+    let wallet = Wallet::generate_ecdsa();
+    let key = wallet.public();
     let mut sig = wallet.sign(DATA);
     Classical::Secp256k1.verify(&key, DATA, &sig).unwrap();
     let high_s = SecretKey::from_byte_array(sig[32..].try_into().unwrap())
@@ -206,7 +209,7 @@ fn config_is_closed_and_step_ups_preserve_the_floor() {
 
 #[test]
 fn commitment_and_every_mandatory_signature_are_enforced() {
-    let wallet = PrivateKey::generate_ed25519();
+    let wallet = Wallet::generate_ed25519();
     let (s, mut issuer) = enroll(expansion(), &wallet);
     let op = "beneficiary.change";
     assert!(
@@ -284,7 +287,7 @@ fn commitment_and_every_mandatory_signature_are_enforced() {
 
 #[test]
 fn issuer_restart_retries_and_competing_actions_preserve_the_next_key() {
-    let wallet = PrivateKey::generate_ed25519();
+    let wallet = Wallet::generate_ed25519();
     let mut cfg = starter();
     cfg.operations = vec![Rule {
         operation: "pay".into(),
@@ -322,7 +325,7 @@ fn issuer_restart_retries_and_competing_actions_preserve_the_next_key() {
 
 #[test]
 fn pq_only_suites_and_offline_root_use_the_original_ark_components() {
-    let wallet = PrivateKey::generate_ed25519();
+    let wallet = Wallet::generate_ed25519();
     let mut cfg = starter();
     cfg.operations = vec![
         Rule {
@@ -368,7 +371,7 @@ fn pq_only_suites_and_offline_root_use_the_original_ark_components() {
 
 #[test]
 fn migration_binds_both_setups_and_rejects_rollback_and_weaker_revisions() {
-    let wallet = PrivateKey::generate_ed25519();
+    let wallet = Wallet::generate_ed25519();
     let (old, mut original) = enroll(starter(), &wallet);
     let (new, mut issuer) = enroll(expansion(), &wallet);
     let pin = new.anchor().fingerprint().unwrap();
@@ -423,7 +426,7 @@ fn migration_binds_both_setups_and_rejects_rollback_and_weaker_revisions() {
 
 #[test]
 fn public_setup_fingerprint_binds_rules_scope_account_and_every_initial_commitment() {
-    let wallet = PrivateKey::generate_ed25519();
+    let wallet = Wallet::generate_ed25519();
     let (s, _) = enroll(expansion(), &wallet);
     let pin = s.anchor().fingerprint().unwrap();
     let mut reordered = s.anchor().clone();
@@ -443,7 +446,7 @@ fn public_setup_fingerprint_binds_rules_scope_account_and_every_initial_commitme
     a.genesis[1].commitment[0] ^= 1;
     assert!(rejects(a));
     let mut a = reordered.clone();
-    a.account_key = PrivateKey::generate_ed25519().public_key().to_bytes_raw();
+    a.account_key = Wallet::generate_ed25519().public();
     assert!(rejects(a));
     let mut a = reordered;
     a.genesis.pop();

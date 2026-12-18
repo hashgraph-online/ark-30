@@ -10,7 +10,7 @@ use std::{
 };
 use zeroize::Zeroizing;
 
-const MAX_JSON: usize = 256 * 1024;
+use crate::checked::{MAX_JSON, decode, validate};
 
 pub fn now() -> Result<u64> {
     Ok(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())
@@ -27,7 +27,7 @@ pub fn read(path: &Path, max: usize) -> Result<Vec<u8>> {
 }
 
 pub fn json<T: DeserializeOwned>(path: &Path) -> Result<T> {
-    Ok(serde_json::from_slice(&read(path, MAX_JSON)?)?)
+    decode(&read(path, MAX_JSON)?)
 }
 
 pub fn write_new(path: &Path, bytes: &[u8]) -> Result<()> {
@@ -40,8 +40,25 @@ pub fn write_new(path: &Path, bytes: &[u8]) -> Result<()> {
     file.as_file().sync_all()?;
     file.persist_noclobber(path)
         .with_context(|| format!("create new file {}", path.display()))?;
-    File::open(parent)?.sync_all()?;
+    sync_published(parent)?;
     Ok(())
+}
+
+fn sync_published(parent: &Path) -> Result<()> {
+    File::open(parent)
+        .and_then(|directory| directory.sync_all())
+        .map_err(|_| ark30_keystore::Error::CommitUncertain)?;
+    Ok(())
+}
+
+#[test]
+fn post_publication_sync_errors_are_uncertain() {
+    let dir = tempfile::tempdir().unwrap();
+    let error = sync_published(&dir.path().join("absent")).unwrap_err();
+    assert!(matches!(
+        error.downcast_ref::<ark30_keystore::Error>(),
+        Some(ark30_keystore::Error::CommitUncertain)
+    ));
 }
 
 pub fn write_json(path: &Path, value: &impl Serialize) -> Result<()> {
@@ -56,10 +73,9 @@ pub fn load(store: &FileStore) -> Result<(Checkpoint, [u8; 64])> {
     let bytes = store
         .read()?
         .context("verifier checkpoint missing; install the independently pinned anchor first")?;
-    Ok((
-        serde_json::from_slice(&bytes)?,
-        FileStore::record_fingerprint(&bytes),
-    ))
+    let state = decode(&bytes)?;
+    validate(&state)?;
+    Ok((state, FileStore::record_fingerprint(&bytes)))
 }
 
 pub fn save(store: &mut FileStore, expected: Option<[u8; 64]>, state: &Checkpoint) -> Result<()> {
@@ -75,13 +91,28 @@ fn metadata(anchor: &Anchor) -> Result<VaultMetadata> {
     })
 }
 
-fn new_password(prompt: &str) -> Result<Zeroizing<String>> {
-    let first = Zeroizing::new(rpassword::prompt_password(prompt)?);
+fn password(prompt: &str, stdin: bool) -> Result<Zeroizing<String>> {
+    if !stdin {
+        return Ok(Zeroizing::new(rpassword::prompt_password(prompt)?));
+    }
+    use std::io::BufRead;
+    let mut value = Zeroizing::new(String::new());
+    std::io::stdin().lock().take(1025).read_line(&mut value)?;
+    ensure!(
+        value.ends_with('\n') && value.len() > 1,
+        "invalid passphrase input"
+    );
+    value.pop();
+    Ok(value)
+}
+
+fn new_password(prompt: &str, stdin: bool) -> Result<Zeroizing<String>> {
+    let first = password(prompt, stdin)?;
     ensure!(
         !first.is_empty() && first.len() <= 1024,
         "invalid passphrase length"
     );
-    let second = Zeroizing::new(rpassword::prompt_password("Confirm passphrase: ")?);
+    let second = password("Confirm passphrase: ", stdin)?;
     ensure!(first.as_bytes() == second.as_bytes(), "passphrases differ");
     Ok(first)
 }
@@ -91,16 +122,17 @@ pub fn enroll(
     account_key: Vec<u8>,
     additional_key: Vec<u8>,
     dir: &Path,
-) -> Result<()> {
+    stdin: bool,
+) -> Result<String> {
     let (anchor, mut issuer) = Issuer::enroll_accounts(config, account_key, additional_key)?;
     let root = issuer.separate_root();
     let has_operational = anchor.genesis.iter().any(|h| h.profile != Profile::Root);
     let password = has_operational
-        .then(|| new_password("New operational PQ passphrase: "))
+        .then(|| new_password("New operational PQ passphrase: ", stdin))
         .transpose()?;
     let root_password = root
         .as_ref()
-        .map(|_| new_password("New offline Root passphrase: "))
+        .map(|_| new_password("New offline Root passphrase: ", stdin))
         .transpose()?;
     ensure!(
         password.is_none() || password != root_password,
@@ -138,17 +170,13 @@ pub fn enroll(
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
         .unwrap_or(Path::new("."));
-    File::open(parent)?.sync_all()?;
-    println!(
-        "Enrollment fingerprint {}",
-        hex::encode(anchor.fingerprint()?)
-    );
-    Ok(())
+    sync_published(parent)?;
+    Ok(hex::encode(anchor.fingerprint()?))
 }
 
-pub fn unlock(anchor: &Anchor, path: &Path) -> Result<(Vault<FileStore>, Issuer)> {
+pub fn unlock(anchor: &Anchor, path: &Path, stdin: bool) -> Result<(Vault<FileStore>, Issuer)> {
     let mut vault = Vault::open(store(path)?, &metadata(anchor)?)?;
-    let password = Zeroizing::new(rpassword::prompt_password("PQ vault passphrase: ")?);
+    let password = password("PQ vault passphrase: ", stdin)?;
     let plaintext = vault.unlock_password(password.as_bytes())?;
     Ok((vault, Issuer::restore(anchor, &plaintext)?))
 }

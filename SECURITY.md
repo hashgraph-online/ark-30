@@ -2,7 +2,15 @@
 
 ARK-30 is an experimental authorization protocol and Rust SDK. The implementation has local integration tests, public signature fixtures and NIST test-vector coverage. An independent review of the complete protocol, key custody and deployment has yet to be completed. The 30-year horizon is a design objective. It does not express a security lifetime for any algorithm or implementation.
 
-## Dependency findings
+## Adaptive review candidates
+
+The local candidates require serde_json 1.0.157 or a compatible update. Run the archive CI checks on
+the isolated package locks and separately audit the complete workspace before any release. A passing
+archive check does not cover Hiero, external key custody or a deployment. Official HOL releases require
+independent review, release approval and authenticated provenance. Preserve the current recovery
+position on rollback. The v1 reader cannot open books after the first cancellation.
+
+## Historical dependency findings
 
 On December 4, 2026, the release lockfile was checked against RustSec revision `8dd68b7c`. The 98 packages in the normal and build dependency tree for `ark30-adaptive` on Apple Silicon had no matching RustSec advisory or warning. Target, features and lockfile all affect that result. [Advisory database snapshot](https://github.com/RustSec/advisory-db/tree/8dd68b7c17215d78c6e099d5b13e1443128276df)
 

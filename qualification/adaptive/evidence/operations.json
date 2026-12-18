@@ -1,0 +1,495 @@
+{
+  "betaSha256": "08cad8e62bba860d9c9a2b8d338841d06578bdb1db9c91af28f61e500163f7ae",
+  "binarySha256": "21f707ed9a96652e963cc430414f8c7310d9efd489f76716360b2dff5036a1a3",
+  "inputs": {
+    "Cargo.lock": "f31fa28931ea0d56a0d61070013acd9cd12ac1e6b96aed30a1b0d90cce746b66",
+    "Cargo.toml": "57f525b8b66fb114baefa012176d15928d558906c917cc70b0761a718186d3d8",
+    "rust-toolchain.toml": "d0c46cd3a68028a2d8bad683c5016ddafb0218922f8b2bb09e7fbae0ee73cf82",
+    "src/database.rs": "399547698b6bc9faf724939eb2ff1c5b048be7532a34604a48f192163335f56c",
+    "src/fixture.rs": "d2503f1d0bbcf21ffe711282a7b57d85678882e49b7e5c3190aa4863dd7fc80c",
+    "src/lib.rs": "21bc88c350c6e00529f43ef80995b2c047c28b102614a0a620417c5e037add1a",
+    "src/main.rs": "d9abfcfb1fa459ef0a9b9652351551c5af73c3acffab7acdf2efa26b55daa85c",
+    "src/schema.sql": "85afcf1d89712f21efc03b9cca937d3f62fa016121cc9ce35372e42c88846834",
+    "src/writer.rs": "7f6a89d65154a726fc953310eedccf07243f1714d8ac59fe639871e2f99e6bcf",
+    "tests/capacity.rs": "a6b5a1d4574f6f0a1e5ada7bffc3229ded9c12ac3591c3563a07094679fb8a15",
+    "tests/operations.rs": "15b7a252c48aadc13d044365d89b6cf744633dd843c5492de3abec56164c499b"
+  },
+  "load": {
+    "elapsedSeconds": 361.15,
+    "peakRssBytes": 286179328,
+    "samples": [
+      {
+        "approvalWindowSeconds": 70.10975275,
+        "approvals": 4096,
+        "approvalsPerSecond": 58.42268499513429,
+        "clients": 1,
+        "databaseReopenAndHistoryUs": [
+          2047111
+        ],
+        "decisionUs": {
+          "max": 215059,
+          "n": 4096,
+          "p50": 16385,
+          "p95": 20388,
+          "p99": 25361
+        },
+        "durableIssueUs": {
+          "max": 209110,
+          "n": 4096,
+          "p50": 14573,
+          "p95": 17802,
+          "p99": 20965
+        },
+        "issuerReopenWithKdfUs": [
+          158659
+        ],
+        "maxLogicalDatabaseBytes": 58916864,
+        "profile": "standard",
+        "proofBytes": {
+          "max": 11421,
+          "n": 4096,
+          "p50": 11421,
+          "p95": 11421,
+          "p99": 11421
+        },
+        "provisionWithKdfUs": [
+          165286
+        ],
+        "receiverCount": 4096,
+        "registerUs": {
+          "max": 22198,
+          "n": 4096,
+          "p50": 164,
+          "p95": 412,
+          "p99": 729
+        },
+        "verifyUs": {
+          "max": 1907,
+          "n": 4096,
+          "p50": 342,
+          "p95": 486,
+          "p99": 698
+        },
+        "writeAndSyncUs": {
+          "max": 13480,
+          "n": 4096,
+          "p50": 269,
+          "p95": 627,
+          "p99": 5899
+        },
+        "writerWaitUs": {
+          "max": 261,
+          "n": 4096,
+          "p50": 4,
+          "p95": 54,
+          "p99": 74
+        }
+      },
+      {
+        "approvalWindowSeconds": 202.588404083,
+        "approvals": 16384,
+        "approvalsPerSecond": 80.87333563912924,
+        "clients": 4,
+        "databaseReopenAndHistoryUs": [
+          2617858,
+          2673868,
+          2590948,
+          2644282
+        ],
+        "decisionUs": {
+          "max": 742345,
+          "n": 16384,
+          "p50": 45786,
+          "p95": 65564,
+          "p99": 164583
+        },
+        "durableIssueUs": {
+          "max": 715771,
+          "n": 16384,
+          "p50": 34572,
+          "p95": 46849,
+          "p99": 129925
+        },
+        "issuerReopenWithKdfUs": [
+          158270,
+          165571,
+          159809,
+          170039
+        ],
+        "maxLogicalDatabaseBytes": 235491328,
+        "profile": "standard",
+        "proofBytes": {
+          "max": 11421,
+          "n": 16384,
+          "p50": 11421,
+          "p95": 11421,
+          "p99": 11421
+        },
+        "provisionWithKdfUs": [
+          182668,
+          176969,
+          166046,
+          182319
+        ],
+        "receiverCount": 16384,
+        "registerUs": {
+          "max": 316314,
+          "n": 16384,
+          "p50": 1054,
+          "p95": 10130,
+          "p99": 21942
+        },
+        "verifyUs": {
+          "max": 25744,
+          "n": 16384,
+          "p50": 311,
+          "p95": 559,
+          "p99": 915
+        },
+        "writeAndSyncUs": {
+          "max": 166579,
+          "n": 16384,
+          "p50": 5432,
+          "p95": 7020,
+          "p99": 27322
+        },
+        "writerWaitUs": {
+          "max": 303503,
+          "n": 16384,
+          "p50": 46,
+          "p95": 9935,
+          "p99": 23548
+        }
+      }
+    ]
+  },
+  "profiles": {
+    "elapsedSeconds": 1327.38,
+    "peakRssBytes": 5586944,
+    "samples": [
+      {
+        "payloadBytes": 64,
+        "profile": "classical",
+        "proofBytes": {
+          "max": 657,
+          "n": 101,
+          "p50": 656,
+          "p95": 656,
+          "p99": 656
+        },
+        "signUs": {
+          "max": 146,
+          "n": 101,
+          "p50": 130,
+          "p95": 135,
+          "p99": 140
+        },
+        "verifyUs": {
+          "max": 177,
+          "n": 101,
+          "p50": 157,
+          "p95": 163,
+          "p99": 172
+        }
+      },
+      {
+        "payloadBytes": 4096,
+        "profile": "classical",
+        "proofBytes": {
+          "max": 8721,
+          "n": 101,
+          "p50": 8720,
+          "p95": 8720,
+          "p99": 8720
+        },
+        "signUs": {
+          "max": 149,
+          "n": 101,
+          "p50": 138,
+          "p95": 142,
+          "p99": 145
+        },
+        "verifyUs": {
+          "max": 169,
+          "n": 101,
+          "p50": 162,
+          "p95": 167,
+          "p99": 169
+        }
+      },
+      {
+        "payloadBytes": 64,
+        "profile": "standard",
+        "proofBytes": {
+          "max": 11352,
+          "n": 101,
+          "p50": 11350,
+          "p95": 11350,
+          "p99": 11350
+        },
+        "signUs": {
+          "max": 5610,
+          "n": 101,
+          "p50": 1528,
+          "p95": 3626,
+          "p99": 4040
+        },
+        "verifyUs": {
+          "max": 241,
+          "n": 101,
+          "p50": 209,
+          "p95": 225,
+          "p99": 238
+        }
+      },
+      {
+        "payloadBytes": 4096,
+        "profile": "standard",
+        "proofBytes": {
+          "max": 19416,
+          "n": 101,
+          "p50": 19414,
+          "p95": 19414,
+          "p99": 19414
+        },
+        "signUs": {
+          "max": 21469,
+          "n": 101,
+          "p50": 1655,
+          "p95": 4080,
+          "p99": 10275
+        },
+        "verifyUs": {
+          "max": 560,
+          "n": 101,
+          "p50": 259,
+          "p95": 307,
+          "p99": 329
+        }
+      },
+      {
+        "payloadBytes": 64,
+        "profile": "hybrid-standard",
+        "proofBytes": {
+          "max": 11487,
+          "n": 101,
+          "p50": 11485,
+          "p95": 11485,
+          "p99": 11485
+        },
+        "signUs": {
+          "max": 6102,
+          "n": 101,
+          "p50": 1585,
+          "p95": 3555,
+          "p99": 4252
+        },
+        "verifyUs": {
+          "max": 444,
+          "n": 101,
+          "p50": 367,
+          "p95": 397,
+          "p99": 420
+        }
+      },
+      {
+        "payloadBytes": 4096,
+        "profile": "hybrid-standard",
+        "proofBytes": {
+          "max": 19551,
+          "n": 101,
+          "p50": 19549,
+          "p95": 19549,
+          "p99": 19549
+        },
+        "signUs": {
+          "max": 4159,
+          "n": 101,
+          "p50": 1662,
+          "p95": 3206,
+          "p99": 4125
+        },
+        "verifyUs": {
+          "max": 505,
+          "n": 101,
+          "p50": 376,
+          "p95": 398,
+          "p99": 404
+        }
+      },
+      {
+        "payloadBytes": 64,
+        "profile": "protected",
+        "proofBytes": {
+          "max": 47839,
+          "n": 101,
+          "p50": 47837,
+          "p95": 47837,
+          "p99": 47837
+        },
+        "signUs": {
+          "max": 2670463,
+          "n": 101,
+          "p50": 1716669,
+          "p95": 1980050,
+          "p99": 2665092
+        },
+        "verifyUs": {
+          "max": 2568,
+          "n": 101,
+          "p50": 1648,
+          "p95": 1762,
+          "p99": 2255
+        }
+      },
+      {
+        "payloadBytes": 4096,
+        "profile": "protected",
+        "proofBytes": {
+          "max": 55903,
+          "n": 101,
+          "p50": 55901,
+          "p95": 55901,
+          "p99": 55901
+        },
+        "signUs": {
+          "max": 2753548,
+          "n": 101,
+          "p50": 1966952,
+          "p95": 2577989,
+          "p99": 2744310
+        },
+        "verifyUs": {
+          "max": 3051,
+          "n": 101,
+          "p50": 1916,
+          "p95": 2667,
+          "p99": 2745
+        }
+      },
+      {
+        "payloadBytes": 64,
+        "profile": "hybrid-protected",
+        "proofBytes": {
+          "max": 47974,
+          "n": 101,
+          "p50": 47972,
+          "p95": 47972,
+          "p99": 47972
+        },
+        "signUs": {
+          "max": 82736304,
+          "n": 101,
+          "p50": 2459384,
+          "p95": 5212545,
+          "p99": 47635810
+        },
+        "verifyUs": {
+          "max": 43227,
+          "n": 101,
+          "p50": 2792,
+          "p95": 7720,
+          "p99": 29652
+        }
+      },
+      {
+        "payloadBytes": 4096,
+        "profile": "hybrid-protected",
+        "proofBytes": {
+          "max": 56038,
+          "n": 101,
+          "p50": 56036,
+          "p95": 56036,
+          "p99": 56036
+        },
+        "signUs": {
+          "max": 1719147,
+          "n": 101,
+          "p50": 1708497,
+          "p95": 1715702,
+          "p99": 1718285
+        },
+        "verifyUs": {
+          "max": 1894,
+          "n": 101,
+          "p50": 1807,
+          "p95": 1868,
+          "p99": 1887
+        }
+      },
+      {
+        "payloadBytes": 64,
+        "profile": "root",
+        "proofBytes": {
+          "max": 75002,
+          "n": 101,
+          "p50": 75000,
+          "p95": 75000,
+          "p99": 75000
+        },
+        "signUs": {
+          "max": 3388773,
+          "n": 101,
+          "p50": 1468497,
+          "p95": 2686060,
+          "p99": 3313218
+        },
+        "verifyUs": {
+          "max": 3631,
+          "n": 101,
+          "p50": 2208,
+          "p95": 3555,
+          "p99": 3628
+        }
+      },
+      {
+        "payloadBytes": 4096,
+        "profile": "root",
+        "proofBytes": {
+          "max": 83066,
+          "n": 101,
+          "p50": 83064,
+          "p95": 83064,
+          "p99": 83064
+        },
+        "signUs": {
+          "max": 4064544,
+          "n": 101,
+          "p50": 1475326,
+          "p95": 2546947,
+          "p99": 4009758
+        },
+        "verifyUs": {
+          "max": 4206,
+          "n": 101,
+          "p50": 2243,
+          "p95": 3594,
+          "p99": 4136
+        }
+      }
+    ]
+  },
+  "runnerSha256": "d2c5d2c1665ac2f3bdbd3fd432d97c0947032f5ad1f42d38147eb02d39e30cb5",
+  "rustc": [
+    "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "binary: rustc",
+    "commit-hash: ded5c06cf21d2b93bffd5d884aa6e96934ee4234",
+    "commit-date: 2025-12-08",
+    "host: aarch64-apple-darwin",
+    "release: 1.92.0",
+    "LLVM version: 21.1.3"
+  ],
+  "scope": "Synthetic local SQLite WAL, synchronous FULL, no external effects",
+  "tests": [
+    "abrupt_exit_and_idempotent_receiver",
+    "backup_and_failover_retain_history_and_reject_stale_positions",
+    "fenced_restore_compares_both_databases_and_detects_same_sequence_rollback",
+    "fifo_turns_and_overload_do_not_skip_waiters",
+    "full_authority_rolls_back_and_recovers_original_durable_proof",
+    "full_receiver_leaves_the_outbox_pending_until_retry",
+    "independent_connections_race_competing_proofs",
+    "locked_writer_times_out_then_accepts_once",
+    "scope_role_validity_and_reference_equivalence",
+    "timed_out_and_failed_writers_release_their_slots"
+  ]
+}

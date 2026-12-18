@@ -1,0 +1,89 @@
+{
+  "after": {
+    "anchor": {
+      "account_key": "da9c5ccc6015f33d6e6997abe7dda364bd5fc0ce59822c15a936d7f4cba18365",
+      "config": {
+        "classical_algorithm": "ed25519",
+        "domain": "billing.example",
+        "identity": "ark30:v1:aaaqeayeaudaocajbifqydiob4ibceqtcqkrmfyydenbwha5dypq",
+        "max_age_seconds": 300,
+        "network": "local",
+        "operations": [
+          {
+            "operation": "session.open",
+            "profile": "classical",
+            "step_up": []
+          },
+          {
+            "operation": "invoice.approve",
+            "profile": "classical",
+            "step_up": []
+          },
+          {
+            "operation": "policy.upgrade",
+            "profile": "classical",
+            "step_up": []
+          }
+        ],
+        "protocol": "ARK-30/ADAPTIVE/1",
+        "version": 1
+      },
+      "enrollment": "25ff7e42f48c4a3f3571293d94ab58cc",
+      "genesis": []
+    },
+    "heads": [],
+    "sequence": 1
+  },
+  "archive": "9f659335d68cbf03ffc1dbfc9b0eff9171fa5ecd9fed2551dfd53546dbf3b87c",
+  "before": {
+    "anchor": {
+      "account_key": "da9c5ccc6015f33d6e6997abe7dda364bd5fc0ce59822c15a936d7f4cba18365",
+      "config": {
+        "classical_algorithm": "ed25519",
+        "domain": "billing.example",
+        "identity": "ark30:v1:aaaqeayeaudaocajbifqydiob4ibceqtcqkrmfyydenbwha5dypq",
+        "max_age_seconds": 300,
+        "network": "local",
+        "operations": [
+          {
+            "operation": "session.open",
+            "profile": "classical",
+            "step_up": []
+          },
+          {
+            "operation": "invoice.approve",
+            "profile": "classical",
+            "step_up": []
+          },
+          {
+            "operation": "policy.upgrade",
+            "profile": "classical",
+            "step_up": []
+          }
+        ],
+        "protocol": "ARK-30/ADAPTIVE/1",
+        "version": 1
+      },
+      "enrollment": "25ff7e42f48c4a3f3571293d94ab58cc",
+      "genesis": []
+    },
+    "heads": [],
+    "sequence": 0
+  },
+  "message": "484f4c2d41524b2d33302f41444150544956452f415554482f7631008f7141524b2d33302f41444150544956452f316f62696c6c696e672e6578616d706c65656c6f63616c783d61726b33303a76313a6161617165617965617564616f63616a626966717964696f623469626365717463716b726d66797964656e6277686135647970710158408ca1e640348f9bbd78f45b2a6cfab61aa086d3064200ee69c2f9a6a9f53d2adfcdf75fa1bd4457e0efb89c2d60ce2be5aea6fbfae8c48a3476b41a4eb96e294e6f696e766f6963652e617070726f7665018101001a6b2416af1a6b2417db58208d0a68869005f4f7996ddc6bf4b837713d416fd77d7aa5afdf9cb7452fb7a92f5818696e766f6963652031303432202f204555522037352e303080",
+  "pin": "8ca1e640348f9bbd78f45b2a6cfab61aa086d3064200ee69c2f9a6a9f53d2adfcdf75fa1bd4457e0efb89c2d60ce2be5aea6fbfae8c48a3476b41a4eb96e294e",
+  "proof": {
+    "account_signature": "707278e3a89322cb1af34550216c1a30f6fce9c9760aefad3ea6baa232a7cbe606973339a7009d345d9a3887e8bdb6e5e91b53ec189c71804c305fb45dda650c",
+    "anchor_id": "8ca1e640348f9bbd78f45b2a6cfab61aa086d3064200ee69c2f9a6a9f53d2adfcdf75fa1bd4457e0efb89c2d60ce2be5aea6fbfae8c48a3476b41a4eb96e294e",
+    "expires_at": 1797527515,
+    "issued_at": 1797527215,
+    "nonce": "8d0a68869005f4f7996ddc6bf4b837713d416fd77d7aa5afdf9cb7452fb7a92f",
+    "operation": "invoice.approve",
+    "payload": "696e766f6963652031303432202f204555522037352e3030",
+    "pq": null,
+    "profile": "classical",
+    "protocol": "ARK-30/ADAPTIVE/1",
+    "sequence": 0
+  },
+  "version": "0.1.1"
+}

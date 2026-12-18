@@ -1,0 +1,96 @@
+{
+  "beta": {
+    "advisoryCount": 1659,
+    "findings": [],
+    "lockSha256": "3728cd6312d7d076045862dfb278b6790cfef891234da99fdcd0cab24d349a91",
+    "packages": 111
+  },
+  "database": "79da0be5562ad9d0ef2455b2ec0144c376375db4",
+  "default": {
+    "findings": [],
+    "packages": 98
+  },
+  "invoice": {
+    "findings": [],
+    "packages": 84
+  },
+  "maintenance": {
+    "advisoryCount": 1659,
+    "findings": [],
+    "lockSha256": "894ace824677fbaeac9a300ce9babc5a0decfe9fdb257a0f1d42980e85ee737e",
+    "packages": 111
+  },
+  "qualification": {
+    "advisoryCount": 1659,
+    "findings": [],
+    "lockSha256": "f31fa28931ea0d56a0d61070013acd9cd12ac1e6b96aed30a1b0d90cce746b66",
+    "packages": 126
+  },
+  "repository": {
+    "advisoryCount": 1659,
+    "findings": [
+      {
+        "advisory": "RUSTSEC-2026-0387",
+        "kind": "vulnerability",
+        "name": "crypto-bigint",
+        "patched": [
+          ">=0.7.6"
+        ],
+        "version": "0.5.5"
+      },
+      {
+        "advisory": "RUSTSEC-2026-0620",
+        "kind": "vulnerability",
+        "name": "curve25519-dalek",
+        "patched": [
+          ">=5.1.0"
+        ],
+        "version": "4.1.3"
+      },
+      {
+        "advisory": "RUSTSEC-2025-0012",
+        "kind": "unmaintained",
+        "name": "backoff",
+        "patched": [],
+        "version": "0.4.0"
+      },
+      {
+        "advisory": "RUSTSEC-2026-0543",
+        "kind": "unmaintained",
+        "name": "chrono",
+        "patched": [],
+        "version": "0.4.45"
+      },
+      {
+        "advisory": "RUSTSEC-2024-0384",
+        "kind": "unmaintained",
+        "name": "instant",
+        "patched": [],
+        "version": "0.1.13"
+      },
+      {
+        "advisory": "RUSTSEC-2026-0371",
+        "kind": "unmaintained",
+        "name": "zbus_names",
+        "patched": [],
+        "version": "3.0.0"
+      },
+      {
+        "advisory": "RUSTSEC-2026-0370",
+        "kind": "unmaintained",
+        "name": "zvariant",
+        "patched": [],
+        "version": "4.2.0"
+      },
+      {
+        "advisory": "RUSTSEC-2026-0372",
+        "kind": "unmaintained",
+        "name": "zvariant_derive",
+        "patched": [],
+        "version": "4.2.0"
+      }
+    ],
+    "lockSha256": "16e26027c98d071aa39e47ab1dfc8ea1533dca4f0ebd54f38644a892e474d066",
+    "packages": 481
+  }
+}

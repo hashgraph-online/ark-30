@@ -1,0 +1,63 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "hol-ark30-adaptive"
+version = "0.1.2"
+description = "ARK-30 Adaptive/1 signatures and policy migration for local evaluation"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+authors = ["HOL"]
+repository = "https://github.com/hashgraph-online/ark-30"
+homepage = "https://hol.org/ark-30"
+readme = "README.md"
+publish = false
+include = ["src/**", "tests/**", "config/**", "examples/**", "LICENSE", "NOTICE", "README.md", "CHANGELOG.md"]
+
+[package.metadata.ark30]
+maintenance-version = "0.1.2"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lib]
+name = "ark30_adaptive"
+
+[[bin]]
+name = "ark30-adaptive"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[features]
+default = ["cli"]
+cli = ["dep:clap", "dep:rpassword", "dep:tempfile"]
+
+[dependencies]
+ark30-codec = { package = "hol-ark30-codec", version = "=0.2.0" }
+ark30-core = { package = "hol-ark30-core", version = "=0.2.0" }
+ark30-crypto = { package = "hol-ark30-crypto", version = "=0.2.0" }
+ark30-keystore = { package = "hol-ark30-keystore", version = "=0.2.0" }
+anyhow = "=1.0.104"
+clap = { version = "=4.6.7", optional = true, default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
+curve25519-dalek = { version = "=5.1.0", default-features = false }
+ed25519-dalek = { version = "=3.0.0", default-features = false, features = ["fast", "zeroize"] }
+hex = { version = "=0.4.3", features = ["serde"] }
+rpassword = { version = "=7.5.4", optional = true }
+secp256k1 = { version = "=0.31.1", default-features = false, features = ["alloc"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha3 = { version = "=0.12.0", default-features = false, features = ["zeroize"] }
+tempfile = { version = "=3.27.0", optional = true }
+zeroize = { version = "=1.9.0", features = ["alloc"] }
+
+[dev-dependencies]
+tempfile = "=3.27.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[profile.release]
+overflow-checks = true
+strip = "debuginfo"
