@@ -1,0 +1,59 @@
+{
+  "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+  "passed": {
+    "core-tests": [
+      "checked::tests::reject_ambiguous_or_oversized_inputs",
+      "policy::tests::new_routes_keep_existing_signer_requirements",
+      "both_enrollments_accept_either_attachment_order_and_match_the_host",
+      "openssl::all_profiles_agree_with_openssl",
+      "classical_keys_and_signatures_preserve_reference_rejections",
+      "compat::published_cli_transcripts_and_successors_are_unchanged",
+      "issuer_signatures_are_verified_before_the_wallet_prompt",
+      "decode_evidence_enforces_the_original_document_limit_and_duplicate_checks"
+    ],
+    "reference-tests": [
+      "both_enrollments_accept_either_attachment_order_and_match_the_host",
+      "openssl::all_profiles_agree_with_openssl"
+    ],
+    "bridge-tests": [
+      "tests::rejects_inconsistent_lengths",
+      "tests::historical_receipt_requires_complete_trusted_expectations"
+    ],
+    "host-tests": [
+      "frozen_schema_new_payload_and_unchanged_v1_invoice",
+      "bad_trust_authorization_and_noncanonical_fields_fail_closed",
+      "strict_schema_types_versions_and_pinned_catalog",
+      "ambiguous_commit_fences_writes_but_preserves_reads_until_reconciliation",
+      "memory_same_sequence_and_same_effect_races",
+      "memory_revisions_clock_pause_cancellation_and_offline_receipts",
+      "queue_headroom_and_receiver_reconciliation",
+      "policy_preflight_blocks_loss_of_pending_profile_until_operator_closes_it",
+      "hybrid_issuer_busy_across_routes_and_exact_profile"
+    ],
+    "node-tests": [
+      "frozen reference fixtures through the WebAssembly entry point",
+      "a document at the evidence limit works, and one byte more is refused",
+      "WebCrypto signer rejects unsupported keys and slots",
+      "nearest rank p95, median, MAD and batch counts",
+      "paired deltas use worker medians and tolerate zero resolution startup timers",
+      "fail sustained regressions, ignore noise and one large isolated stall",
+      "missing workload, mismatched samples or invalid timings cannot pass"
+    ],
+    "kit-tests": [
+      "test_changed_file",
+      "test_core_substitution",
+      "test_corrupt_archive",
+      "test_false_promotion",
+      "test_misreported_worker_timing",
+      "test_missing_command",
+      "test_missing_node_worker",
+      "test_missing_runtime",
+      "test_missing_worker_recovery",
+      "test_missing_worker_timing",
+      "test_replaced_checksum_list",
+      "test_substituted_benchmark",
+      "test_unexpected_file",
+      "test_wrong_lock_digest"
+    ]
+  }
+}

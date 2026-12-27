@@ -1,0 +1,19 @@
+{
+  "protocol": "ARK-30/ADAPTIVE/1",
+  "domain": "billing.example",
+  "network": "local",
+  "identity": "ark30:v1:aaaqeayeaudaocajbifqydiob4ibceqtcqkrmfyydenbwha5dypq",
+  "version": 2,
+  "classical_algorithm": "ecdsa-secp256k1",
+  "max_age_seconds": 300,
+  "account_requirements": [
+    { "profile": "hybrid-standard", "require": ["ed25519"] },
+    { "profile": "hybrid-protected", "require": ["ed25519", "ecdsa-secp256k1"] }
+  ],
+  "operations": [
+    { "operation": "session.open", "profile": "classical", "step_up": ["hybrid-protected"] },
+    { "operation": "invoice.approve", "profile": "hybrid-standard", "step_up": ["hybrid-protected"] },
+    { "operation": "beneficiary.change", "profile": "hybrid-protected" },
+    { "operation": "policy.upgrade", "profile": "root" }
+  ]
+}

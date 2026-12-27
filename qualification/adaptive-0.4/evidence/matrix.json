@@ -1,0 +1,2837 @@
+{
+  "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+  "original": "d3faaafeaf7ea42e40e2fd8ddcb6294cc67c52b0ff6b8bb869b83108df0d4ad5",
+  "tests": {
+    "arm-chromium-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "chromium",
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "engineVersion": "160.0.8195.19",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 3.099999999627471,
+        "firstMs": 11.400000000372529,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "arm-firefox-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "firefox",
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "engineVersion": "162.0",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 18,
+        "firstMs": 3,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "arm-nodeWorker-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "nodeWorker",
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "engineVersion": "v26.15.0",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "mainThread": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical"
+      },
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 2.176582999999937,
+        "firstMs": 1.8703340000001845,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "arm-nodeWorker-check24": {
+      "version": 1,
+      "mode": "check",
+      "engine": "nodeWorker",
+      "node": "v24.24.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "engineVersion": "v24.24.0",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "mainThread": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical"
+      },
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 6.046583000000055,
+        "firstMs": 2.344708999999966,
+        "nativeBase64": false,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "arm-webkit-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "webkit",
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "engineVersion": "27.2",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 6,
+        "firstMs": 35,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "mac-chrome-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "chrome",
+      "node": "v24.22.1",
+      "platform": "darwin",
+      "arch": "arm64",
+      "engineVersion": "159.0.8154.113",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 2.600000001490116,
+        "firstMs": 17.5,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "mac-chromium-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "chromium",
+      "node": "v24.22.1",
+      "platform": "darwin",
+      "arch": "arm64",
+      "engineVersion": "160.0.8195.19",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 2,
+        "firstMs": 11.800000004470348,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "mac-firefox-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "firefox",
+      "node": "v24.22.1",
+      "platform": "darwin",
+      "arch": "arm64",
+      "engineVersion": "162.0",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 9,
+        "firstMs": 4,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "mac-nodeWorker-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "nodeWorker",
+      "node": "v24.22.1",
+      "platform": "darwin",
+      "arch": "arm64",
+      "engineVersion": "v24.22.1",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "mainThread": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical"
+      },
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 7.540915999999925,
+        "firstMs": 2.5755000000000337,
+        "nativeBase64": false,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "mac-webkit-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "webkit",
+      "node": "v24.22.1",
+      "platform": "darwin",
+      "arch": "arm64",
+      "engineVersion": "27.2",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 4,
+        "firstMs": 14,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "x64-chromium-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "chromium",
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "engineVersion": "160.0.8195.19",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 96.3999999994412,
+        "firstMs": 626,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "x64-firefox-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "firefox",
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "engineVersion": "162.0",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 333,
+        "firstMs": 162,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "x64-nodeWorker-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "nodeWorker",
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "engineVersion": "v26.15.0",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "mainThread": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical"
+      },
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 3.9287909999993644,
+        "firstMs": 5.268292000000656,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "x64-nodeWorker-check24": {
+      "version": 1,
+      "mode": "check",
+      "engine": "nodeWorker",
+      "node": "v24.22.1",
+      "platform": "linux",
+      "arch": "x64",
+      "engineVersion": "v24.22.1",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "mainThread": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical"
+      },
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 13.53691599999911,
+        "firstMs": 10.998125000000073,
+        "nativeBase64": false,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    },
+    "x64-webkit-check": {
+      "version": 1,
+      "mode": "check",
+      "engine": "webkit",
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "engineVersion": "27.2",
+      "playwright": "1.66.0",
+      "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+      "fixtures": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+      "offline": true,
+      "coverage": {
+        "profiles": [
+          "classical",
+          "hybrid-standard",
+          "hybrid-protected",
+          "standard",
+          "protected",
+          "root"
+        ],
+        "legacy": [
+          "0.1.0",
+          "0.1.1"
+        ],
+        "walletOrders": [
+          "ed25519,ecdsa-secp256k1",
+          "ecdsa-secp256k1,ed25519"
+        ],
+        "negativeChecks": 86,
+        "receipt": "historical",
+        "mixed": 48,
+        "refused": 27,
+        "boundary": 8388608,
+        "initializeMs": 568,
+        "firstMs": 1199,
+        "nativeBase64": true,
+        "messages": 24,
+        "transferred": 12
+      },
+      "fallback": true,
+      "unavailable": true,
+      "restart": true,
+      "passed": true
+    }
+  },
+  "latency": {
+    "arm-chromium-tail": {
+      "engineVersion": "160.0.8195.19",
+      "engine": "chromium",
+      "node": "v26.15.0",
+      "containerCPUs": 2,
+      "clockStepMs": 0.09999999962747097,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.8,
+            "p95": 3.1,
+            "p99": 5.7,
+            "maximum": 208.2
+          },
+          "worker": {
+            "p50": 1.6,
+            "p95": 2.3,
+            "p99": 2.9,
+            "maximum": 206.5
+          },
+          "slowest": [
+            208.2,
+            206.5,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3.4,
+            "p99": 4.9,
+            "maximum": 8.2
+          },
+          "worker": {
+            "p50": 1.6,
+            "p95": 2.1,
+            "p99": 2.5,
+            "maximum": 3.9
+          },
+          "slowest": [
+            8.2,
+            2,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.30000000000000004,
+          "faster": 4,
+          "slower": 4,
+          "ties": 0
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.8,
+            "p95": 3,
+            "p99": 4.9,
+            "maximum": 17.7
+          },
+          "worker": {
+            "p50": 1.6,
+            "p95": 2.3,
+            "p99": 2.8,
+            "maximum": 17.1
+          },
+          "slowest": [
+            17.7,
+            17.1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3.4,
+            "p99": 4.9,
+            "maximum": 6.6
+          },
+          "worker": {
+            "p50": 1.7,
+            "p95": 2.2,
+            "p99": 2.5,
+            "maximum": 4.6
+          },
+          "slowest": [
+            6.6,
+            4.6,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.25,
+          "faster": 5,
+          "slower": 3,
+          "ties": 0
+        }
+      }
+    },
+    "arm-chromium-tail2b": {
+      "engineVersion": "160.0.8195.19",
+      "engine": "chromium",
+      "node": "v26.15.0",
+      "containerCPUs": 2,
+      "clockStepMs": 0.09999999962747097,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.6,
+            "p95": 2.7,
+            "p99": 4,
+            "maximum": 6.9
+          },
+          "worker": {
+            "p50": 1.4,
+            "p95": 2.1,
+            "p99": 2.3,
+            "maximum": 2.7
+          },
+          "slowest": [
+            6.9,
+            1.6,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.5,
+            "p95": 2.9,
+            "p99": 5.6,
+            "maximum": 97.4
+          },
+          "worker": {
+            "p50": 1.3,
+            "p95": 2.1,
+            "p99": 2.4,
+            "maximum": 13.9
+          },
+          "slowest": [
+            97.4,
+            13.9,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.20000000000000018,
+          "faster": 5,
+          "slower": 2,
+          "ties": 1
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.6,
+            "p95": 2.7,
+            "p99": 4,
+            "maximum": 6.6
+          },
+          "worker": {
+            "p50": 1.45,
+            "p95": 2.1,
+            "p99": 2.3,
+            "maximum": 3
+          },
+          "slowest": [
+            6.6,
+            1.4,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.5,
+            "p95": 3,
+            "p99": 5.1,
+            "maximum": 111.8
+          },
+          "worker": {
+            "p50": 1.3,
+            "p95": 2,
+            "p99": 2.4,
+            "maximum": 14.7
+          },
+          "slowest": [
+            111.8,
+            14.7,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.25,
+          "faster": 4,
+          "slower": 3,
+          "ties": 1
+        }
+      }
+    },
+    "arm-chromium-tail8": {
+      "engineVersion": "160.0.8195.19",
+      "engine": "chromium",
+      "node": "v26.15.0",
+      "containerCPUs": 8,
+      "clockStepMs": 0.09999999962747097,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.6,
+            "p95": 2.1,
+            "p99": 2.5,
+            "maximum": 3
+          },
+          "worker": {
+            "p50": 1.4,
+            "p95": 1.8,
+            "p99": 2.1,
+            "maximum": 2.5
+          },
+          "slowest": [
+            3,
+            1.4,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.8,
+            "p95": 2.5,
+            "p99": 3.2,
+            "maximum": 8.8
+          },
+          "worker": {
+            "p50": 1.6,
+            "p95": 2.1,
+            "p99": 2.2,
+            "maximum": 3.4
+          },
+          "slowest": [
+            8.8,
+            2,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.25,
+          "faster": 4,
+          "slower": 4,
+          "ties": 0
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.6,
+            "p95": 2.1,
+            "p99": 2.4,
+            "maximum": 2.9
+          },
+          "worker": {
+            "p50": 1.4,
+            "p95": 1.8,
+            "p99": 2.2,
+            "maximum": 2.4
+          },
+          "slowest": [
+            2.9,
+            2.4,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.8,
+            "p95": 2.5,
+            "p99": 3.3,
+            "maximum": 11.5
+          },
+          "worker": {
+            "p50": 1.6,
+            "p95": 2.1,
+            "p99": 2.2,
+            "maximum": 5.4
+          },
+          "slowest": [
+            11.5,
+            5.4,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.20000000000000007,
+          "faster": 4,
+          "slower": 4,
+          "ties": 0
+        }
+      }
+    },
+    "arm-firefox-tail8": {
+      "engineVersion": "162.0",
+      "engine": "firefox",
+      "node": "v26.15.0",
+      "containerCPUs": 8,
+      "clockStepMs": 1.0,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 3,
+            "maximum": 5
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 3,
+            "maximum": 4
+          },
+          "slowest": [
+            5,
+            2,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 3,
+            "maximum": 4
+          },
+          "worker": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 3,
+            "maximum": 4
+          },
+          "slowest": [
+            4,
+            2,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.5,
+          "faster": 1,
+          "slower": 4,
+          "ties": 3
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 3,
+            "maximum": 8
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 3,
+            "maximum": 6
+          },
+          "slowest": [
+            8,
+            2,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 3,
+            "maximum": 4
+          },
+          "worker": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 3,
+            "maximum": 3
+          },
+          "slowest": [
+            4,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 3,
+          "slower": 2,
+          "ties": 3
+        }
+      }
+    },
+    "arm-nodeWorker-tail": {
+      "engineVersion": "v24.24.0",
+      "engine": "nodeWorker",
+      "node": "v24.24.0",
+      "containerCPUs": 2,
+      "clockStepMs": 4.099999932805076e-05,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.74648,
+            "p95": 2.63542,
+            "p99": 4.01325,
+            "maximum": 5.16192
+          },
+          "worker": {
+            "p50": 1.5798999999999999,
+            "p95": 2.02867,
+            "p99": 2.32113,
+            "maximum": 2.52958
+          },
+          "slowest": [
+            5.16192,
+            1.57233,
+            1.044
+          ],
+          "workerCPU": {
+            "p50": 1.086,
+            "p95": 1.771,
+            "p99": 1.993,
+            "maximum": 2.378
+          }
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.351605,
+            "p95": 2.03875,
+            "p99": 3.618,
+            "maximum": 4.57088
+          },
+          "worker": {
+            "p50": 1.21296,
+            "p95": 1.49967,
+            "p99": 1.73558,
+            "maximum": 2.13346
+          },
+          "slowest": [
+            4.57088,
+            1.14896,
+            0.514
+          ],
+          "workerCPU": {
+            "p50": 0.7785,
+            "p95": 1.279,
+            "p99": 1.479,
+            "maximum": 1.999
+          }
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.5429550000000002,
+          "faster": 7,
+          "slower": 1,
+          "ties": 0
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.74492,
+            "p95": 2.57396,
+            "p99": 4.21504,
+            "maximum": 5.44429
+          },
+          "worker": {
+            "p50": 1.5835599999999999,
+            "p95": 2.03763,
+            "p99": 2.31671,
+            "maximum": 2.60037
+          },
+          "slowest": [
+            5.44429,
+            1.59925,
+            1.338
+          ],
+          "workerCPU": {
+            "p50": 1.088,
+            "p95": 1.795,
+            "p99": 2.19,
+            "maximum": 2.496
+          }
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.35008,
+            "p95": 2.12204,
+            "p99": 3.81783,
+            "maximum": 5.07008
+          },
+          "worker": {
+            "p50": 1.21279,
+            "p95": 1.48408,
+            "p99": 1.70375,
+            "maximum": 3.90642
+          },
+          "slowest": [
+            5.07008,
+            1.917,
+            1.475
+          ],
+          "workerCPU": {
+            "p50": 0.769,
+            "p95": 1.308,
+            "p99": 1.475,
+            "maximum": 1.919
+          }
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.24194000000000015,
+          "faster": 5,
+          "slower": 3,
+          "ties": 0
+        }
+      }
+    },
+    "arm-nodeWorker-tail2b": {
+      "engineVersion": "v24.24.0",
+      "engine": "nodeWorker",
+      "node": "v24.24.0",
+      "containerCPUs": 2,
+      "clockStepMs": 4.099999932805076e-05,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.8008549999999999,
+            "p95": 3.08433,
+            "p99": 4.54283,
+            "maximum": 12.77025
+          },
+          "worker": {
+            "p50": 1.6234600000000001,
+            "p95": 2.14533,
+            "p99": 2.69513,
+            "maximum": 5.43104
+          },
+          "slowest": [
+            12.77025,
+            1.57721,
+            0.679
+          ],
+          "workerCPU": {
+            "p50": 1.1804999999999999,
+            "p95": 1.916,
+            "p99": 2.392,
+            "maximum": 3.15
+          }
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.5800800000000002,
+            "p95": 2.50742,
+            "p99": 4.02554,
+            "maximum": 5.00683
+          },
+          "worker": {
+            "p50": 1.408165,
+            "p95": 1.851,
+            "p99": 2.14358,
+            "maximum": 2.91671
+          },
+          "slowest": [
+            5.00683,
+            1.44558,
+            0.998
+          ],
+          "workerCPU": {
+            "p50": 0.9265000000000001,
+            "p95": 1.591,
+            "p99": 1.904,
+            "maximum": 2.078
+          }
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.1862950000000001,
+          "faster": 6,
+          "slower": 2,
+          "ties": 0
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.79527,
+            "p95": 3.08129,
+            "p99": 4.49083,
+            "maximum": 14.51158
+          },
+          "worker": {
+            "p50": 1.628205,
+            "p95": 2.11879,
+            "p99": 2.68675,
+            "maximum": 4.13983
+          },
+          "slowest": [
+            14.51158,
+            1.67758,
+            1.651
+          ],
+          "workerCPU": {
+            "p50": 1.1705,
+            "p95": 1.876,
+            "p99": 2.413,
+            "maximum": 2.768
+          }
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.5842049999999999,
+            "p95": 2.48892,
+            "p99": 3.94217,
+            "maximum": 4.565
+          },
+          "worker": {
+            "p50": 1.408545,
+            "p95": 1.843,
+            "p99": 2.10504,
+            "maximum": 3.13525
+          },
+          "slowest": [
+            4.565,
+            1.9265,
+            1.39
+          ],
+          "workerCPU": {
+            "p50": 0.9335,
+            "p95": 1.519,
+            "p99": 1.872,
+            "maximum": 2.302
+          }
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.6488750000000001,
+          "faster": 5,
+          "slower": 3,
+          "ties": 0
+        }
+      }
+    },
+    "arm-nodeWorker-tail8": {
+      "engineVersion": "v24.24.0",
+      "engine": "nodeWorker",
+      "node": "v24.24.0",
+      "containerCPUs": 8,
+      "clockStepMs": 4.099999932805076e-05,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.67127,
+            "p95": 2.214,
+            "p99": 2.61592,
+            "maximum": 4.97583
+          },
+          "worker": {
+            "p50": 1.5248750000000002,
+            "p95": 1.98862,
+            "p99": 2.17492,
+            "maximum": 2.46333
+          },
+          "slowest": [
+            4.97583,
+            1.4135,
+            0.799
+          ],
+          "workerCPU": {
+            "p50": 1.097,
+            "p95": 1.655,
+            "p99": 1.991,
+            "maximum": 2.419
+          }
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.57223,
+            "p95": 2.10121,
+            "p99": 2.97483,
+            "maximum": 4.29087
+          },
+          "worker": {
+            "p50": 1.40579,
+            "p95": 1.83025,
+            "p99": 1.92096,
+            "maximum": 2.19758
+          },
+          "slowest": [
+            4.29087,
+            1.28321,
+            1.204
+          ],
+          "workerCPU": {
+            "p50": 0.9424999999999999,
+            "p95": 1.586,
+            "p99": 1.789,
+            "maximum": 2.123
+          }
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.10758500000000004,
+          "faster": 3,
+          "slower": 5,
+          "ties": 0
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.674085,
+            "p95": 2.25104,
+            "p99": 2.4355,
+            "maximum": 4.75392
+          },
+          "worker": {
+            "p50": 1.5234999999999999,
+            "p95": 1.99496,
+            "p99": 2.12796,
+            "maximum": 2.28183
+          },
+          "slowest": [
+            4.75392,
+            1.55688,
+            0.664
+          ],
+          "workerCPU": {
+            "p50": 1.082,
+            "p95": 1.663,
+            "p99": 1.927,
+            "maximum": 2.202
+          }
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.581685,
+            "p95": 2.14571,
+            "p99": 3.02083,
+            "maximum": 4.88713
+          },
+          "worker": {
+            "p50": 1.41144,
+            "p95": 1.82588,
+            "p99": 1.92817,
+            "maximum": 2.07679
+          },
+          "slowest": [
+            4.88713,
+            1.24312,
+            0.799
+          ],
+          "workerCPU": {
+            "p50": 0.9584999999999999,
+            "p95": 1.59,
+            "p99": 1.783,
+            "maximum": 2.001
+          }
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.06306,
+          "faster": 3,
+          "slower": 5,
+          "ties": 0
+        }
+      }
+    },
+    "arm-webkit-tail": {
+      "engineVersion": "27.2",
+      "engine": "webkit",
+      "node": "v26.15.0",
+      "containerCPUs": 2,
+      "clockStepMs": 1.0,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 5,
+            "maximum": 7
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 4,
+            "maximum": 7
+          },
+          "slowest": [
+            7,
+            4,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 5,
+            "maximum": 7
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 4,
+            "maximum": 7
+          },
+          "slowest": [
+            7,
+            7,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 2,
+          "slower": 1,
+          "ties": 5
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 5,
+            "maximum": 10
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 4,
+            "maximum": 9
+          },
+          "slowest": [
+            10,
+            9,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 5,
+            "maximum": 7
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 4,
+            "maximum": 6
+          },
+          "slowest": [
+            7,
+            6,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 2,
+          "slower": 3,
+          "ties": 3
+        }
+      }
+    },
+    "arm-webkit-tail2b": {
+      "engineVersion": "27.2",
+      "engine": "webkit",
+      "node": "v26.15.0",
+      "containerCPUs": 2,
+      "clockStepMs": 1.0,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 4,
+            "p99": 6,
+            "maximum": 8
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 4,
+            "maximum": 7
+          },
+          "slowest": [
+            8,
+            7,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 5,
+            "maximum": 9
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 4,
+            "maximum": 8
+          },
+          "slowest": [
+            9,
+            8,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 3,
+          "slower": 2,
+          "ties": 3
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 4,
+            "p99": 6,
+            "maximum": 7
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 5,
+            "maximum": 6
+          },
+          "slowest": [
+            7,
+            3,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 5,
+            "maximum": 8
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 4,
+            "maximum": 7
+          },
+          "slowest": [
+            8,
+            7,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 3,
+          "slower": 2,
+          "ties": 3
+        }
+      }
+    },
+    "arm-webkit-tail8": {
+      "engineVersion": "27.2",
+      "engine": "webkit",
+      "node": "v26.15.0",
+      "containerCPUs": 8,
+      "clockStepMs": 1.0,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 3,
+            "p99": 4,
+            "maximum": 10
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 3,
+            "maximum": 4
+          },
+          "slowest": [
+            10,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 3,
+            "maximum": 4
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 3,
+            "maximum": 3
+          },
+          "slowest": [
+            4,
+            3,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.5,
+          "faster": 4,
+          "slower": 1,
+          "ties": 3
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 2.0,
+            "p95": 3,
+            "p99": 4,
+            "maximum": 7
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 3,
+            "maximum": 5
+          },
+          "slowest": [
+            7,
+            5,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 3,
+            "maximum": 4
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 3,
+            "maximum": 3
+          },
+          "slowest": [
+            4,
+            3,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 3,
+          "slower": 0,
+          "ties": 5
+        }
+      }
+    },
+    "mac-chrome-tail": {
+      "engineVersion": "159.0.8154.113",
+      "engine": "chrome",
+      "node": "v24.22.1",
+      "clockStepMs": 0.09999999403953552,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.1,
+            "p95": 1.4,
+            "p99": 1.5,
+            "maximum": 1.6
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.3,
+            "p99": 1.4,
+            "maximum": 1.5
+          },
+          "slowest": [
+            1.6,
+            1.5,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1.2,
+            "p99": 1.3,
+            "maximum": 1.5
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.1,
+            "p99": 1.2,
+            "maximum": 1.5
+          },
+          "slowest": [
+            1.5,
+            1.4,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.10000000000000009,
+          "faster": 6,
+          "slower": 0,
+          "ties": 2
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.1,
+            "p95": 1.4,
+            "p99": 1.5,
+            "maximum": 1.7
+          },
+          "worker": {
+            "p50": 1.1,
+            "p95": 1.3,
+            "p99": 1.4,
+            "maximum": 1.6
+          },
+          "slowest": [
+            1.7,
+            1.6,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1.2,
+            "p99": 1.3,
+            "maximum": 1.5
+          },
+          "worker": {
+            "p50": 0.9,
+            "p95": 1.1,
+            "p99": 1.2,
+            "maximum": 1.3
+          },
+          "slowest": [
+            1.5,
+            0.9,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.10000000000000009,
+          "faster": 6,
+          "slower": 0,
+          "ties": 2
+        }
+      }
+    },
+    "mac-chromium-tail": {
+      "engineVersion": "160.0.8195.19",
+      "engine": "chromium",
+      "node": "v24.22.1",
+      "clockStepMs": 0.09999999403953552,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1.2,
+            "p99": 1.4,
+            "maximum": 1.5
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.1,
+            "p99": 1.3,
+            "maximum": 1.4
+          },
+          "slowest": [
+            1.5,
+            1.4,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 0.9,
+            "p95": 1.1,
+            "p99": 1.2,
+            "maximum": 1.4
+          },
+          "worker": {
+            "p50": 0.9,
+            "p95": 1,
+            "p99": 1.1,
+            "maximum": 1.2
+          },
+          "slowest": [
+            1.4,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.10000000000000009,
+          "faster": 5,
+          "slower": 0,
+          "ties": 3
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1.2,
+            "p99": 1.4,
+            "maximum": 1.6
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.1,
+            "p99": 1.3,
+            "maximum": 1.5
+          },
+          "slowest": [
+            1.6,
+            1.5,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 0.9,
+            "p95": 1.1,
+            "p99": 1.2,
+            "maximum": 1.3
+          },
+          "worker": {
+            "p50": 0.9,
+            "p95": 1,
+            "p99": 1.1,
+            "maximum": 1.2
+          },
+          "slowest": [
+            1.3,
+            1.2,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.050000000000000044,
+          "faster": 4,
+          "slower": 0,
+          "ties": 4
+        }
+      }
+    },
+    "mac-chromium-tailb": {
+      "engineVersion": "160.0.8195.19",
+      "engine": "chromium",
+      "node": "v24.22.1",
+      "clockStepMs": 0.09999999403953552,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1.4,
+            "p99": 1.5,
+            "maximum": 1.7
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.3,
+            "p99": 1.4,
+            "maximum": 1.5
+          },
+          "slowest": [
+            1.7,
+            1.5,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 0.9,
+            "p95": 1.1,
+            "p99": 1.2,
+            "maximum": 1.3
+          },
+          "worker": {
+            "p50": 0.9,
+            "p95": 1,
+            "p99": 1.1,
+            "maximum": 1.3
+          },
+          "slowest": [
+            1.3,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.10000000000000009,
+          "faster": 6,
+          "slower": 0,
+          "ties": 2
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1.3,
+            "p99": 1.4,
+            "maximum": 1.6
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.3,
+            "p99": 1.4,
+            "maximum": 1.5
+          },
+          "slowest": [
+            1.6,
+            1.4,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 0.9,
+            "p95": 1.1,
+            "p99": 1.2,
+            "maximum": 1.3
+          },
+          "worker": {
+            "p50": 0.9,
+            "p95": 1,
+            "p99": 1.1,
+            "maximum": 1.1
+          },
+          "slowest": [
+            1.3,
+            0.9,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.10000000000000009,
+          "faster": 7,
+          "slower": 0,
+          "ties": 1
+        }
+      }
+    },
+    "mac-firefox-tail": {
+      "engineVersion": "162.0",
+      "engine": "firefox",
+      "node": "v24.22.1",
+      "clockStepMs": 1.0,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 2,
+            "maximum": 3
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 2,
+            "maximum": 3
+          },
+          "slowest": [
+            3,
+            2,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 2,
+            "maximum": 3
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 2,
+            "maximum": 2
+          },
+          "slowest": [
+            3,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 0,
+          "slower": 0,
+          "ties": 8
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 2,
+            "maximum": 3
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 2,
+            "maximum": 3
+          },
+          "slowest": [
+            3,
+            2,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 2,
+            "maximum": 2
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 2,
+            "p99": 2,
+            "maximum": 3
+          },
+          "slowest": [
+            2,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 0,
+          "slower": 0,
+          "ties": 8
+        }
+      }
+    },
+    "mac-nodeWorker-tail": {
+      "engineVersion": "v24.22.1",
+      "engine": "nodeWorker",
+      "node": "v24.22.1",
+      "clockStepMs": 4.099999978279811e-05,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.1672099999999999,
+            "p95": 1.31413,
+            "p99": 1.42283,
+            "maximum": 2.16383
+          },
+          "worker": {
+            "p50": 1.094395,
+            "p95": 1.20637,
+            "p99": 1.26262,
+            "maximum": 2.01
+          },
+          "slowest": [
+            2.16383,
+            1.79525,
+            1.818
+          ],
+          "workerCPU": {
+            "p50": 1.102,
+            "p95": 1.215,
+            "p99": 1.279,
+            "maximum": 1.821
+          }
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 0.971435,
+            "p95": 1.12537,
+            "p99": 1.34867,
+            "maximum": 1.93079
+          },
+          "worker": {
+            "p50": 0.90244,
+            "p95": 0.99388,
+            "p99": 1.10446,
+            "maximum": 1.75304
+          },
+          "slowest": [
+            1.93079,
+            1.70729,
+            1.611
+          ],
+          "workerCPU": {
+            "p50": 0.908,
+            "p95": 1.004,
+            "p99": 1.094,
+            "maximum": 1.659
+          }
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.18593499999999996,
+          "faster": 8,
+          "slower": 0,
+          "ties": 0
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.16452,
+            "p95": 1.306,
+            "p99": 1.39012,
+            "maximum": 2.16296
+          },
+          "worker": {
+            "p50": 1.09296,
+            "p95": 1.20379,
+            "p99": 1.26379,
+            "maximum": 1.87046
+          },
+          "slowest": [
+            2.16296,
+            1.87046,
+            1.887
+          ],
+          "workerCPU": {
+            "p50": 1.099,
+            "p95": 1.211,
+            "p99": 1.272,
+            "maximum": 1.887
+          }
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 0.97348,
+            "p95": 1.12317,
+            "p99": 1.40883,
+            "maximum": 2.13871
+          },
+          "worker": {
+            "p50": 0.901875,
+            "p95": 1.00833,
+            "p99": 1.09017,
+            "maximum": 1.95742
+          },
+          "slowest": [
+            2.13871,
+            1.95742,
+            1.605
+          ],
+          "workerCPU": {
+            "p50": 0.907,
+            "p95": 1.009,
+            "p99": 1.089,
+            "maximum": 1.645
+          }
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.19176999999999988,
+          "faster": 8,
+          "slower": 0,
+          "ties": 0
+        }
+      }
+    },
+    "mac-nodeWorker-tailb": {
+      "engineVersion": "v24.22.1",
+      "engine": "nodeWorker",
+      "node": "v24.22.1",
+      "clockStepMs": 4.099999978279811e-05,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.20242,
+            "p95": 1.35933,
+            "p99": 1.46087,
+            "maximum": 4.62779
+          },
+          "worker": {
+            "p50": 1.124955,
+            "p95": 1.24188,
+            "p99": 1.30833,
+            "maximum": 1.62129
+          },
+          "slowest": [
+            4.62779,
+            1.08671,
+            1.092
+          ],
+          "workerCPU": {
+            "p50": 1.131,
+            "p95": 1.251,
+            "p99": 1.321,
+            "maximum": 1.63
+          }
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 0.982375,
+            "p95": 1.12992,
+            "p99": 1.23542,
+            "maximum": 1.83808
+          },
+          "worker": {
+            "p50": 0.912795,
+            "p95": 1.00971,
+            "p99": 1.07633,
+            "maximum": 1.49825
+          },
+          "slowest": [
+            1.83808,
+            1.49825,
+            1.482
+          ],
+          "workerCPU": {
+            "p50": 0.919,
+            "p95": 1.018,
+            "p99": 1.083,
+            "maximum": 1.482
+          }
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.22706500000000007,
+          "faster": 8,
+          "slower": 0,
+          "ties": 0
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.199935,
+            "p95": 1.34367,
+            "p99": 1.41962,
+            "maximum": 1.90638
+          },
+          "worker": {
+            "p50": 1.12277,
+            "p95": 1.23342,
+            "p99": 1.28754,
+            "maximum": 1.69446
+          },
+          "slowest": [
+            1.90638,
+            1.09717,
+            1.103
+          ],
+          "workerCPU": {
+            "p50": 1.128,
+            "p95": 1.241,
+            "p99": 1.295,
+            "maximum": 1.66
+          }
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 0.982495,
+            "p95": 1.124,
+            "p99": 1.2305,
+            "maximum": 1.55858
+          },
+          "worker": {
+            "p50": 0.910585,
+            "p95": 1.006,
+            "p99": 1.07737,
+            "maximum": 1.35675
+          },
+          "slowest": [
+            1.55858,
+            1.35675,
+            1.304
+          ],
+          "workerCPU": {
+            "p50": 0.917,
+            "p95": 1.013,
+            "p99": 1.082,
+            "maximum": 1.304
+          }
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.221445,
+          "faster": 8,
+          "slower": 0,
+          "ties": 0
+        }
+      }
+    },
+    "mac-webkit-tail": {
+      "engineVersion": "27.2",
+      "engine": "webkit",
+      "node": "v24.22.1",
+      "clockStepMs": 1.0,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 2,
+            "maximum": 2
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 2
+          },
+          "slowest": [
+            2,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 2
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 1
+          },
+          "slowest": [
+            2,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 0,
+          "slower": 0,
+          "ties": 8
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 2,
+            "maximum": 2
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 2
+          },
+          "slowest": [
+            2,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 2
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 1
+          },
+          "slowest": [
+            2,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 1,
+          "slower": 0,
+          "ties": 7
+        }
+      }
+    },
+    "mac-webkit-tailb": {
+      "engineVersion": "27.2",
+      "engine": "webkit",
+      "node": "v24.22.1",
+      "clockStepMs": 1.0,
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 2,
+            "maximum": 2
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 1
+          },
+          "slowest": [
+            2,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 2
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 1
+          },
+          "slowest": [
+            2,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 0,
+          "slower": 0,
+          "ties": 8
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 2,
+            "maximum": 2
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 2
+          },
+          "slowest": [
+            2,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 2
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1,
+            "p99": 1,
+            "maximum": 1
+          },
+          "slowest": [
+            2,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 0,
+          "slower": 0,
+          "ties": 8
+        }
+      }
+    }
+  },
+  "requests": 73728,
+  "sessionSha256": {
+    "arm-chromium-check": "444189db6fb3bc11ffe4cb61d730617e57b343b9e71a2c9f3937aed38c6aa77e",
+    "arm-chromium-tail": "a9bb364f06bfe38128fa429be529c920b15404a8026cda1ad1edde60c7049760",
+    "arm-chromium-tail2b": "c964489eb386795070edb8f484b642ce26d4d15faffe14898a67d7f942d52326",
+    "arm-chromium-tail8": "ddb2a5a8175a2678ee1188d823f7b86e297d8286a8ca28e5a78732ae3b679e12",
+    "arm-firefox-check": "dad2ac88e1c1faff2fd5e5b61c4a44ebe59764a9815530818b2e07adeac67b81",
+    "arm-firefox-tail8": "e92d453e41f6f9f3d1e9efbcf6a056d493931ba36e3fdc1d8653681af28111fd",
+    "arm-nodeWorker-check": "b486716fec6265cf470955625a42115c25701fa0cf168313fbb466e4e8f9c58d",
+    "arm-nodeWorker-check24": "0aa82ad5035f4da4c7a617681acc3cb3ec8b7140bee66a2d909e09ed2bfd9068",
+    "arm-nodeWorker-tail": "271c57cc9237d818caaea64a68f0b1f221cda1355549b19e5ae8f6e2c831e293",
+    "arm-nodeWorker-tail2b": "03e229a9120b9b068c9ad774212e87d8833b7ca61738d7631728dcdfde0a3011",
+    "arm-nodeWorker-tail8": "79c5b8e1a800e13f7804c686c30770e1edcd4e00b674cb92aec4fd68bc330773",
+    "arm-webkit-check": "b7abdcc62592658e343e80851496b47eb8735c7a283530db5c9830220afd072f",
+    "arm-webkit-tail": "3fcdb7e4e8bad04285aa26f8e03b506972b0dcc33dd2b776fbe9ebee2649f81c",
+    "arm-webkit-tail2b": "8ee64331b64da84e0b4975f7b924bf872d1d2ed798e94f66d563e859dbc1d6e0",
+    "arm-webkit-tail8": "fe453a149f9c006f7e109607bbfb28550274278d06100c0fe8389f82e88d66ae",
+    "mac-chrome-check": "6262ede4a60fabdecfb665f236cbf909953c97e0ca0e0d615cb147c43008687d",
+    "mac-chrome-tail": "35d4b50a881a6f4d79ccbcd331e8a4cd0d46dda7ba4a3e5e50f1054254c10b9d",
+    "mac-chromium-check": "7b4ee557ae95781cb5dab9565acafbca34ac7af2daf5a1e2d0c45f6f7bce02d5",
+    "mac-chromium-tail": "a669ae68de75f9a25309122b0e08e20909054c7fd13d8fddd01d0826ea697e89",
+    "mac-chromium-tailb": "a9e07a883d249c72e755fc9989c0391b36bf3c9319faa6c3c5b4847bb02c1fdb",
+    "mac-firefox-check": "25f25193649a7eab2581ba18935409d5f87773edd4cd6e3d9aedcedbe39225fa",
+    "mac-firefox-tail": "2b5c1c3f0a65507747c19c472709c4299de22d6598bc5bc26a1a937b45300d16",
+    "mac-nodeWorker-check": "2960fa9ea25275280c19f4ce6e6307630e7941afc4da8892c5490a49d01ae903",
+    "mac-nodeWorker-tail": "a3adb978256bfcea6b0401fc580165c76af730b74a1e3b2f014f96949256d20a",
+    "mac-nodeWorker-tailb": "33650ca7ac7dd1269e5097b503bcdf8db0b10a24841dff08fb297f26535570f7",
+    "mac-webkit-check": "c295558877dc90af44126b7019a02b11cf708c92a763bdc44095f662fe3ee495",
+    "mac-webkit-tail": "e7def68427795f8630d13445ee3188551aa50c9ab492919439799a0f0b7fc8b9",
+    "mac-webkit-tailb": "52983e8a9231b36afeaddd80314c66e788e313dc3261f1c262ba3c89ca1f875c",
+    "x64-chromium-check": "e3216548f994d84fe596f2f04faaaf81b30ce261ed9694865d69c6490420633b",
+    "x64-firefox-check": "458d57bab48b65d4cb5c42ab6450066a6ffc564ec78d97806e9b992e123b1931",
+    "x64-nodeWorker-check": "2812af7fc43ce60a344bbcd43edfe187d94ed0799a64da90d1697fb62b4a9776",
+    "x64-nodeWorker-check24": "c136e0c04859d4518c3a692b1f4f3e057b070f4d0c5158a99d9afa54fab6bb6d",
+    "x64-webkit-check": "258b791a339a2e48d66993db3d4a40eb6afab8a2e7d4af91d7d36694f822c84a"
+  }
+}

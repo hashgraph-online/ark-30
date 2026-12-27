@@ -3,6 +3,15 @@
 /dist/
 /.ark30/
 /adaptive-run/
+/sdk/**/target/
+/starters/**/target/
+**/node_modules/
+/sdk/portable-0.4/npm/dist/
+/sdk/portable-0.4/npm/LICENSE
+/sdk/portable-0.4/npm/NOTICE
+/sdk/portable-0.4/npm/THIRD-PARTY.txt
+/sdk/portable-0.4/npm/*.tgz
+/sdk/portable-0.4/npm/worker*.json
 *.vault
 __pycache__/
 .DS_Store

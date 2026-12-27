@@ -11,7 +11,9 @@
 
 A supplier signs in with an Ed25519 wallet. Your service can require two signatures to approve an invoice and three to change the beneficiary. The supplier keeps one `ark30:v1:` ID. Your service keeps a **checkpoint** that records the current policy, key commitments and next expected sequence.
 
-**Local evaluation only.** Use disposable keys and test data. This checkout contains Adaptive `0.2.0-beta.1` and the Rust SDK libraries at `0.2.0`. Both Adaptive candidates have crates.io publication disabled. [Security status](SECURITY.md) · [Release checklist](docs/adaptive-release-gates.md)
+**Adaptive 0.4.0 release candidate.** [Build the npm package](docs/adaptive-0.4.0.md), [verify a file offline](starters/adaptive-0.4/README.md) or [inspect the worker tests and benchmarks](qualification/adaptive-0.4/README.md). The TypeScript API embeds the Rust verifier as WebAssembly. The reference host stays on 0.3.0. Use disposable keys and synthetic data.
+
+The root workspace still contains Adaptive `0.2.0-beta.1` and Rust libraries at `0.2.0`. Publication of the Adaptive candidates remains disabled. [Security status](SECURITY.md) · [Release checklist](docs/adaptive-release-gates.md)
 
 [Quickstart](#quickstart) · [New features](#whats-new-in-adaptive) · [Invoice walkthrough](#try-the-invoice-workflow) · [Rust integration](#use-it-in-a-rust-application) · [Signing profiles](#signing-profiles) · [Documentation](#documentation)
 
@@ -45,6 +47,8 @@ Try the same migration with ECDSA on secp256k1. The `--json` flag gives you a ma
 Look for `"code":"DemoCompleted"` and `"sequence":9`. For a fresh public ID without creating a signing key, run `./target/release/ark30-adaptive new-id`.
 
 ## What's New in Adaptive
+
+The [0.4.0 candidate](sdk/portable-0.4/npm/CHANGELOG.md) adds Node and browser workers in separate workspaces. The following two candidates describe the existing Rust distribution.
 
 | Candidate | What you can build |
 | :--- | :--- |

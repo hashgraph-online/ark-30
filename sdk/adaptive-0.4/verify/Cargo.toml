@@ -1,0 +1,20 @@
+[package]
+name = "hol-ark30-crypto"
+version = "0.2.0"
+description = "Verification-only projection of the ARK-30 0.2.0 provider"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "ark30_crypto"
+
+[dependencies]
+ml-dsa = { version = "=0.1.1", default-features = false, features = ["alloc", "zeroize"] }
+slh-dsa = { package = "hol-ark30-slh-dsa", version = "=0.1.0" }
+sha3 = { version = "=0.12.0", default-features = false, features = ["zeroize"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

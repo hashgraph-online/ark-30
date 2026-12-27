@@ -1,0 +1,67 @@
+name: Adaptive 0.4 portable candidate
+on:
+  pull_request:
+    paths:
+      - "crates/ark30-crypto/src/**"
+      - "qualification/adaptive-0.4/**"
+      - "LICENSE"
+      - "NOTICE"
+      - "sdk/adaptive-0.3/**"
+      - "sdk/adaptive-0.4/**"
+      - "sdk/portable-0.4/**"
+      - "starters/adaptive-0.3/**"
+      - "starters/adaptive-0.4/**"
+      - "scripts/*adaptive_040.py"
+      - "docs/adaptive-0.4.0.md"
+      - ".github/workflows/adaptive-040.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      CARGO_BUILD_JOBS: "2"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.13"
+      - name: Replay published worker evidence and rejection tests
+        run: |
+          python3 -B qualification/adaptive-0.4/verify.py
+          python3 -B qualification/adaptive-0.4/test_review.py -v
+      - name: Prepare locked Rust workspaces
+        shell: bash
+        run: |
+          rustup toolchain install 1.88.0 --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+          rustup toolchain install 1.89.0 --profile minimal
+          rustup toolchain install stable --profile minimal
+          cargo +stable install cargo-audit --locked --version 0.22.2
+          for package in sdk/adaptive-0.3 sdk/adaptive-0.4 sdk/adaptive-0.4/tests/reference sdk/portable-0.4 starters/adaptive-0.3/service; do
+            cargo +1.89.0 fetch --locked --manifest-path "$package/Cargo.toml"
+          done
+          cargo +stable audit --file sdk/portable-0.4/Cargo.lock --deny warnings
+      - name: Cache the locked dev tools and install browser engines
+        working-directory: sdk/portable-0.4/npm
+        run: |
+          npm ci --ignore-scripts --no-audit
+          node node_modules/playwright/cli.js install --with-deps chromium webkit
+      - name: Build and qualify a fresh copy
+        run: |
+          python3 -B scripts/qualify_adaptive_040.py target/adaptive-040-results
+          python3 -B scripts/check_adaptive_040.py target/adaptive-040-results --compare-source
+          cat target/adaptive-040-results/SHA256SUMS

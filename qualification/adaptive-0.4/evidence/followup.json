@@ -1,0 +1,315 @@
+{
+  "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+  "original": "d3faaafeaf7ea42e40e2fd8ddcb6294cc67c52b0ff6b8bb869b83108df0d4ad5",
+  "latency": {
+    "arm-chromium-tail": {
+      "sha256": "ea51137cd20a0665e8b839b35c82c48b6eeb526788ab634f6666136fb80f56cb",
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.2,
+            "p95": 1.7,
+            "p99": 3.9,
+            "maximum": 5.9
+          },
+          "worker": {
+            "p50": 1.1,
+            "p95": 1.2,
+            "p99": 1.3,
+            "maximum": 1.5
+          },
+          "slowest": [
+            5.9,
+            1.2,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.1,
+            "p95": 1.8,
+            "p99": 3.6,
+            "maximum": 4.8
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.1,
+            "p99": 1.3,
+            "maximum": 3.8
+          },
+          "slowest": [
+            4.8,
+            1.2,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.04999999999999993,
+          "faster": 3,
+          "slower": 4,
+          "ties": 1
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.2,
+            "p95": 1.8,
+            "p99": 3.9,
+            "maximum": 5.9
+          },
+          "worker": {
+            "p50": 1.1,
+            "p95": 1.2,
+            "p99": 1.3,
+            "maximum": 2.1
+          },
+          "slowest": [
+            5.9,
+            1.1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.1,
+            "p95": 1.8,
+            "p99": 3.6,
+            "maximum": 5.1
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.1,
+            "p99": 1.2,
+            "maximum": 2.2
+          },
+          "slowest": [
+            5.1,
+            1.1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.04999999999999993,
+          "faster": 2,
+          "slower": 4,
+          "ties": 2
+        }
+      }
+    },
+    "arm-chromium-tail2b": {
+      "sha256": "fd0146ad3b04db99d1c9eae1ec7356f855b54c307353d43e46b06ef06fed840a",
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.2,
+            "p95": 1.8,
+            "p99": 3.6,
+            "maximum": 5.8
+          },
+          "worker": {
+            "p50": 1.1,
+            "p95": 1.2,
+            "p99": 1.3,
+            "maximum": 1.8
+          },
+          "slowest": [
+            5.8,
+            1.1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.1,
+            "p95": 1.8,
+            "p99": 3.8,
+            "maximum": 5.2
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.1,
+            "p99": 1.3,
+            "maximum": 2.3
+          },
+          "slowest": [
+            5.2,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": 0.0,
+          "faster": 3,
+          "slower": 3,
+          "ties": 2
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.2,
+            "p95": 1.8,
+            "p99": 3.7,
+            "maximum": 5.3
+          },
+          "worker": {
+            "p50": 1.1,
+            "p95": 1.2,
+            "p99": 1.3,
+            "maximum": 1.6
+          },
+          "slowest": [
+            5.3,
+            1.1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.1,
+            "p95": 1.8,
+            "p99": 3.8,
+            "maximum": 4.8
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.1,
+            "p99": 1.2,
+            "maximum": 2.2
+          },
+          "slowest": [
+            4.8,
+            1.1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.09999999999999998,
+          "faster": 5,
+          "slower": 3,
+          "ties": 0
+        }
+      }
+    },
+    "arm-chromium-tail8": {
+      "sha256": "033c4d21d59f9460941b41b228de53934b17fddd9e5a1e6324685a9853482eea",
+      "clone": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.2,
+            "p95": 1.4,
+            "p99": 1.5,
+            "maximum": 1.7
+          },
+          "worker": {
+            "p50": 1.1,
+            "p95": 1.2,
+            "p99": 1.3,
+            "maximum": 1.4
+          },
+          "slowest": [
+            1.7,
+            1.4,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.1,
+            "p95": 1.3,
+            "p99": 1.4,
+            "maximum": 2.5
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.1,
+            "p99": 1.2,
+            "maximum": 1.8
+          },
+          "slowest": [
+            2.5,
+            1.8,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.09999999999999987,
+          "faster": 7,
+          "slower": 0,
+          "ties": 1
+        }
+      },
+      "transfer": {
+        "original": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.2,
+            "p95": 1.4,
+            "p99": 1.5,
+            "maximum": 2
+          },
+          "worker": {
+            "p50": 1.1,
+            "p95": 1.2,
+            "p99": 1.3,
+            "maximum": 1.4
+          },
+          "slowest": [
+            2,
+            1.1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "candidate": {
+          "n": 1024,
+          "roundTrip": {
+            "p50": 1.1,
+            "p95": 1.3,
+            "p99": 1.4,
+            "maximum": 3.1
+          },
+          "worker": {
+            "p50": 1.0,
+            "p95": 1.1,
+            "p99": 1.2,
+            "maximum": 1.3
+          },
+          "slowest": [
+            3.1,
+            1,
+            null
+          ],
+          "workerCPU": null
+        },
+        "pairedP95": {
+          "medianChangeMs": -0.09999999999999987,
+          "faster": 8,
+          "slower": 0,
+          "ties": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Deliberately separate native test tool. Never linked into the portable SDK.
+[workspace]
+resolver = "3"
+
+[package]
+name = "adaptive-public-fixture"
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+ark30-adaptive = { package = "hol-ark30-adaptive", path = "../../../adaptive-0.3", version = "=0.3.0", default-features = false, features = ["app"] }
+ark30-crypto = { package = "hol-ark30-crypto", version = "=0.2.0" }
+ed25519-dalek = { version = "=3.0.0", default-features = false, features = ["fast", "zeroize"] }
+secp256k1 = { version = "=0.31.1", default-features = false, features = ["alloc"] }
+serde_json = "=1.0.157"
+serde = { version = "=1.0.230", features = ["derive"] }
+hex = "=0.4.3"
+sha3 = { version = "=0.12.0", default-features = false, features = ["zeroize"] }
+
+[[test]]
+name = "dual_compat"
+path = "../dual_compat.rs"

@@ -1,0 +1,20 @@
+{
+  "name": "@hashgraphonline/ark30",
+  "version": "0.4.0",
+  "description": "Portable ARK-30 Adaptive/1 proof and receipt verification and reviewed signing",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=24" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "types": "./dist/index.d.ts",
+  "files": ["dist/index.js","dist/index.d.ts","dist/module.js","LICENSE","NOTICE","THIRD-PARTY.txt","CHANGELOG.md"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/library.test.mjs test/statistics.test.mjs",
+    "test:workers": "node test/runner.mjs test",
+    "bench:workers": "node test/runner.mjs bench",
+    "qualify": "node test/qualify.mjs"
+  },
+  "devDependencies": { "playwright": "1.66.0", "typescript": "5.9.3" }
+}

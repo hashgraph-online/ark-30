@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["verify"]
+
+[package]
+name = "hol-ark30-adaptive"
+version = "0.4.0"
+description = "Public Adaptive/1 verification, typed actions and signing plans"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "ark30_adaptive"
+
+[dependencies]
+ark30-codec = { package = "hol-ark30-codec", version = "=0.2.0" }
+ark30-core = { package = "hol-ark30-core", version = "=0.2.0" }
+ark30-crypto = { package = "hol-ark30-crypto", version = "=0.2.0", path = "verify" }
+anyhow = "=1.0.104"
+curve25519-dalek = { version = "=5.1.0", default-features = false }
+ed25519-dalek = { version = "=3.0.0", default-features = false, features = ["fast", "zeroize"] }
+hex = { version = "=0.4.3", features = ["serde"] }
+k256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha3 = { version = "=0.12.0", default-features = false, features = ["zeroize"] }
+
+# ark30-core must resolve the same public provider as the verifier.
+[patch.crates-io]
+hol-ark30-crypto = { path = "verify" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("cli"))'] }
+
+[profile.release]
+overflow-checks = true
+strip = "debuginfo"

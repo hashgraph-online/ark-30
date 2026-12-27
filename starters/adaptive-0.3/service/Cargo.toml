@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "ark30-app"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+ark30_adaptive = { package = "hol-ark30-adaptive", version = "=0.3.0", path = "../../../sdk/adaptive-0.3", default-features = false, features = ["sqlite"] }
+anyhow = "=1.0.104"
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
+tokio = { version = "=1.54.1", features = ["net","rt","macros","time"] }
+getrandom = { version = "=0.4.3", features = ["std"] }
+hex = "=0.4.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+subtle = "=2.6.1"
+
+[profile.release]
+overflow-checks = true
+strip = "debuginfo"
+
+[lints.rust]
+unsafe_code = "forbid"
