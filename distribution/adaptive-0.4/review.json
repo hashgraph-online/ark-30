@@ -1,0 +1,25 @@
+{
+  "archive": "hol-ark30-adaptive-0.4.0.crate",
+  "sha256": "19c5fc9c2c51f01477854e58e43db24498e67d30368379cda49bee27ea028149",
+  "bytes": 246858,
+  "members": 58,
+  "matchingBuilds": 2,
+  "registryDependencies": 147,
+  "tests": {
+    "default": 31,
+    "minimal": 14,
+    "all": 72
+  },
+  "consumer": "passed",
+  "install": "passed",
+  "demo": "passed",
+  "migrations": [
+    "ed25519",
+    "ecdsa-secp256k1"
+  ],
+  "historicalReceipt": {
+    "delivery": "unknown",
+    "committed": false
+  },
+  "published": false
+}

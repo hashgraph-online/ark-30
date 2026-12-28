@@ -1,0 +1,75 @@
+name: Adaptive 0.4 native crate review
+
+on:
+  push:
+    branches: [main, release/adaptive-0.4.0]
+    paths:
+      - "distribution/adaptive-0.4/**"
+      - ".github/workflows/adaptive-crate-040.yml"
+      - "sdk/adaptive-0.3/**"
+      - "sdk/adaptive-0.4/**"
+      - "starters/adaptive-0.3/sample/**"
+      - "qualification/adaptive-0.4/evidence/source.json"
+      - "LICENSE"
+      - "NOTICE"
+  pull_request:
+    paths:
+      - "distribution/adaptive-0.4/**"
+      - ".github/workflows/adaptive-crate-040.yml"
+      - "sdk/adaptive-0.3/**"
+      - "sdk/adaptive-0.4/**"
+      - "starters/adaptive-0.3/sample/**"
+      - "qualification/adaptive-0.4/evidence/source.json"
+      - "LICENSE"
+      - "NOTICE"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      CARGO_BUILD_JOBS: "2"
+      RUST_TEST_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Replay portable checks for the shared sources
+        run: |
+          python3 -B qualification/adaptive-0.4/verify.py
+          python3 -B qualification/adaptive-0.4/test_review.py -v
+          python3 -B distribution/adaptive-0.4/test_review.py -v
+      - name: Set up Rust and audit the complete native lock
+        run: |
+          rustup toolchain install 1.88.0 --profile minimal --component rustfmt
+          rustup toolchain install 1.89.0 --profile minimal --component clippy
+          rustup toolchain install stable --profile minimal
+          cargo +stable install cargo-audit --locked --version 0.22.2
+          cargo +stable audit --file distribution/adaptive-0.4/Cargo.lock.in --deny warnings
+      - name: Rebuild twice and test the exact archive
+        run: python3 -B distribution/adaptive-0.4/check.py --fetch target/native-review
+      - name: Retain only the verified archive, digest and report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hol-ark30-adaptive-0.4.0-${{ matrix.runner }}
+          path: |
+            target/native-review/hol-ark30-adaptive-0.4.0.crate
+            target/native-review/SHA256SUMS
+            target/native-review/review.json
+          if-no-files-found: error
+          retention-days: 14
