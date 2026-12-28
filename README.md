@@ -1,7 +1,7 @@
 # ARK-30 Adaptive Resilient Keys for Rust
 
 [![Rust 1.88+](https://img.shields.io/badge/Rust-1.88%2B-B7410E?logo=rust&logoColor=white)](#quickstart)
-[![Adaptive 0.2.0-beta.1](https://img.shields.io/badge/Adaptive-0.2.0--beta.1-3F4073)](#whats-new-in-adaptive)
+[![Adaptive 0.4.0 experimental](https://img.shields.io/badge/Adaptive-0.4.0%20experimental-3F4073)](#whats-new-in-adaptive)
 [![Rust SDK CI](https://github.com/hashgraph-online/ark-30/actions/workflows/ci.yml/badge.svg)](https://github.com/hashgraph-online/ark-30/actions/workflows/ci.yml)
 [![License Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-1e3970)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/hashgraph-online/ark-30?style=social)](https://github.com/hashgraph-online/ark-30/stargazers)
@@ -11,7 +11,9 @@
 
 A supplier signs in with an Ed25519 wallet. Your service can require two signatures to approve an invoice and three to change the beneficiary. The supplier keeps one `ark30:v1:` ID. Your service keeps a **checkpoint** that records the current policy, key commitments and next expected sequence.
 
-**Local evaluation only.** Use disposable keys and test data. This checkout contains Adaptive `0.2.0-beta.1` and the Rust SDK libraries at `0.2.0`. Both Adaptive candidates have crates.io publication disabled. [Security status](SECURITY.md) · [Release checklist](docs/adaptive-release-gates.md)
+**Adaptive 0.4.0 is alpha software.** [Review the native Rust crate and CLI](distribution/adaptive-0.4/REVIEW.md), [build the npm package](docs/adaptive-0.4.0.md), [verify a file offline](starters/adaptive-0.4/README.md) or [inspect the worker tests and benchmarks](qualification/adaptive-0.4/README.md). The TypeScript API embeds the Rust verifier as WebAssembly. The reference host stays on 0.3.0. Use disposable keys and synthetic data.
+
+The root workspace still contains Adaptive `0.2.0-beta.1` and Rust libraries at `0.2.0`. The standalone [crates.io package](https://crates.io/crates/hol-ark30-adaptive) has its own manifest. Independent reviews and developer trials remain open. [Security status](SECURITY.md) · [0.4 checklist](distribution/adaptive-0.4/REVIEW.md#decisions-still-open)
 
 [Quickstart](#quickstart) · [New features](#whats-new-in-adaptive) · [Invoice walkthrough](#try-the-invoice-workflow) · [Rust integration](#use-it-in-a-rust-application) · [Signing profiles](#signing-profiles) · [Documentation](#documentation)
 
@@ -19,7 +21,17 @@ A supplier signs in with an Ed25519 wallet. Your service can require two signatu
 
 Use macOS or Linux with [rustup](https://rustup.rs/) and a C toolchain. Install Xcode Command Line Tools on macOS or `build-essential` on Debian and Ubuntu. The repository selects Rust 1.88.0.
 
-The [HOL developer guide](https://hol.org/ark-30/developers) covers the published 0.1 series. To try the beta, clone the review branch.
+For the standalone [0.4.0 CLI and library](distribution/adaptive-0.4/README.md), check availability on [crates.io](https://crates.io/crates/hol-ark30-adaptive) and pin the exact version.
+
+```sh
+cargo install --locked --version '=0.4.0' hol-ark30-adaptive
+ark30-adaptive --json version
+ark30-adaptive demo
+```
+
+### Earlier workspace beta
+
+The [HOL developer guide](https://hol.org/ark-30/developers) covers the 0.1 series. To try the earlier beta, clone the review branch.
 
 ```bash
 git clone --branch release/adaptive-0.2.0-beta.1 https://github.com/hashgraph-online/ark-30.git
@@ -45,6 +57,8 @@ Try the same migration with ECDSA on secp256k1. The `--json` flag gives you a ma
 Look for `"code":"DemoCompleted"` and `"sequence":9`. For a fresh public ID without creating a signing key, run `./target/release/ark30-adaptive new-id`.
 
 ## What's New in Adaptive
+
+The [0.4.0 portable candidate](sdk/portable-0.4/npm/CHANGELOG.md) adds Node and browser workers in separate workspaces. The [standalone 0.4 Rust crate](distribution/adaptive-0.4/README.md) combines the native issuer and CLI with the new verifier and signing plans. The following two earlier candidates describe the root workspace.
 
 | Candidate | What you can build |
 | :--- | :--- |

@@ -1,0 +1,52 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "ark30-portable-bridge"
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ark30_adaptive = { package = "hol-ark30-adaptive", version = "=0.4.0", path = "../adaptive-0.4", default-features = false }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+hex = { version = "=0.4.3", features = ["serde"] }
+
+[patch.crates-io]
+hol-ark30-crypto = { path = "../adaptive-0.4/verify" }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+overflow-checks = true
+panic = "abort"
+strip = true
+
+# Keep the bridge small and optimize the frequently called library routines.
+[profile.release.package.keccak]
+opt-level = 3
+[profile.release.package.sha3]
+opt-level = 3
+[profile.release.package.sha2]
+opt-level = 3
+[profile.release.package.shake]
+opt-level = 3
+[profile.release.package.hol-ark30-slh-dsa]
+opt-level = 3
+[profile.release.package.ml-dsa]
+opt-level = 3
+[profile.release.package.curve25519-dalek]
+opt-level = 3
+[profile.release.package.serde_json]
+opt-level = 3
+[profile.release.package.hol-ark30-crypto]
+opt-level = 3
+[profile.release.package.hol-ark30-core]
+opt-level = 3

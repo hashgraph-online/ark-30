@@ -1,0 +1,454 @@
+{
+  "independentSha256": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+  "npmCheck": {
+    "lockSha256": "b8e8de605bb5623be7e17f3efa8e9fea5e3f564814100c5328cf9d63096933a8",
+    "mode": "offline-tree"
+  },
+  "runs": [
+    {
+      "command": [
+        "rustc",
+        "+1.88.0",
+        "-Vv"
+      ],
+      "directory": ".",
+      "exit": 0,
+      "id": "rust",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "rustc",
+        "+1.89.0",
+        "-Vv"
+      ],
+      "directory": ".",
+      "exit": 0,
+      "id": "host-rust",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "directory": ".",
+      "exit": 0,
+      "id": "node",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "npm",
+        "--version"
+      ],
+      "directory": ".",
+      "exit": 0,
+      "id": "npm",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "audit",
+        "--version"
+      ],
+      "directory": ".",
+      "exit": 0,
+      "id": "audit",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "audit",
+        "--no-fetch",
+        "--deny",
+        "warnings",
+        "--file",
+        "sdk/adaptive-0.4/Cargo.lock"
+      ],
+      "directory": ".",
+      "exit": 0,
+      "id": "audit-core",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "audit",
+        "--no-fetch",
+        "--deny",
+        "warnings",
+        "--file",
+        "sdk/adaptive-0.4/tests/reference/Cargo.lock"
+      ],
+      "directory": ".",
+      "exit": 0,
+      "id": "audit-reference",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "audit",
+        "--no-fetch",
+        "--deny",
+        "warnings",
+        "--file",
+        "sdk/portable-0.4/Cargo.lock"
+      ],
+      "directory": ".",
+      "exit": 0,
+      "id": "audit-bridge",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "audit",
+        "--no-fetch",
+        "--deny",
+        "warnings",
+        "--file",
+        "starters/adaptive-0.3/service/Cargo.lock"
+      ],
+      "directory": ".",
+      "exit": 0,
+      "id": "audit-host",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "audit",
+        "--no-fetch",
+        "--deny",
+        "warnings",
+        "--file",
+        "sdk/adaptive-0.3/Cargo.lock"
+      ],
+      "directory": ".",
+      "exit": 0,
+      "id": "audit-legacy",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "directory": "sdk/adaptive-0.4",
+      "exit": 0,
+      "id": "core-format",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "directory": "sdk/adaptive-0.4",
+      "exit": 0,
+      "id": "core-clippy",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--release"
+      ],
+      "directory": "sdk/adaptive-0.4",
+      "exit": 0,
+      "id": "core-tests",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "directory": "sdk/adaptive-0.4/tests/reference",
+      "exit": 0,
+      "id": "reference-format",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "directory": "sdk/adaptive-0.4/tests/reference",
+      "exit": 0,
+      "id": "reference-clippy",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--release"
+      ],
+      "directory": "sdk/adaptive-0.4/tests/reference",
+      "exit": 0,
+      "id": "reference-tests",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "directory": "sdk/portable-0.4",
+      "exit": 0,
+      "id": "bridge-format",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "directory": "sdk/portable-0.4",
+      "exit": 0,
+      "id": "bridge-clippy",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--release"
+      ],
+      "directory": "sdk/portable-0.4",
+      "exit": 0,
+      "id": "bridge-tests",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "directory": "sdk/portable-0.4",
+      "exit": 0,
+      "id": "wasm-clippy",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "application",
+        "--no-default-features",
+        "--features",
+        "app"
+      ],
+      "directory": "sdk/adaptive-0.3",
+      "exit": 0,
+      "id": "host-tests",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.89.0",
+        "build",
+        "--release",
+        "--locked",
+        "--offline"
+      ],
+      "directory": "starters/adaptive-0.3/service",
+      "exit": 0,
+      "id": "host-build",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-fund",
+        "--no-audit"
+      ],
+      "directory": "sdk/portable-0.4/npm",
+      "exit": 0,
+      "id": "npm-install",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "npm",
+        "ls",
+        "--offline",
+        "--all",
+        "--json"
+      ],
+      "directory": "sdk/portable-0.4/npm",
+      "exit": 0,
+      "id": "npm-tree",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "directory": "sdk/portable-0.4/npm",
+      "exit": 0,
+      "id": "build",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "directory": "sdk/portable-0.4/npm",
+      "exit": 0,
+      "id": "node-tests",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "qualify",
+        "--",
+        "$KIT"
+      ],
+      "directory": "sdk/portable-0.4/npm",
+      "exit": 0,
+      "id": "consumer",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "bench:workers",
+        "--",
+        "--quick",
+        "--candidate",
+        "$KIT/hashgraphonline-ark30-0.4.0.tgz",
+        "--candidate-sha256",
+        "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+        "--out",
+        "worker-smoke.json"
+      ],
+      "directory": "sdk/portable-0.4/npm",
+      "exit": 0,
+      "id": "worker-smoke",
+      "tree": "sources"
+    },
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-fund",
+        "--no-audit"
+      ],
+      "directory": "sdk/portable-0.4/npm",
+      "exit": 0,
+      "id": "rebuild-install",
+      "tree": "independent-build"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "directory": "sdk/portable-0.4/npm",
+      "exit": 0,
+      "id": "rebuild",
+      "tree": "independent-build"
+    },
+    {
+      "command": [
+        "npm",
+        "pack",
+        "--ignore-scripts",
+        "--offline",
+        "--json"
+      ],
+      "directory": "sdk/portable-0.4/npm",
+      "exit": 0,
+      "id": "repack",
+      "tree": "independent-build"
+    }
+  ],
+  "tools": {
+    "audit": "cargo-audit-audit 0.22.2",
+    "host-rust": "rustc 1.89.0 (29483883e 2025-08-04)",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "rust": "rustc 1.88.0 (6b00bc388 2025-06-23)"
+  }
+}

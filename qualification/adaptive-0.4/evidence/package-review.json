@@ -1,0 +1,51 @@
+{
+  "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+  "node": "v24.22.1",
+  "moduleCount": 1,
+  "checkedEntries": [
+    "ark_reserve",
+    "ark_run",
+    "ark_size"
+  ],
+  "wasmImports": 0,
+  "startupCalls": 32,
+  "fetchCalls": 0,
+  "jsGraph": [
+    "dist/index.js",
+    "dist/module.js"
+  ],
+  "runtimeDependencies": 0,
+  "installHooks": 0,
+  "api": [
+    "Ark30Error",
+    "initialize",
+    "limits",
+    "reviewAction",
+    "signReviewed",
+    "verifyProof",
+    "verifyReceipt",
+    "version",
+    "webCryptoSigner"
+  ],
+  "coverage": {
+    "profiles": [
+      "classical",
+      "hybrid-standard",
+      "hybrid-protected",
+      "standard",
+      "protected",
+      "root"
+    ],
+    "legacy": [
+      "0.1.0",
+      "0.1.1"
+    ],
+    "walletOrders": [
+      "ed25519,ecdsa-secp256k1",
+      "ecdsa-secp256k1,ed25519"
+    ],
+    "negativeChecks": 86,
+    "receipt": "historical"
+  },
+  "passed": true
+}

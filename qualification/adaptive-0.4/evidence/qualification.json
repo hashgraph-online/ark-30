@@ -1,0 +1,1448 @@
+{
+  "browsers": {
+    "chromium": {
+      "boundary": 8388608,
+      "fallback": true,
+      "firstMs": 8.800000004470348,
+      "initializeMs": 1.3999999985098839,
+      "legacy": [
+        "0.1.0",
+        "0.1.1"
+      ],
+      "messages": 24,
+      "missingWasm": "unavailable",
+      "mixed": 48,
+      "nativeBase64": true,
+      "negativeChecks": 86,
+      "offline": true,
+      "policies": [
+        "1",
+        "2"
+      ],
+      "profiles": [
+        "classical",
+        "hybrid-standard",
+        "hybrid-protected",
+        "standard",
+        "protected",
+        "root"
+      ],
+      "receipt": "historical",
+      "receiptMs": {
+        "n": 25,
+        "p50": 0.8,
+        "p95": 0.9
+      },
+      "refused": 27,
+      "restart": true,
+      "transferred": 12,
+      "verificationMs": {
+        "classical": {
+          "n": 25,
+          "p50": 0.7,
+          "p95": 0.8
+        },
+        "hybrid-protected": {
+          "n": 25,
+          "p50": 3.7,
+          "p95": 3.9
+        },
+        "hybrid-standard": {
+          "n": 25,
+          "p50": 1.6,
+          "p95": 1.7
+        },
+        "protected": {
+          "n": 25,
+          "p50": 3.1,
+          "p95": 3.2
+        },
+        "root": {
+          "n": 25,
+          "p50": 4,
+          "p95": 4.1
+        },
+        "standard": {
+          "n": 25,
+          "p50": 0.9,
+          "p95": 1
+        }
+      },
+      "version": "160.0.8195.19",
+      "walletOrders": [
+        "ed25519,ecdsa-secp256k1",
+        "ecdsa-secp256k1,ed25519"
+      ],
+      "webCrypto": "Ed25519"
+    },
+    "webkit": {
+      "boundary": 8388608,
+      "fallback": true,
+      "firstMs": 9,
+      "initializeMs": 3,
+      "legacy": [
+        "0.1.0",
+        "0.1.1"
+      ],
+      "messages": 24,
+      "missingWasm": "unavailable",
+      "mixed": 48,
+      "nativeBase64": true,
+      "negativeChecks": 86,
+      "offline": true,
+      "policies": [
+        "1",
+        "2"
+      ],
+      "profiles": [
+        "classical",
+        "hybrid-standard",
+        "hybrid-protected",
+        "standard",
+        "protected",
+        "root"
+      ],
+      "receipt": "historical",
+      "receiptMs": {
+        "n": 25,
+        "p50": 1,
+        "p95": 1
+      },
+      "refused": 27,
+      "restart": true,
+      "transferred": 12,
+      "verificationMs": {
+        "classical": {
+          "n": 25,
+          "p50": 1,
+          "p95": 1
+        },
+        "hybrid-protected": {
+          "n": 25,
+          "p50": 4,
+          "p95": 4
+        },
+        "hybrid-standard": {
+          "n": 25,
+          "p50": 1,
+          "p95": 2
+        },
+        "protected": {
+          "n": 25,
+          "p50": 3,
+          "p95": 4
+        },
+        "root": {
+          "n": 25,
+          "p50": 4,
+          "p95": 5
+        },
+        "standard": {
+          "n": 25,
+          "p50": 1,
+          "p95": 1
+        }
+      },
+      "version": "27.2",
+      "walletOrders": [
+        "ed25519,ecdsa-secp256k1",
+        "ecdsa-secp256k1,ed25519"
+      ],
+      "webCrypto": "Ed25519"
+    }
+  },
+  "files": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "THIRD-PARTY.txt",
+    "dist/index.d.ts",
+    "dist/index.js",
+    "dist/module.js",
+    "package.json"
+  ],
+  "name": "@hashgraphonline/ark30",
+  "node": {
+    "arch": "arm64",
+    "importMs": 4.753,
+    "initializeMs": 3.8635,
+    "legacy": [
+      "0.1.0",
+      "0.1.1"
+    ],
+    "negativeChecks": 86,
+    "platform": "darwin",
+    "policies": [
+      "1",
+      "2"
+    ],
+    "profiles": [
+      "classical",
+      "hybrid-standard",
+      "hybrid-protected",
+      "standard",
+      "protected",
+      "root"
+    ],
+    "receipt": "historical",
+    "receiptMs": {
+      "n": 25,
+      "p50": 0.8651,
+      "p95": 1.0691
+    },
+    "verificationMs": {
+      "classical": {
+        "n": 25,
+        "p50": 0.7749,
+        "p95": 0.8801
+      },
+      "hybrid-protected": {
+        "n": 25,
+        "p50": 3.8377,
+        "p95": 4.744
+      },
+      "hybrid-standard": {
+        "n": 25,
+        "p50": 1.6434,
+        "p95": 1.7993
+      },
+      "protected": {
+        "n": 25,
+        "p50": 3.1084,
+        "p95": 3.2289
+      },
+      "root": {
+        "n": 25,
+        "p50": 3.9879,
+        "p95": 4.1308
+      },
+      "standard": {
+        "n": 25,
+        "p50": 0.9087,
+        "p95": 1.0248
+      }
+    },
+    "version": "v24.22.1",
+    "walletOrders": [
+      "ed25519,ecdsa-secp256k1",
+      "ecdsa-secp256k1,ed25519"
+    ],
+    "webCrypto": "Ed25519"
+  },
+  "nodeWorker": {
+    "boundary": 8388608,
+    "fallback": true,
+    "firstMs": 1.2484589999999116,
+    "initializeMs": 3.7937080000001515,
+    "legacy": [
+      "0.1.0",
+      "0.1.1"
+    ],
+    "messages": 24,
+    "missingWasm": "unavailable",
+    "mixed": 48,
+    "nativeBase64": false,
+    "negativeChecks": 86,
+    "policies": [
+      "1",
+      "2"
+    ],
+    "profiles": [
+      "classical",
+      "hybrid-standard",
+      "hybrid-protected",
+      "standard",
+      "protected",
+      "root"
+    ],
+    "receipt": "historical",
+    "receiptMs": {
+      "n": 25,
+      "p50": 0.8481,
+      "p95": 0.9069
+    },
+    "refused": 27,
+    "restart": true,
+    "transferred": 12,
+    "verificationMs": {
+      "classical": {
+        "n": 25,
+        "p50": 0.7382,
+        "p95": 0.7672
+      },
+      "hybrid-protected": {
+        "n": 25,
+        "p50": 3.7505,
+        "p95": 3.8867
+      },
+      "hybrid-standard": {
+        "n": 25,
+        "p50": 1.6161,
+        "p95": 1.8035
+      },
+      "protected": {
+        "n": 25,
+        "p50": 3.1314,
+        "p95": 3.2455
+      },
+      "root": {
+        "n": 25,
+        "p50": 3.9986,
+        "p95": 4.163
+      },
+      "standard": {
+        "n": 25,
+        "p50": 0.8936,
+        "p95": 1.0086
+      }
+    },
+    "version": "v24.22.1",
+    "walletOrders": [
+      "ed25519,ecdsa-secp256k1",
+      "ecdsa-secp256k1,ed25519"
+    ],
+    "webCrypto": "Ed25519"
+  },
+  "packRuns": 2,
+  "production": false,
+  "publicRelease": false,
+  "tarballBytes": 399040,
+  "tarballSha256": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+  "typescript": "positive and negative examples compiled",
+  "version": "0.4.0",
+  "wasm": {
+    "afterReceiptMemoryBytes": 4325376,
+    "bytes": 857327,
+    "gzipBytes": 271192,
+    "imports": 0,
+    "initialMemoryBytes": 4259840,
+    "sha256": "a2fe5287990b7abdc6b621f55d68219cbf24c77e7933c5ec1779f1e55bcc16a5"
+  },
+  "workerSmoke": {
+    "engines": {
+      "chromium": {
+        "candidate": {
+          "classical": {
+            "callsPerSample": 24,
+            "mad": 1.5522044760629683e-10,
+            "p50": 0.7166666666356225,
+            "p95": 0.716666666790843,
+            "perWorker": [
+              0.716666666790843,
+              0.7166666664804021
+            ],
+            "samples": 2
+          },
+          "firstMs": {
+            "callsPerSample": 1,
+            "mad": 0.09999999776482582,
+            "p50": 8.599999997764826,
+            "p95": 8.699999995529652,
+            "perWorker": [
+              8.5,
+              8.699999995529652
+            ],
+            "samples": 2
+          },
+          "hybrid-protected": {
+            "callsPerSample": 4,
+            "mad": 0.024999999441206455,
+            "p50": 3.7749999994412065,
+            "p95": 3.799999998882413,
+            "perWorker": [
+              3.799999998882413,
+              3.75
+            ],
+            "samples": 2
+          },
+          "hybrid-standard": {
+            "callsPerSample": 10,
+            "mad": 0.014999999850988321,
+            "p50": 1.5649999998509885,
+            "p95": 1.5799999997019767,
+            "perWorker": [
+              1.55,
+              1.5799999997019767
+            ],
+            "samples": 2
+          },
+          "importMs": {
+            "callsPerSample": 1,
+            "mad": 0.2499999962747097,
+            "p50": 13.349999997764826,
+            "p95": 13.599999994039536,
+            "perWorker": [
+              13.599999994039536,
+              13.100000001490116
+            ],
+            "samples": 2
+          },
+          "initAndFirst": {
+            "callsPerSample": 1,
+            "mad": 0.04999999701976776,
+            "p50": 10.049999997019768,
+            "p95": 10.099999994039536,
+            "perWorker": [
+              10,
+              10.099999994039536
+            ],
+            "samples": 2
+          },
+          "initMs": {
+            "callsPerSample": 1,
+            "mad": 0.05000000074505806,
+            "p50": 1.449999999254942,
+            "p95": 1.5,
+            "perWorker": [
+              1.5,
+              1.3999999985098839
+            ],
+            "samples": 2
+          },
+          "protected": {
+            "callsPerSample": 4,
+            "mad": 0.012500000186264515,
+            "p50": 3.1624999986961484,
+            "p95": 3.174999998882413,
+            "perWorker": [
+              3.149999998509884,
+              3.174999998882413
+            ],
+            "samples": 2
+          },
+          "receipt1MiB": {
+            "callsPerSample": 5,
+            "mad": 0.06999999955296521,
+            "p50": 2.369999999552965,
+            "p95": 2.4399999991059302,
+            "perWorker": [
+              2.3,
+              2.4399999991059302
+            ],
+            "samples": 2
+          },
+          "receiptBytes": {
+            "callsPerSample": 24,
+            "mad": 0.014583333395421505,
+            "p50": 0.8229166666666666,
+            "p95": 0.8375000000620881,
+            "perWorker": [
+              0.8375000000620881,
+              0.8083333332712451
+            ],
+            "samples": 2
+          },
+          "receiptText": {
+            "callsPerSample": 24,
+            "mad": 0.010416666511446238,
+            "p50": 0.8354166666977108,
+            "p95": 0.845833333209157,
+            "perWorker": [
+              0.845833333209157,
+              0.8250000001862645
+            ],
+            "samples": 2
+          },
+          "reviewAndAttach": {
+            "callsPerSample": 2,
+            "mad": 0.02500000223517418,
+            "p50": 10.175000000745058,
+            "p95": 10.200000002980232,
+            "perWorker": [
+              10.149999998509884,
+              10.200000002980232
+            ],
+            "samples": 2
+          },
+          "root": {
+            "callsPerSample": 3,
+            "mad": 0.01666666567325592,
+            "p50": 3.983333334326744,
+            "p95": 4,
+            "perWorker": [
+              3.966666668653488,
+              4
+            ],
+            "samples": 2
+          },
+          "rpcClone": {
+            "callsPerSample": 16,
+            "mad": 0.012499999953433871,
+            "p50": 0.9374999997671694,
+            "p95": 0.9499999997206032,
+            "perWorker": [
+              0.9249999998137355,
+              0.9499999997206032
+            ],
+            "samples": 2
+          },
+          "rpcTransfer": {
+            "callsPerSample": 16,
+            "mad": 0,
+            "p50": 0.8625000002793968,
+            "p95": 0.8625000002793968,
+            "perWorker": [
+              0.8625000002793968,
+              0.8625000002793968
+            ],
+            "samples": 2
+          },
+          "standard": {
+            "callsPerSample": 16,
+            "mad": 0.012499999953433871,
+            "p50": 0.8750000002328306,
+            "p95": 0.8875000001862645,
+            "perWorker": [
+              0.8625000002793968,
+              0.8875000001862645
+            ],
+            "samples": 2
+          }
+        },
+        "order": [
+          [
+            "candidate"
+          ],
+          [
+            "candidate"
+          ]
+        ],
+        "raw": {
+          "candidate": [
+            {
+              "rows": {
+                "classical": {
+                  "calls": 24,
+                  "samples": [
+                    0.716666666790843
+                  ]
+                },
+                "hybrid-protected": {
+                  "calls": 4,
+                  "samples": [
+                    3.799999998882413
+                  ]
+                },
+                "hybrid-standard": {
+                  "calls": 10,
+                  "samples": [
+                    1.55
+                  ]
+                },
+                "protected": {
+                  "calls": 4,
+                  "samples": [
+                    3.149999998509884
+                  ]
+                },
+                "receipt1MiB": {
+                  "calls": 5,
+                  "samples": [
+                    2.3
+                  ]
+                },
+                "receiptBytes": {
+                  "calls": 24,
+                  "samples": [
+                    0.8375000000620881
+                  ]
+                },
+                "receiptText": {
+                  "calls": 24,
+                  "samples": [
+                    0.845833333209157
+                  ]
+                },
+                "reviewAndAttach": {
+                  "calls": 2,
+                  "samples": [
+                    10.149999998509884
+                  ]
+                },
+                "root": {
+                  "calls": 3,
+                  "samples": [
+                    3.966666668653488
+                  ]
+                },
+                "rpcClone": {
+                  "calls": 16,
+                  "samples": [
+                    0.9249999998137355
+                  ]
+                },
+                "rpcTransfer": {
+                  "calls": 16,
+                  "samples": [
+                    0.8625000002793968
+                  ]
+                },
+                "standard": {
+                  "calls": 16,
+                  "samples": [
+                    0.8625000002793968
+                  ]
+                }
+              },
+              "startup": {
+                "firstMs": 8.5,
+                "importMs": 13.599999994039536,
+                "initMs": 1.5,
+                "nativeBase64": true
+              }
+            },
+            {
+              "rows": {
+                "classical": {
+                  "calls": 24,
+                  "samples": [
+                    0.7166666664804021
+                  ]
+                },
+                "hybrid-protected": {
+                  "calls": 4,
+                  "samples": [
+                    3.75
+                  ]
+                },
+                "hybrid-standard": {
+                  "calls": 10,
+                  "samples": [
+                    1.5799999997019767
+                  ]
+                },
+                "protected": {
+                  "calls": 4,
+                  "samples": [
+                    3.174999998882413
+                  ]
+                },
+                "receipt1MiB": {
+                  "calls": 5,
+                  "samples": [
+                    2.4399999991059302
+                  ]
+                },
+                "receiptBytes": {
+                  "calls": 24,
+                  "samples": [
+                    0.8083333332712451
+                  ]
+                },
+                "receiptText": {
+                  "calls": 24,
+                  "samples": [
+                    0.8250000001862645
+                  ]
+                },
+                "reviewAndAttach": {
+                  "calls": 2,
+                  "samples": [
+                    10.200000002980232
+                  ]
+                },
+                "root": {
+                  "calls": 3,
+                  "samples": [
+                    4
+                  ]
+                },
+                "rpcClone": {
+                  "calls": 16,
+                  "samples": [
+                    0.9499999997206032
+                  ]
+                },
+                "rpcTransfer": {
+                  "calls": 16,
+                  "samples": [
+                    0.8625000002793968
+                  ]
+                },
+                "standard": {
+                  "calls": 16,
+                  "samples": [
+                    0.8875000001862645
+                  ]
+                }
+              },
+              "startup": {
+                "firstMs": 8.699999995529652,
+                "importMs": 13.100000001490116,
+                "initMs": 1.3999999985098839,
+                "nativeBase64": true
+              }
+            }
+          ]
+        },
+        "version": "160.0.8195.19"
+      },
+      "nodeWorker": {
+        "candidate": {
+          "classical": {
+            "callsPerSample": 24,
+            "mad": 0.0034739583333376345,
+            "p50": 0.7749218749999969,
+            "p95": 0.7783958333333345,
+            "perWorker": [
+              0.7783958333333345,
+              0.7714479166666592
+            ],
+            "samples": 2
+          },
+          "firstMs": {
+            "callsPerSample": 1,
+            "mad": 5.0070630000000165,
+            "p50": 6.260479000000032,
+            "p95": 11.267542000000049,
+            "perWorker": [
+              11.267542000000049,
+              1.2534160000000156
+            ],
+            "samples": 2
+          },
+          "hybrid-protected": {
+            "callsPerSample": 4,
+            "mad": 0.04245825000000991,
+            "p50": 3.844104250000015,
+            "p95": 3.886562500000025,
+            "perWorker": [
+              3.886562500000025,
+              3.801646000000005
+            ],
+            "samples": 2
+          },
+          "hybrid-standard": {
+            "callsPerSample": 10,
+            "mad": 0.0008958499999949243,
+            "p50": 1.6061874500000044,
+            "p95": 1.6070832999999993,
+            "perWorker": [
+              1.6052916000000095,
+              1.6070832999999993
+            ],
+            "samples": 2
+          },
+          "importMs": {
+            "callsPerSample": 1,
+            "mad": 0.10362500000002228,
+            "p50": 5.2404580000000465,
+            "p95": 5.344083000000069,
+            "perWorker": [
+              5.344083000000069,
+              5.136833000000024
+            ],
+            "samples": 2
+          },
+          "initAndFirst": {
+            "callsPerSample": 1,
+            "mad": 5.224917000000005,
+            "p50": 10.262917000000016,
+            "p95": 15.48783400000002,
+            "perWorker": [
+              15.48783400000002,
+              5.038000000000011
+            ],
+            "samples": 2
+          },
+          "initMs": {
+            "callsPerSample": 1,
+            "mad": 0.21785399999998845,
+            "p50": 4.002437999999984,
+            "p95": 4.220291999999972,
+            "perWorker": [
+              4.220291999999972,
+              3.7845839999999953
+            ],
+            "samples": 2
+          },
+          "protected": {
+            "callsPerSample": 4,
+            "mad": 0.013755250000002661,
+            "p50": 3.114265749999987,
+            "p95": 3.1280209999999897,
+            "perWorker": [
+              3.1280209999999897,
+              3.1005104999999844
+            ],
+            "samples": 2
+          },
+          "receipt1MiB": {
+            "callsPerSample": 5,
+            "mad": 0.03795419999999017,
+            "p50": 2.2937541999999898,
+            "p95": 2.3317083999999797,
+            "perWorker": [
+              2.2557999999999994,
+              2.3317083999999797
+            ],
+            "samples": 2
+          },
+          "receiptBytes": {
+            "callsPerSample": 24,
+            "mad": 0.020131104166668023,
+            "p50": 0.8760963541666651,
+            "p95": 0.8962274583333331,
+            "perWorker": [
+              0.8962274583333331,
+              0.855965249999997
+            ],
+            "samples": 2
+          },
+          "receiptText": {
+            "callsPerSample": 24,
+            "mad": 0.008954854166667303,
+            "p50": 0.9010399374999997,
+            "p95": 0.909994791666667,
+            "perWorker": [
+              0.909994791666667,
+              0.8920850833333324
+            ],
+            "samples": 2
+          },
+          "reviewAndAttach": {
+            "callsPerSample": 2,
+            "mad": 0.3192187500000614,
+            "p50": 10.982281249999971,
+            "p95": 11.301500000000033,
+            "perWorker": [
+              11.301500000000033,
+              10.66306249999991
+            ],
+            "samples": 2
+          },
+          "root": {
+            "callsPerSample": 3,
+            "mad": 0.008159666666661902,
+            "p50": 4.069576333333336,
+            "p95": 4.077735999999997,
+            "perWorker": [
+              4.077735999999997,
+              4.061416666666673
+            ],
+            "samples": 2
+          },
+          "rpcClone": {
+            "callsPerSample": 16,
+            "mad": 0.02313803125000291,
+            "p50": 0.987528656250003,
+            "p95": 1.0106666875000059,
+            "perWorker": [
+              0.9643906250000001,
+              1.0106666875000059
+            ],
+            "samples": 2
+          },
+          "rpcTransfer": {
+            "callsPerSample": 16,
+            "mad": 0.035897124999994645,
+            "p50": 0.9563502500000034,
+            "p95": 0.992247374999998,
+            "perWorker": [
+              0.992247374999998,
+              0.9204531250000088
+            ],
+            "samples": 2
+          },
+          "standard": {
+            "callsPerSample": 16,
+            "mad": 0.006424499999997835,
+            "p50": 0.9045156250000055,
+            "p95": 0.9109401250000033,
+            "perWorker": [
+              0.9109401250000033,
+              0.8980911250000077
+            ],
+            "samples": 2
+          }
+        },
+        "order": [
+          [
+            "candidate"
+          ],
+          [
+            "candidate"
+          ]
+        ],
+        "raw": {
+          "candidate": [
+            {
+              "rows": {
+                "classical": {
+                  "calls": 24,
+                  "samples": [
+                    0.7783958333333345
+                  ]
+                },
+                "hybrid-protected": {
+                  "calls": 4,
+                  "samples": [
+                    3.886562500000025
+                  ]
+                },
+                "hybrid-standard": {
+                  "calls": 10,
+                  "samples": [
+                    1.6052916000000095
+                  ]
+                },
+                "protected": {
+                  "calls": 4,
+                  "samples": [
+                    3.1280209999999897
+                  ]
+                },
+                "receipt1MiB": {
+                  "calls": 5,
+                  "samples": [
+                    2.2557999999999994
+                  ]
+                },
+                "receiptBytes": {
+                  "calls": 24,
+                  "samples": [
+                    0.8962274583333331
+                  ]
+                },
+                "receiptText": {
+                  "calls": 24,
+                  "samples": [
+                    0.909994791666667
+                  ]
+                },
+                "reviewAndAttach": {
+                  "calls": 2,
+                  "samples": [
+                    11.301500000000033
+                  ]
+                },
+                "root": {
+                  "calls": 3,
+                  "samples": [
+                    4.077735999999997
+                  ]
+                },
+                "rpcClone": {
+                  "calls": 16,
+                  "samples": [
+                    0.9643906250000001
+                  ]
+                },
+                "rpcTransfer": {
+                  "calls": 16,
+                  "samples": [
+                    0.992247374999998
+                  ]
+                },
+                "standard": {
+                  "calls": 16,
+                  "samples": [
+                    0.9109401250000033
+                  ]
+                }
+              },
+              "startup": {
+                "firstMs": 11.267542000000049,
+                "importMs": 5.344083000000069,
+                "initMs": 4.220291999999972,
+                "nativeBase64": false
+              }
+            },
+            {
+              "rows": {
+                "classical": {
+                  "calls": 24,
+                  "samples": [
+                    0.7714479166666592
+                  ]
+                },
+                "hybrid-protected": {
+                  "calls": 4,
+                  "samples": [
+                    3.801646000000005
+                  ]
+                },
+                "hybrid-standard": {
+                  "calls": 10,
+                  "samples": [
+                    1.6070832999999993
+                  ]
+                },
+                "protected": {
+                  "calls": 4,
+                  "samples": [
+                    3.1005104999999844
+                  ]
+                },
+                "receipt1MiB": {
+                  "calls": 5,
+                  "samples": [
+                    2.3317083999999797
+                  ]
+                },
+                "receiptBytes": {
+                  "calls": 24,
+                  "samples": [
+                    0.855965249999997
+                  ]
+                },
+                "receiptText": {
+                  "calls": 24,
+                  "samples": [
+                    0.8920850833333324
+                  ]
+                },
+                "reviewAndAttach": {
+                  "calls": 2,
+                  "samples": [
+                    10.66306249999991
+                  ]
+                },
+                "root": {
+                  "calls": 3,
+                  "samples": [
+                    4.061416666666673
+                  ]
+                },
+                "rpcClone": {
+                  "calls": 16,
+                  "samples": [
+                    1.0106666875000059
+                  ]
+                },
+                "rpcTransfer": {
+                  "calls": 16,
+                  "samples": [
+                    0.9204531250000088
+                  ]
+                },
+                "standard": {
+                  "calls": 16,
+                  "samples": [
+                    0.8980911250000077
+                  ]
+                }
+              },
+              "startup": {
+                "firstMs": 1.2534160000000156,
+                "importMs": 5.136833000000024,
+                "initMs": 3.7845839999999953,
+                "nativeBase64": false
+              }
+            }
+          ]
+        },
+        "version": "v24.22.1"
+      },
+      "webkit": {
+        "candidate": {
+          "classical": {
+            "callsPerSample": 24,
+            "mad": 0,
+            "p50": 0.7083333333333334,
+            "p95": 0.7083333333333334,
+            "perWorker": [
+              0.7083333333333334,
+              0.7083333333333334
+            ],
+            "samples": 2
+          },
+          "firstMs": {
+            "callsPerSample": 1,
+            "mad": 0.5,
+            "p50": 8.5,
+            "p95": 9,
+            "perWorker": [
+              9,
+              8
+            ],
+            "samples": 2
+          },
+          "hybrid-protected": {
+            "callsPerSample": 4,
+            "mad": 0.125,
+            "p50": 4.125,
+            "p95": 4.25,
+            "perWorker": [
+              4,
+              4.25
+            ],
+            "samples": 2
+          },
+          "hybrid-standard": {
+            "callsPerSample": 10,
+            "mad": 0.050000000000000044,
+            "p50": 1.45,
+            "p95": 1.5,
+            "perWorker": [
+              1.5,
+              1.4
+            ],
+            "samples": 2
+          },
+          "importMs": {
+            "callsPerSample": 1,
+            "mad": 1.5,
+            "p50": 20.5,
+            "p95": 22,
+            "perWorker": [
+              19,
+              22
+            ],
+            "samples": 2
+          },
+          "initAndFirst": {
+            "callsPerSample": 1,
+            "mad": 1,
+            "p50": 11,
+            "p95": 12,
+            "perWorker": [
+              12,
+              10
+            ],
+            "samples": 2
+          },
+          "initMs": {
+            "callsPerSample": 1,
+            "mad": 0.5,
+            "p50": 2.5,
+            "p95": 3,
+            "perWorker": [
+              3,
+              2
+            ],
+            "samples": 2
+          },
+          "protected": {
+            "callsPerSample": 4,
+            "mad": 0.125,
+            "p50": 3.375,
+            "p95": 3.5,
+            "perWorker": [
+              3.5,
+              3.25
+            ],
+            "samples": 2
+          },
+          "receipt1MiB": {
+            "callsPerSample": 5,
+            "mad": 0.10000000000000009,
+            "p50": 2.1,
+            "p95": 2.2,
+            "perWorker": [
+              2,
+              2.2
+            ],
+            "samples": 2
+          },
+          "receiptBytes": {
+            "callsPerSample": 24,
+            "mad": 0.02083333333333337,
+            "p50": 0.8125,
+            "p95": 0.8333333333333334,
+            "perWorker": [
+              0.7916666666666666,
+              0.8333333333333334
+            ],
+            "samples": 2
+          },
+          "receiptText": {
+            "callsPerSample": 24,
+            "mad": 0,
+            "p50": 0.8333333333333334,
+            "p95": 0.8333333333333334,
+            "perWorker": [
+              0.8333333333333334,
+              0.8333333333333334
+            ],
+            "samples": 2
+          },
+          "reviewAndAttach": {
+            "callsPerSample": 2,
+            "mad": 0,
+            "p50": 9.5,
+            "p95": 9.5,
+            "perWorker": [
+              9.5,
+              9.5
+            ],
+            "samples": 2
+          },
+          "root": {
+            "callsPerSample": 3,
+            "mad": 0,
+            "p50": 4.333333333333333,
+            "p95": 4.333333333333333,
+            "perWorker": [
+              4.333333333333333,
+              4.333333333333333
+            ],
+            "samples": 2
+          },
+          "rpcClone": {
+            "callsPerSample": 16,
+            "mad": 0,
+            "p50": 0.9375,
+            "p95": 0.9375,
+            "perWorker": [
+              0.9375,
+              0.9375
+            ],
+            "samples": 2
+          },
+          "rpcTransfer": {
+            "callsPerSample": 16,
+            "mad": 0.03125,
+            "p50": 0.90625,
+            "p95": 0.9375,
+            "perWorker": [
+              0.875,
+              0.9375
+            ],
+            "samples": 2
+          },
+          "standard": {
+            "callsPerSample": 16,
+            "mad": 0,
+            "p50": 0.75,
+            "p95": 0.75,
+            "perWorker": [
+              0.75,
+              0.75
+            ],
+            "samples": 2
+          }
+        },
+        "order": [
+          [
+            "candidate"
+          ],
+          [
+            "candidate"
+          ]
+        ],
+        "raw": {
+          "candidate": [
+            {
+              "rows": {
+                "classical": {
+                  "calls": 24,
+                  "samples": [
+                    0.7083333333333334
+                  ]
+                },
+                "hybrid-protected": {
+                  "calls": 4,
+                  "samples": [
+                    4
+                  ]
+                },
+                "hybrid-standard": {
+                  "calls": 10,
+                  "samples": [
+                    1.5
+                  ]
+                },
+                "protected": {
+                  "calls": 4,
+                  "samples": [
+                    3.5
+                  ]
+                },
+                "receipt1MiB": {
+                  "calls": 5,
+                  "samples": [
+                    2
+                  ]
+                },
+                "receiptBytes": {
+                  "calls": 24,
+                  "samples": [
+                    0.7916666666666666
+                  ]
+                },
+                "receiptText": {
+                  "calls": 24,
+                  "samples": [
+                    0.8333333333333334
+                  ]
+                },
+                "reviewAndAttach": {
+                  "calls": 2,
+                  "samples": [
+                    9.5
+                  ]
+                },
+                "root": {
+                  "calls": 3,
+                  "samples": [
+                    4.333333333333333
+                  ]
+                },
+                "rpcClone": {
+                  "calls": 16,
+                  "samples": [
+                    0.9375
+                  ]
+                },
+                "rpcTransfer": {
+                  "calls": 16,
+                  "samples": [
+                    0.875
+                  ]
+                },
+                "standard": {
+                  "calls": 16,
+                  "samples": [
+                    0.75
+                  ]
+                }
+              },
+              "startup": {
+                "firstMs": 9,
+                "importMs": 19,
+                "initMs": 3,
+                "nativeBase64": true
+              }
+            },
+            {
+              "rows": {
+                "classical": {
+                  "calls": 24,
+                  "samples": [
+                    0.7083333333333334
+                  ]
+                },
+                "hybrid-protected": {
+                  "calls": 4,
+                  "samples": [
+                    4.25
+                  ]
+                },
+                "hybrid-standard": {
+                  "calls": 10,
+                  "samples": [
+                    1.4
+                  ]
+                },
+                "protected": {
+                  "calls": 4,
+                  "samples": [
+                    3.25
+                  ]
+                },
+                "receipt1MiB": {
+                  "calls": 5,
+                  "samples": [
+                    2.2
+                  ]
+                },
+                "receiptBytes": {
+                  "calls": 24,
+                  "samples": [
+                    0.8333333333333334
+                  ]
+                },
+                "receiptText": {
+                  "calls": 24,
+                  "samples": [
+                    0.8333333333333334
+                  ]
+                },
+                "reviewAndAttach": {
+                  "calls": 2,
+                  "samples": [
+                    9.5
+                  ]
+                },
+                "root": {
+                  "calls": 3,
+                  "samples": [
+                    4.333333333333333
+                  ]
+                },
+                "rpcClone": {
+                  "calls": 16,
+                  "samples": [
+                    0.9375
+                  ]
+                },
+                "rpcTransfer": {
+                  "calls": 16,
+                  "samples": [
+                    0.9375
+                  ]
+                },
+                "standard": {
+                  "calls": 16,
+                  "samples": [
+                    0.75
+                  ]
+                }
+              },
+              "startup": {
+                "firstMs": 8,
+                "importMs": 22,
+                "initMs": 2,
+                "nativeBase64": true
+              }
+            }
+          ]
+        },
+        "version": "27.2"
+      }
+    },
+    "fixtureSha256": "bbcf64828f6e0c9a7abb854d5f5a20742c05579333f871f256382cb48ae982c7",
+    "gate": {
+      "issues": [],
+      "status": "informational"
+    },
+    "machine": {
+      "arch": "arm64",
+      "node": "v24.22.1",
+      "platform": "darwin",
+      "playwright": "1.66.0"
+    },
+    "method": {
+      "batches": 1,
+      "eligible": false,
+      "order": "alternating AB/BA",
+      "paired": false,
+      "policy": {
+        "batches": 5,
+        "maxGrowthPct": 10,
+        "minBatchDeltaMs": 0.15,
+        "minStartupDeltaMs": 3,
+        "minimumFraction": 0.75,
+        "rounds": 8,
+        "slowdownPct": 15
+      },
+      "rounds": 2,
+      "unit": "ms per operation, warm samples are batch means"
+    },
+    "mode": "bench",
+    "packages": {
+      "candidate": {
+        "tarballBytes": 399040,
+        "tarballSha256": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+        "wasmBytes": 857327,
+        "wasmSha256": "a2fe5287990b7abdc6b621f55d68219cbf24c77e7933c5ec1779f1e55bcc16a5"
+      }
+    },
+    "schema": 1
+  },
+  "workflow": {
+    "changedFileRejected": true,
+    "decisions": 2,
+    "delivery": "unknown",
+    "jobs": 1,
+    "observed": 0,
+    "policies": [
+      "1",
+      "2"
+    ],
+    "retry": "AlreadyAccepted",
+    "rows": "9007199254740993"
+  }
+}

@@ -2,6 +2,12 @@
 
 ARK-30 is an experimental authorization protocol and Rust SDK. The implementation has local integration tests, public signature fixtures and NIST test-vector coverage. An independent review of the complete protocol, key custody and deployment has yet to be completed. The 30-year horizon is a design objective. It does not express a security lifetime for any algorithm or implementation.
 
+## Adaptive 0.4.0 portable candidate
+
+The [release evidence](qualification/adaptive-0.4/README.md) covers the isolated verifier, WebAssembly bridge, reference host and worker package. The [dependency review](qualification/adaptive-0.4/evidence/dependencies.json) identifies five Cargo locks, the npm development lock and the advisory snapshots. This scope excludes the root workspace and deployed services.
+
+Verify exact business terms and use independently authenticated receipts, pins and current checkpoints. A verified historical receipt gives no permission to perform a new action. Keep the current host as sole writer and review wallet confirmation, custody and the effect transaction separately. See the [release controls](docs/adaptive-0.4.0.md#release-controls).
+
 ## Adaptive review candidates
 
 The local candidates require serde_json 1.0.157 or a compatible update. Run the archive CI checks on

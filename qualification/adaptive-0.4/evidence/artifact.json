@@ -1,0 +1,22 @@
+{
+  "candidate": "36a22ce0762511fa2116ae1e677e5966ea3076da1b5b891d1661c88c0b9c5b3b",
+  "members": {
+    "CHANGELOG.md": "c1e48f6f62145a5ea59c82d04096b24e137ec0763861af6bd0655bab0f4bd011",
+    "LICENSE": "51b88fd3e9e24edcdce1dd145a4fca2dcd12911407f00b06dfa6ff600f9733c1",
+    "NOTICE": "1b56381dc522748ffc46db3ca65b5feb842b98d11315af1d79790651cc69fc2e",
+    "README.md": "6b048b960bcef07a315a5b0376b6627b323abee11525c1c491b498ee79b72a14",
+    "THIRD-PARTY.txt": "461c473b7c21e713810ed66afb9e8598de2f6ad9e457de23681de77f78d839cd",
+    "dist/index.d.ts": "a4b1ec75c7be0bed0d49691f6e5f7b412ea33f61b2cf35f730d7094f9d6d5d9e",
+    "dist/index.js": "d022f94ebc32609da03f815a0c561940c33a5d99a290735b982102753609924c",
+    "dist/module.js": "17ad9593d5cdc01ef14ebd33ee2ab7f36c01e21d1ce48b28d31601ccce0e1208",
+    "package.json": "0acc7806355a2f74cb3eb5a3afa2960269792981fe9b3d78b5e3408a494dcc32"
+  },
+  "original": "d3faaafeaf7ea42e40e2fd8ddcb6294cc67c52b0ff6b8bb869b83108df0d4ad5",
+  "priorDist": {
+    "dist/index.d.ts": "a4b1ec75c7be0bed0d49691f6e5f7b412ea33f61b2cf35f730d7094f9d6d5d9e",
+    "dist/index.js": "d022f94ebc32609da03f815a0c561940c33a5d99a290735b982102753609924c",
+    "dist/module.js": "17ad9593d5cdc01ef14ebd33ee2ab7f36c01e21d1ce48b28d31601ccce0e1208"
+  },
+  "tarballBytes": 399040,
+  "wasmSha256": "a2fe5287990b7abdc6b621f55d68219cbf24c77e7933c5ec1779f1e55bcc16a5"
+}
