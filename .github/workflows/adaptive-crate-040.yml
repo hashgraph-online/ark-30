@@ -61,8 +61,16 @@ jobs:
           rustup toolchain install stable --profile minimal
           cargo +stable install cargo-audit --locked --version 0.22.2
           cargo +stable audit --file distribution/adaptive-0.4/Cargo.lock.in --deny warnings
-      - name: Rebuild twice and test the exact archive
-        run: python3 -B distribution/adaptive-0.4/check.py --fetch target/native-review
+      - name: Install the published 0.1.1 CLI for the upgrade test
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            echo "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
+          fi
+          cargo +1.88.0 install --locked --registry crates-io --version '=0.1.1' --root "$RUNNER_TEMP/previous" hol-ark30-adaptive
+      - name: Rebuild twice, test the exact archive and upgrade from 0.1.1
+        run: |
+          python3 -B distribution/adaptive-0.4/check.py --fetch --previous-cli "$RUNNER_TEMP/previous/bin/ark30-adaptive" target/native-review
+          cmp distribution/adaptive-0.4/review.json target/native-review/review.json
       - name: Retain only the verified archive, digest and report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

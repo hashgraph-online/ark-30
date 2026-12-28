@@ -2,11 +2,11 @@
 
 Verify signed actions against an independently trusted checkpoint. Use typed terms to review a preview request, invoice or custom action, check each required signature, and verify a historical receipt. The package includes the native issuer and the `ark30-adaptive` CLI.
 
-**Experimental software for evaluation with disposable identities.** No independent assurance of production readiness is claimed. An application must authenticate the parties and enforce current policy, a trusted clock, cancellation, replay protection and durable atomic acceptance.
+**Alpha software for evaluation with disposable identities.** Version `0.4.0` is a regular Cargo version. Independent reviews and developer trials remain open. Keep production identities, funds and custody systems out of these trials. An application must authenticate the parties and enforce current policy, a trusted clock, cancellation, replay protection and durable atomic acceptance.
 
 ## Try the CLI
 
-Install the exact release with Rust 1.88 or newer and a C toolchain. After publication, run the following commands.
+Use Rust 1.88 or newer and a C toolchain. Install this version from crates.io and try a local demo.
 
 ```sh
 cargo install --locked --version '=0.4.0' hol-ark30-adaptive
@@ -55,4 +55,4 @@ Authenticate the tenant, approver and request ID first. Compare them against a t
 
 For history use `Evidence::decode_bytes`, compare the schema and terms to independently retained values, then call `Evidence::verify` with an authenticated receipt and the original enrollment fingerprint. A valid historical receipt does not imply delivery or authorize execution.
 
-The native crate uses the registry's full provider. For a verification-only WebAssembly build, Node or browser workers use the [portable distribution](https://github.com/hashgraph-online/ark-30/tree/main/sdk/portable-0.4/npm) with its separate dependency graph. See the [repository](https://github.com/hashgraph-online/ark-30) for installation, qualification and migration notes. The package includes Apache-2.0 license terms and the project NOTICE.
+The native crate uses the registry's full provider. For a verification-only WebAssembly build, Node or browser workers, see the [portable kit](https://github.com/hashgraph-online/ark-30/blob/fe0dd8f852f2d760685d1d716b46c0219822739dee1afbb40777625e9bef030e/sdk/portable-0.4/npm/README.md) and its [build and qualification guide](https://github.com/hashgraph-online/ark-30/blob/fe0dd8f852f2d760685d1d716b46c0219822739dee1afbb40777625e9bef030e/docs/adaptive-0.4.0.md). The package includes Apache-2.0 license terms and the project NOTICE.

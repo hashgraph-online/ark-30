@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tarfile
 import tempfile
 import tomllib
@@ -148,6 +149,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new directory for the verified review files")
     parser.add_argument("--fetch", action="store_true", help="cache locked crates before offline checks")
+    parser.add_argument("--previous-cli", type=Path, help="also exercise a 0.1.1 CLI upgrade")
     args = parser.parse_args()
     out = args.output.absolute()
     require(not out.exists() and not out.is_symlink(), "choose a fresh output directory")
@@ -174,6 +176,10 @@ def main():
                 # A fresh package operation must produce the second archive.
                 archive.rename(scratch / ARCHIVE)
         results = exercise(scratch / PREFIX, target, scratch)
+        if args.previous_cli:
+            subprocess.run([sys.executable, "-B", HERE / "test_upgrade.py",
+                            args.previous_cli.resolve(strict=True),
+                            scratch / "install/bin/ark30-adaptive"], check=True)
         report = {
             "archive": ARCHIVE, "sha256": sha, "bytes": len(data), "members": members,
             "matchingBuilds": 2, "registryDependencies": dependency_count,

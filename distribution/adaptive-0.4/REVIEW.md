@@ -1,12 +1,12 @@
 # Native Adaptive 0.4.0 release review
 
-**Status on December 28, 2026** · Candidate for independent review. [crates.io](https://crates.io/crates/hol-ark30-adaptive/0.1.1) still serves 0.1.1. No registry publication, tag, release signature or production approval is part of this change.
+**December 28, 2026** · Experimental distribution for evaluation with disposable identities. Cargo treats 0.4.0 as a regular version. Check the [registry](https://crates.io/crates/hol-ark30-adaptive) for availability. Independent reviews and developer trials remain open. This workflow has no registry credentials and grants no production approval.
 
 | Review subject | Value |
 | --- | --- |
 | Package | `hol-ark30-adaptive-0.4.0.crate` |
-| [SHA-256](SHA256SUMS) | `19c5fc9c2c51f01477854e58e43db24498e67d30368379cda49bee27ea028149` |
-| Size | 246,858 bytes in 58 files |
+| [SHA-256](SHA256SUMS) | `f2297159f778b22a0f17f118df829199b3ce5082a3b450f01fc7f1637198d5d4` |
+| Size | 246,957 bytes in 58 files |
 | License | [Apache-2.0](../../LICENSE) with the [project notice](../../NOTICE) |
 | Dependency graph | [147 registry dependencies](Cargo.lock.in) across all features and tests |
 | Toolchains | Cargo and Rust 1.88.0 for packaging, CLI, default and minimal tests. Rust 1.89.0 for SQLite and the full feature set. |
@@ -41,7 +41,15 @@ python3 -B distribution/adaptive-0.4/check.py --fetch target/native-review
 
 Once the locked dependencies are cached, omit `--fetch` and choose a new destination to repeat the archive checks offline. The [review runner](check.py) prepares two separate source directories, requires both archives to match the pin, checks the exact members and tests an extracted copy. It compiles a separate consumer with the README example, installs the CLI under a temporary prefix, checks the JSON version envelope, runs its demo, migrates both wallet algorithms and verifies a historical receipt. Counts in the report overlap across feature configurations.
 
-The [read-only workflow](../../.github/workflows/adaptive-crate-040.yml) repeats the process on Ubuntu x64, Ubuntu ARM64 and macOS. For 14 days each successful job retains only the review archive, `SHA256SUMS` and `review.json`. Verify the inner crate against the pinned SHA-256. The downloadable GitHub artifact wrapper has a separate checksum.
+To include the [live upgrade test](test_upgrade.py), install the [0.1.1 predecessor](https://crates.io/crates/hol-ark30-adaptive/0.1.1) in a temporary directory and supply its executable. Use OpenSSL 3 or newer. The test starts from a real 0.1.1 checkpoint, checks its enrollment fingerprint, refuses stale and changed requests, races eight processes on one pending proof and confirms the next operation succeeds.
+
+```sh
+previous="$(mktemp -d)"
+cargo +1.88.0 install --locked --registry crates-io --version '=0.1.1' --root "$previous" hol-ark30-adaptive
+python3 -B distribution/adaptive-0.4/check.py --fetch --previous-cli "$previous/bin/ark30-adaptive" target/native-upgrade
+```
+
+The [read-only workflow](../../.github/workflows/adaptive-crate-040.yml) repeats the process including the upgrade on Ubuntu x64, Ubuntu ARM64 and macOS. For 14 days each successful job retains only the review archive, `SHA256SUMS` and `review.json`. The report records what the test runner did. Its `published` field is always false because this runner never uploads packages to crates.io. Verify the inner crate against the pinned SHA-256. The downloadable GitHub artifact wrapper has a separate checksum.
 
 For a [Cargo publication dry run](https://doc.rust-lang.org/cargo/commands/cargo-publish.html), stage a fresh directory outside the checkout. Cargo consults the public index and stops before upload. Compare the resulting digest with the review pin.
 
